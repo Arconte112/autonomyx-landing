@@ -93,32 +93,41 @@ const faqsByLocale = {
   ],
 }
 
+const WHATSAPP_NUMBER = '18096574776'
+const WHATSAPP_DISPLAY = '+1 (809) 657-4776'
+const whatsappHref = (locale: Locale) =>
+  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+    locale === 'es'
+      ? 'Hola, me gustaría evaluar una oportunidad de IA en mi empresa.'
+      : 'Hi, I would like to evaluate an AI opportunity for my company.',
+  )}`
+
 const pageCopy = {
   es: {
     start: 'Comenzar', capabilities: 'Capacidades', company: 'Empresa',
-    heroLine1: 'Automatización impulsada por IA', heroLine2: 'para cada decisión', scroll: 'Desplácese para explorar', impactTitle: 'Industrias', viewCapabilities: 'Ver capacidades',
+    heroLine1: 'Operaciones empresariales', heroLine2: 'impulsadas por IA', heroSubtitle: 'Identificamos dónde la IA genera impacto económico real y construimos agentes, automatizaciones y software integrados a su operación.', scroll: 'Desplácese para explorar', impactTitle: 'Industrias', viewCapabilities: 'Ver capacidades',
     manifestoBefore: 'Convertimos ', manifestoStrong: 'datos, procesos y conocimiento', manifestoMiddle: ' disperso en sistemas que ayudan a su ', manifestoCompany: 'empresa', manifestoAfter: ' a decidir y actuar con mayor claridad.',
     capabilitiesTitle: 'De la oportunidad a producción.',
-    softwareBefore: 'Nuestro software te muestra ', softwareStrong: 'exactamente la información necesaria', softwareMiddle: ' para tomar tu ', softwareDecision: 'próxima decisión.',
-    evaluationAlt: 'Centro de operaciones supervisando sistemas industriales', evaluationEyebrow: 'Evaluación operativa', evaluationTitle: 'Primero encontramos la decisión correcta.', evaluationBody: 'En 5–10 días laborables analizamos un área concreta, priorizamos oportunidades y definimos un piloto viable con una hoja de ruta de 4 semanas.', explore: 'Explorar una oportunidad',
-    principlesTitle: 'La tecnología al servicio del resultado.', faqEyebrow: 'Preguntas frecuentes', faqTitle: 'Lo que necesita saber.', nextSteps: 'Próximos pasos', evaluate: 'Evaluar una oportunidad', discover: 'Conocer capacidades',
+    softwareBefore: 'Los sistemas que construimos no solo muestran información: ', softwareStrong: 'investigan, coordinan y ejecutan', softwareMiddle: ' dentro de límites que su ', softwareDecision: 'empresa define.',
+    evaluationAlt: 'Centro de operaciones supervisando sistemas industriales', evaluationEyebrow: 'Evaluación operativa', evaluationTitle: 'Primero identificamos dónde vale la pena actuar.', evaluationBody: 'En 5–10 días laborables analizamos un área concreta de su operación. Usted recibe:', evaluationDeliverables: ['Mapa de oportunidades priorizadas por impacto económico', 'Un piloto viable con alcance y arquitectura definidos', 'Hoja de ruta de implementación de 4 semanas'], evaluationPrice: 'Inversión única: US$1,500', evaluationPriceNote: 'Se acredita al proyecto si avanzamos a implementación.', explore: 'Explorar una oportunidad',
+    principlesTitle: 'La tecnología al servicio del resultado.', faqEyebrow: 'Preguntas frecuentes', faqTitle: 'Lo que necesita saber.', nextSteps: 'Próximos pasos', evaluate: 'Evaluar una oportunidad', whatsapp: 'Escríbanos por WhatsApp',
     footerDescription: 'Consultoría, ingeniería e implementación de inteligencia artificial.', footerLabel: 'Enlaces del pie', operationalAssessment: 'Diagnóstico operativo', automation: 'Automatización con IA', agents: 'Agentes y asistentes', privateAi: 'IA privada e híbrida', whatIs: 'Qué es AUTONOMYX', howWeStart: 'Cómo comenzamos', contact: 'Contacto', coverage: 'Cobertura', dominicanRepublic: 'República Dominicana', latinAmerica: 'América Latina', backToTop: 'Volver arriba',
   },
   en: {
     start: 'Get started', capabilities: 'Capabilities', company: 'Company',
-    heroLine1: 'AI-Powered Automation', heroLine2: 'for Every Decision', scroll: 'Scroll to explore', impactTitle: 'Industries', viewCapabilities: 'View capabilities',
+    heroLine1: 'Enterprise Operations', heroLine2: 'Powered by AI', heroSubtitle: 'We identify where AI creates real economic impact and build agents, automations, and software integrated with your operations.', scroll: 'Scroll to explore', impactTitle: 'Industries', viewCapabilities: 'View capabilities',
     manifestoBefore: 'We turn scattered ', manifestoStrong: 'data, processes, and knowledge', manifestoMiddle: ' into systems that help your ', manifestoCompany: 'company', manifestoAfter: ' decide and act with greater clarity.',
     capabilitiesTitle: 'From opportunity to production.',
-    softwareBefore: 'Our software shows you ', softwareStrong: 'exactly the information you need', softwareMiddle: ' to make your ', softwareDecision: 'next decision.',
-    evaluationAlt: 'Operations center supervising industrial systems', evaluationEyebrow: 'Operational assessment', evaluationTitle: 'First, we find the right decision.', evaluationBody: 'In 5–10 business days, we analyze a specific area, prioritize opportunities, and define a viable pilot with a 4-week roadmap.', explore: 'Explore an opportunity',
-    principlesTitle: 'Technology in service of outcomes.', faqEyebrow: 'Frequently asked questions', faqTitle: 'What you need to know.', nextSteps: 'Next steps', evaluate: 'Evaluate an opportunity', discover: 'Explore capabilities',
+    softwareBefore: 'The systems we build don’t just surface information: ', softwareStrong: 'they research, coordinate, and execute', softwareMiddle: ' within boundaries your ', softwareDecision: 'company defines.',
+    evaluationAlt: 'Operations center supervising industrial systems', evaluationEyebrow: 'Operational assessment', evaluationTitle: 'First, we identify where action is worth taking.', evaluationBody: 'In 5–10 business days, we analyze a specific area of your operations. You receive:', evaluationDeliverables: ['A map of opportunities prioritized by economic impact', 'A viable pilot with defined scope and architecture', 'A 4-week implementation roadmap'], evaluationPrice: 'One-time investment: US$1,500', evaluationPriceNote: 'Credited toward the project if we proceed to implementation.', explore: 'Explore an opportunity',
+    principlesTitle: 'Technology in service of outcomes.', faqEyebrow: 'Frequently asked questions', faqTitle: 'What you need to know.', nextSteps: 'Next steps', evaluate: 'Evaluate an opportunity', whatsapp: 'Message us on WhatsApp',
     footerDescription: 'Artificial intelligence consulting, engineering, and implementation.', footerLabel: 'Footer links', operationalAssessment: 'Operational assessment', automation: 'AI automation', agents: 'Agents and assistants', privateAi: 'Private and hybrid AI', whatIs: 'What is AUTONOMYX', howWeStart: 'How we begin', contact: 'Contact', coverage: 'Coverage', dominicanRepublic: 'Dominican Republic', latinAmerica: 'Latin America', backToTop: 'Back to top',
   },
 }
 
 const contactCopy = {
-  es: { close: 'Cerrar formulario', sent: 'Solicitud enviada', thanks: 'Gracias por contactarnos.', response: 'Alejandro revisará el contexto y se comunicará con usted.', closeButton: 'Cerrar', kicker: 'Conversación inicial', title: 'Hablemos de su operación.', intro: 'Comparta el área o la prioridad que desea evaluar. Revisaremos el contexto y le responderemos directamente.', name: 'Nombre *', company: 'Empresa', email: 'Correo corporativo *', phone: 'Teléfono', message: '¿Qué área, proceso o prioridad desea evaluar? *', website: 'Sitio web', privacy: 'Usaremos sus datos únicamente para responder esta solicitud.', sending: 'Enviando…', submit: 'Enviar solicitud', error: 'No pudimos enviar su solicitud.' },
-  en: { close: 'Close form', sent: 'Request sent', thanks: 'Thank you for contacting us.', response: 'Alejandro will review the context and contact you.', closeButton: 'Close', kicker: 'Initial conversation', title: 'Let’s talk about your operations.', intro: 'Share the area or priority you would like to assess. We will review the context and respond directly.', name: 'Name *', company: 'Company', email: 'Business email *', phone: 'Phone', message: 'What area, process, or priority would you like to assess? *', website: 'Website', privacy: 'We will use your information only to respond to this request.', sending: 'Sending…', submit: 'Send request', error: 'We could not send your request.' },
+  es: { close: 'Cerrar formulario', sent: 'Solicitud enviada', thanks: 'Gracias por contactarnos.', response: 'Alejandro revisará el contexto y se comunicará con usted.', closeButton: 'Cerrar', kicker: 'Conversación inicial', title: 'Hablemos de su operación.', intro: 'Comparta el área o la prioridad que desea evaluar. Revisaremos el contexto y le responderemos directamente.', whatsappPrompt: '¿Prefiere WhatsApp? Escríbanos al', name: 'Nombre *', company: 'Empresa', email: 'Correo corporativo *', phone: 'Teléfono', message: '¿Qué área, proceso o prioridad desea evaluar? *', website: 'Sitio web', privacy: 'Usaremos sus datos únicamente para responder esta solicitud.', sending: 'Enviando…', submit: 'Enviar solicitud', error: 'No pudimos enviar su solicitud.' },
+  en: { close: 'Close form', sent: 'Request sent', thanks: 'Thank you for contacting us.', response: 'Alejandro will review the context and contact you.', closeButton: 'Close', kicker: 'Initial conversation', title: 'Let’s talk about your operations.', intro: 'Share the area or priority you would like to assess. We will review the context and respond directly.', whatsappPrompt: 'Prefer WhatsApp? Message us at', name: 'Name *', company: 'Company', email: 'Business email *', phone: 'Phone', message: 'What area, process, or priority would you like to assess? *', website: 'Website', privacy: 'We will use your information only to respond to this request.', sending: 'Sending…', submit: 'Send request', error: 'We could not send your request.' },
 }
 
 function Arrow({ diagonal = false }: { diagonal?: boolean }) {
@@ -271,6 +280,7 @@ function ContactModal({ open, onClose, locale }: { open: boolean; onClose: () =>
               <p className="form-kicker">{copy.kicker}</p>
               <h2 id="contact-title">{copy.title}</h2>
               <p>{copy.intro}</p>
+              <p className="whatsapp-alt">{copy.whatsappPrompt} <a href={whatsappHref(locale)} target="_blank" rel="noopener noreferrer">{WHATSAPP_DISPLAY}</a></p>
             </div>
             <form className="contact-form" onSubmit={handleSubmit}>
               <div className="form-row">
@@ -417,6 +427,8 @@ function App() {
 
           <div className={`hero-content hero-content-${locale}`}>
             <h1><span>{copy.heroLine1}</span>{' '}<span>{copy.heroLine2}</span></h1>
+            <p className="hero-subtitle">{copy.heroSubtitle}</p>
+            <button className="hero-cta" type="button" onClick={openContact}>{copy.evaluate} <Arrow/></button>
           </div>
           <a className="scroll-cue" href="#oportunidades"><span>↓</span> {copy.scroll}</a>
         </section>
@@ -504,6 +516,11 @@ function App() {
               <p className="eyebrow">{copy.evaluationEyebrow}</p>
               <h2>{copy.evaluationTitle}</h2>
               <p>{copy.evaluationBody}</p>
+              <ul className="evaluation-deliverables">
+                {copy.evaluationDeliverables.map((item) => <li key={item}>{item}</li>)}
+              </ul>
+              <p className="evaluation-price">{copy.evaluationPrice}</p>
+              <p className="evaluation-price-note">{copy.evaluationPriceNote}</p>
               <button className="outline-button" type="button" onClick={openContact}>{copy.explore} <Arrow/></button>
             </div>
           </div>
@@ -544,7 +561,7 @@ function App() {
 
         <section className="dual-cta page-width" aria-label={copy.nextSteps}>
           <button className="cta-panel cta-light" type="button" onClick={openContact} data-reveal="left"><span>{copy.evaluate}</span><Arrow/></button>
-          <a className="cta-panel cta-dark" href="#capacidades" data-reveal="right"><span>{copy.discover}</span><Arrow/></a>
+          <a className="cta-panel cta-dark" href={whatsappHref(locale)} target="_blank" rel="noopener noreferrer" data-reveal="right"><span>{copy.whatsapp}</span><Arrow diagonal/></a>
         </section>
       </main>
 
@@ -557,7 +574,7 @@ function App() {
           <nav aria-label={copy.footerLabel}>
             <div data-reveal="up"><b>{copy.capabilities}</b><a href="#capacidades">{copy.operationalAssessment}</a><a href="#capacidades">{copy.automation}</a><a href="#capacidades">{copy.agents}</a><a href="#capacidades">{copy.privateAi}</a></div>
             <div data-reveal="up"><b>{copy.company}</b><a href="#empresa">{copy.whatIs}</a><a href="#enfoque">{copy.howWeStart}</a><button type="button" onClick={openContact}>{copy.contact}</button></div>
-            <div data-reveal="up"><b>{copy.coverage}</b><span>{copy.dominicanRepublic}</span><span>{copy.latinAmerica}</span><a href="mailto:alejandro@autonomyxdr.com">alejandro@autonomyxdr.com</a></div>
+            <div data-reveal="up"><b>{copy.coverage}</b><span>{copy.dominicanRepublic}</span><span>{copy.latinAmerica}</span><a href="mailto:alejandro@autonomyxdr.com">alejandro@autonomyxdr.com</a><a href={whatsappHref(locale)} target="_blank" rel="noopener noreferrer">{WHATSAPP_DISPLAY}</a></div>
           </nav>
         </div>
         <div className="footer-bottom" data-reveal="up"><span>© {new Date().getFullYear()} AUTONOMYX SRL</span><a href="#inicio">{copy.backToTop} ↑</a></div>
