@@ -130,7 +130,7 @@ button:hover .arrow { transform: translateX(4px); }
 
 .hero-video-slot::after {
   z-index: 1;
-  background: linear-gradient(180deg, rgba(0,0,0,.62), rgba(0,0,0,.38) 35%, rgba(0,0,0,.42) 65%, rgba(0,0,0,.7));
+  background: linear-gradient(180deg, rgba(0,0,0,.74), rgba(0,0,0,.55) 35%, rgba(0,0,0,.58) 65%, rgba(0,0,0,.8));
   pointer-events: none;
 }
 
