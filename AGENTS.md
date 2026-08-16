@@ -212,3 +212,9 @@ Cuando Alejandro diga "iniciar proyecto", levantar solo este frontend y abrirlo 
 - En el manifiesto central, `empresa` comparte el énfasis negro de `datos, procesos y conocimiento`; las referencias `/0.x` fueron retiradas de la lista de capacidades y el RNC dejó de mostrarse en el pie público.
 - La columna visual de capacidades ya no usa las siglas `DX`, `AX`, `AI`, `IN` y `PR`. Cada capacidad tiene un microdiagrama SVG lineal propio que representa oportunidad, flujo, agentes, integración o perímetro privado, con trazado y pulsación sutiles al pasar el cursor.
 - El header se presenta sobre el video con una placa negra muy ligera y semitransparente, borde tenue y desenfoque sutil; no debe sentirse como un bloque oscuro dominante. El selector visible ES/EN fue retirado: la interfaz usa español cuando el idioma principal del navegador comienza por `es` e inglés en los demás casos.
+
+## Ajuste De Copy Operativo - 16 Agosto 2026
+
+- El manifiesto principal deja de describir de forma abstracta la conversión de datos y conocimiento disperso. El mensaje aprobado explica la oferta real: `Conectamos los sistemas internos de su empresa para automatizar procesos y desplegar agentes de IA que ejecutan trabajo operativo con mayor velocidad, control y claridad.`
+- El segundo manifiesto aprobado expresa el resultado organizacional: `El resultado es una empresa donde agentes de IA operan procesos completos con autonomía, mientras su equipo se concentra en las decisiones de mayor impacto.`
+- Mantener las versiones inglesas alineadas con ambas promesas. El posicionamiento debe expresar integración de sistemas internos, automatización de procesos y agentes que ejecutan trabajo operativo con autonomía, conservando el criterio humano para las decisiones de mayor impacto.
