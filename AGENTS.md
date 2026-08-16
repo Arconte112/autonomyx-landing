@@ -216,5 +216,6 @@ Cuando Alejandro diga "iniciar proyecto", levantar solo este frontend y abrirlo 
 ## Ajuste De Copy Operativo - 16 Agosto 2026
 
 - El manifiesto principal deja de describir de forma abstracta la conversión de datos y conocimiento disperso. El mensaje aprobado explica la oferta real: `Conectamos los sistemas internos de su empresa para automatizar procesos y desplegar agentes de IA que ejecutan trabajo operativo con mayor velocidad, control y claridad.`
+- En la presentación visual del manifiesto principal, los énfasis negros recaen en `sistemas internos` y `agentes de IA`; `empresa` permanece con el peso general del resto de la frase.
 - El segundo manifiesto aprobado expresa el resultado organizacional: `El resultado es una empresa donde agentes de IA operan procesos completos con autonomía, mientras su equipo se concentra en las decisiones de mayor impacto.`
 - Mantener las versiones inglesas alineadas con ambas promesas. El posicionamiento debe expresar integración de sistemas internos, automatización de procesos y agentes que ejecutan trabajo operativo con autonomía, conservando el criterio humano para las decisiones de mayor impacto.
