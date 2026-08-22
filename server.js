@@ -170,6 +170,10 @@ app.get('/data-deletion.html', (_request, response) => {
   response.redirect(301, '/data-deletion')
 })
 
+app.get('/terms.html', (_request, response) => {
+  response.redirect(301, '/terms')
+})
+
 app.use(express.static(distDirectory, {
   maxAge: '1h',
   index: false,
@@ -197,6 +201,12 @@ app.get('/data-deletion', (_request, response) => {
   response.setHeader('Content-Language', 'es-DO')
   response.setHeader('X-Robots-Tag', 'index, follow')
   response.sendFile(path.join(distDirectory, 'data-deletion.html'))
+})
+
+app.get('/terms', (_request, response) => {
+  response.setHeader('Content-Language', 'es-DO')
+  response.setHeader('X-Robots-Tag', 'index, follow')
+  response.sendFile(path.join(distDirectory, 'terms.html'))
 })
 
 app.use((request, response, next) => {
