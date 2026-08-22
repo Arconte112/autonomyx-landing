@@ -730,20 +730,6 @@ section[id] { scroll-margin-top: 104px; }
   color: #131516;
 }
 
-.evaluation-copy > p.evaluation-price {
-  margin: 0 0 6px;
-  color: #131516;
-  font-family: var(--mono);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: .08em;
-}
-
-.evaluation-copy > p.evaluation-price-note {
-  margin: 0 0 28px;
-  font-size: 12px;
-}
-
 .outline-button,
 .solid-button {
   min-height: 44px;
