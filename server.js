@@ -162,6 +162,14 @@ app.get('/index.html', (_request, response) => {
   response.redirect(301, '/')
 })
 
+app.get('/privacy.html', (_request, response) => {
+  response.redirect(301, '/privacy')
+})
+
+app.get('/data-deletion.html', (_request, response) => {
+  response.redirect(301, '/data-deletion')
+})
+
 app.use(express.static(distDirectory, {
   maxAge: '1h',
   index: false,
@@ -177,6 +185,18 @@ app.get('/', (_request, response) => {
   response.setHeader('Content-Language', 'es-DO')
   response.setHeader('X-Robots-Tag', 'index, follow, max-image-preview:large, max-snippet:-1')
   response.sendFile(path.join(distDirectory, 'index.html'))
+})
+
+app.get('/privacy', (_request, response) => {
+  response.setHeader('Content-Language', 'es-DO')
+  response.setHeader('X-Robots-Tag', 'index, follow')
+  response.sendFile(path.join(distDirectory, 'privacy.html'))
+})
+
+app.get('/data-deletion', (_request, response) => {
+  response.setHeader('Content-Language', 'es-DO')
+  response.setHeader('X-Robots-Tag', 'index, follow')
+  response.sendFile(path.join(distDirectory, 'data-deletion.html'))
 })
 
 app.use((request, response, next) => {

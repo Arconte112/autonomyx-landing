@@ -111,7 +111,7 @@ const pageCopy = {
     softwareBefore: 'El resultado es una empresa donde ', softwareStrong: 'agentes de IA operan procesos completos con autonomía', softwareMiddle: ', mientras su equipo se concentra en ', softwareDecision: 'las decisiones de mayor impacto.',
     evaluationAlt: 'Centro de operaciones supervisando sistemas industriales', evaluationEyebrow: 'Evaluación operativa', evaluationTitle: 'Primero identificamos dónde vale la pena actuar.', evaluationBody: 'En 5–10 días laborables analizamos un área concreta de su operación. Usted recibe:', evaluationDeliverables: ['Mapa de oportunidades priorizadas por impacto económico', 'Un piloto viable con alcance y arquitectura definidos', 'Hoja de ruta de implementación de 4 semanas'], explore: 'Explorar una oportunidad',
     principlesTitle: 'La tecnología al servicio del resultado.', faqEyebrow: 'Preguntas frecuentes', faqTitle: 'Lo que necesita saber.', nextSteps: 'Próximos pasos', evaluate: 'Evaluar una oportunidad', whatsapp: 'Escríbanos por WhatsApp',
-    footerDescription: 'Consultoría, ingeniería e implementación de inteligencia artificial.', footerLabel: 'Enlaces del pie', operationalAssessment: 'Diagnóstico operativo', automation: 'Automatización con IA', agents: 'Agentes y asistentes', privateAi: 'IA privada e híbrida', whatIs: 'Qué es AUTONOMYX', howWeStart: 'Cómo comenzamos', contact: 'Contacto', coverage: 'Cobertura', dominicanRepublic: 'República Dominicana', latinAmerica: 'América Latina', backToTop: 'Volver arriba',
+    footerDescription: 'Consultoría, ingeniería e implementación de inteligencia artificial.', footerLabel: 'Enlaces del pie', operationalAssessment: 'Diagnóstico operativo', automation: 'Automatización con IA', agents: 'Agentes y asistentes', privateAi: 'IA privada e híbrida', whatIs: 'Qué es AUTONOMYX', howWeStart: 'Cómo comenzamos', contact: 'Contacto', coverage: 'Cobertura', dominicanRepublic: 'República Dominicana', latinAmerica: 'América Latina', privacyPolicy: 'Privacidad', dataDeletion: 'Eliminación de datos', backToTop: 'Volver arriba',
   },
   en: {
     start: 'Get started', capabilities: 'Capabilities', company: 'Company',
@@ -121,7 +121,7 @@ const pageCopy = {
     softwareBefore: 'The result is a company where ', softwareStrong: 'AI agents run end-to-end processes autonomously', softwareMiddle: ', while your team focuses on ', softwareDecision: 'the highest-impact decisions.',
     evaluationAlt: 'Operations center supervising industrial systems', evaluationEyebrow: 'Operational assessment', evaluationTitle: 'First, we identify where action is worth taking.', evaluationBody: 'In 5–10 business days, we analyze a specific area of your operations. You receive:', evaluationDeliverables: ['A map of opportunities prioritized by economic impact', 'A viable pilot with defined scope and architecture', 'A 4-week implementation roadmap'], explore: 'Explore an opportunity',
     principlesTitle: 'Technology in service of outcomes.', faqEyebrow: 'Frequently asked questions', faqTitle: 'What you need to know.', nextSteps: 'Next steps', evaluate: 'Evaluate an opportunity', whatsapp: 'Message us on WhatsApp',
-    footerDescription: 'Artificial intelligence consulting, engineering, and implementation.', footerLabel: 'Footer links', operationalAssessment: 'Operational assessment', automation: 'AI automation', agents: 'Agents and assistants', privateAi: 'Private and hybrid AI', whatIs: 'What is AUTONOMYX', howWeStart: 'How we begin', contact: 'Contact', coverage: 'Coverage', dominicanRepublic: 'Dominican Republic', latinAmerica: 'Latin America', backToTop: 'Back to top',
+    footerDescription: 'Artificial intelligence consulting, engineering, and implementation.', footerLabel: 'Footer links', operationalAssessment: 'Operational assessment', automation: 'AI automation', agents: 'Agents and assistants', privateAi: 'Private and hybrid AI', whatIs: 'What is AUTONOMYX', howWeStart: 'How we begin', contact: 'Contact', coverage: 'Coverage', dominicanRepublic: 'Dominican Republic', latinAmerica: 'Latin America', privacyPolicy: 'Privacy', dataDeletion: 'Data deletion', backToTop: 'Back to top',
   },
 }
 
@@ -575,7 +575,11 @@ function App() {
             <div data-reveal="up"><b>{copy.coverage}</b><span>{copy.dominicanRepublic}</span><span>{copy.latinAmerica}</span><a href="mailto:alejandro@autonomyxdr.com">alejandro@autonomyxdr.com</a><a href={whatsappHref(locale)} target="_blank" rel="noopener noreferrer">{WHATSAPP_DISPLAY}</a></div>
           </nav>
         </div>
-        <div className="footer-bottom" data-reveal="up"><span>© {new Date().getFullYear()} AUTONOMYX SRL</span><a href="#inicio">{copy.backToTop} ↑</a></div>
+        <div className="footer-bottom" data-reveal="up">
+          <span>© {new Date().getFullYear()} AUTONOMYX SRL</span>
+          <div className="footer-legal"><a href="/privacy">{copy.privacyPolicy}</a><a href="/data-deletion">{copy.dataDeletion}</a></div>
+          <a className="footer-top-link" href="#inicio">{copy.backToTop} ↑</a>
+        </div>
       </footer>
 
       <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} locale={locale} />
