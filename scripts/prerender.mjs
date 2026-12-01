@@ -1,13 +1,15 @@
-import { readFile, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const projectDirectory = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const indexPath = path.join(projectDirectory, 'dist', 'index.html')
+const distDirectory = path.join(projectDirectory, 'dist')
+const indexPath = path.join(distDirectory, 'index.html')
 const serverEntryPath = path.join(projectDirectory, 'tmp', 'ssr', 'entry-server.js')
 const placeholder = '<div id="root"></div>'
+const origin = 'https://autonomyxdr.com'
 
-const [{ render }, template] = await Promise.all([
+const [{ render, sitePages }, template] = await Promise.all([
   import(pathToFileURL(serverEntryPath).href),
   readFile(indexPath, 'utf8'),
 ])
@@ -16,7 +18,88 @@ if (!template.includes(placeholder)) {
   throw new Error('Unable to find the root placeholder in the production HTML.')
 }
 
-const markup = render()
-await writeFile(indexPath, template.replace(placeholder, `<div id="root">${markup}</div>`))
+const escapeHtml = (value) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+const ldPattern = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/
+const baseGraph = JSON.parse(template.match(ldPattern)[1])['@graph']
+const organization = baseGraph.find((node) => node['@id'] === `${origin}/#organization`)
+const website = baseGraph.find((node) => node['@id'] === `${origin}/#website`)
 
-console.log('Prerendered the AUTONOMYX landing into dist/index.html.')
+const replaceOnce = (html, pattern, value) => {
+  if (!pattern.test(html)) throw new Error(`Pattern not found: ${pattern}`)
+  return html.replace(pattern, () => value)
+}
+
+const pageHtml = (page) => {
+  const url = `${origin}${page.path}`
+  const crumbs = [
+    { name: 'AUTONOMYX', item: `${origin}/` },
+    ...page.crumbs.map((crumb) => ({ name: crumb.label, item: crumb.href ? `${origin}${crumb.href}` : url })),
+  ]
+  const graph = [
+    organization,
+    website,
+    {
+      '@type': 'WebPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: page.seoTitle,
+      description: page.description,
+      inLanguage: 'es-DO',
+      isPartOf: { '@id': `${origin}/#website` },
+      about: { '@id': `${origin}/#organization` },
+      primaryImageOfPage: { '@type': 'ImageObject', url: `${origin}${page.heroImage}` },
+      breadcrumb: { '@id': `${url}#breadcrumb` },
+      mainEntity: { '@id': `${url}#service` },
+    },
+    {
+      '@type': 'Service',
+      '@id': `${url}#service`,
+      name: page.service.name,
+      serviceType: page.service.serviceType,
+      description: page.description,
+      url,
+      image: `${origin}${page.heroImage}`,
+      provider: { '@id': `${origin}/#organization` },
+      areaServed: [
+        { '@type': 'Country', name: 'República Dominicana' },
+        { '@type': 'AdministrativeArea', name: 'América Latina' },
+      ],
+      audience: { '@type': 'BusinessAudience', audienceType: page.service.audience },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${url}#breadcrumb`,
+      itemListElement: crumbs.map((crumb, index) => ({ '@type': 'ListItem', position: index + 1, name: crumb.name, item: crumb.item })),
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${url}#faq`,
+      isPartOf: { '@id': `${url}#webpage` },
+      mainEntity: page.faqs.map((faq) => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } })),
+    },
+  ]
+
+  let html = template
+  html = replaceOnce(html, /<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(page.seoTitle)}</title>`)
+  html = replaceOnce(html, /<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${escapeHtml(page.description)}" />`)
+  html = replaceOnce(html, /<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${url}" />`)
+  html = replaceOnce(html, /<link rel="alternate" hreflang="es-DO" href="[^"]*" \/>/, `<link rel="alternate" hreflang="es-DO" href="${url}" />`)
+  html = replaceOnce(html, /<link rel="alternate" hreflang="x-default" href="[^"]*" \/>/, `<link rel="alternate" hreflang="x-default" href="${url}" />`)
+  html = replaceOnce(html, /<meta property="og:url" content="[^"]*" \/>/, `<meta property="og:url" content="${url}" />`)
+  html = replaceOnce(html, /<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${escapeHtml(page.socialTitle)}" />`)
+  html = replaceOnce(html, /<meta property="og:description" content="[^"]*" \/>/, `<meta property="og:description" content="${escapeHtml(page.description)}" />`)
+  html = replaceOnce(html, /<meta name="twitter:title" content="[^"]*" \/>/, `<meta name="twitter:title" content="${escapeHtml(page.socialTitle)}" />`)
+  html = replaceOnce(html, /<meta name="twitter:description" content="[^"]*" \/>/, `<meta name="twitter:description" content="${escapeHtml(page.description)}" />`)
+  html = replaceOnce(html, ldPattern, `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2)}</script>`)
+  return html.replace(placeholder, () => `<div id="root">${render(page.path)}</div>`)
+}
+
+await writeFile(indexPath, template.replace(placeholder, () => `<div id="root">${render('/')}</div>`))
+
+for (const page of sitePages) {
+  const directory = path.join(distDirectory, ...page.path.split('/').filter(Boolean))
+  await mkdir(directory, { recursive: true })
+  await writeFile(path.join(directory, 'index.html'), pageHtml(page))
+}
+
+console.log(`Prerendered the AUTONOMYX landing and ${sitePages.length} pages into dist/.`)

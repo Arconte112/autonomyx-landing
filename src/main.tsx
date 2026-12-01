@@ -6,7 +6,7 @@ import './styles.css'
 const rootElement = document.getElementById('root')!
 const application = (
   <StrictMode>
-    <App />
+    <App path={window.location.pathname} />
   </StrictMode>
 )
 

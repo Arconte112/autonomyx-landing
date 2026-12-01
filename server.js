@@ -1,5 +1,6 @@
 import express from 'express'
 import nodemailer from 'nodemailer'
+import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -177,6 +178,7 @@ app.get('/terms.html', (_request, response) => {
 app.use(express.static(distDirectory, {
   maxAge: '1h',
   index: false,
+  redirect: false,
   setHeaders(response, filePath) {
     if (filePath.endsWith('llms.txt')) {
       response.setHeader('Content-Type', 'text/plain; charset=utf-8')
@@ -207,6 +209,18 @@ app.get('/terms', (_request, response) => {
   response.setHeader('Content-Language', 'es-DO')
   response.setHeader('X-Robots-Tag', 'index, follow')
   response.sendFile(path.join(distDirectory, 'terms.html'))
+})
+
+const sitePagePattern = /^\/[a-z0-9-]+(?:\/[a-z0-9-]+)?\/?$/
+
+app.get(sitePagePattern, (request, response, next) => {
+  const cleanPath = request.path.replace(/\/+$/, '')
+  if (cleanPath !== request.path) return response.redirect(301, cleanPath)
+  const filePath = path.join(distDirectory, ...cleanPath.split('/').filter(Boolean), 'index.html')
+  if (!filePath.startsWith(distDirectory) || !fs.existsSync(filePath)) return next()
+  response.setHeader('Content-Language', 'es-DO')
+  response.setHeader('X-Robots-Tag', 'index, follow, max-image-preview:large, max-snippet:-1')
+  return response.sendFile(filePath)
 })
 
 app.use((request, response, next) => {

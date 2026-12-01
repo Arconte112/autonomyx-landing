@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
+import { findSitePage, type SitePage } from './sitePages'
 
 type Locale = 'es' | 'en'
 
@@ -9,6 +10,8 @@ type ImpactArea = {
   description: string
   image: string
   alt: string
+  href?: string
+  linkLabel?: string
 }
 
 type CapabilityGlyphType = 'diagnostic' | 'automation' | 'agents' | 'integration' | 'private'
@@ -17,6 +20,7 @@ type Capability = {
   title: string
   copy: string
   glyph: CapabilityGlyphType
+  href?: string
 }
 
 const impactAreasByLocale: Record<Locale, ImpactArea[]> = {
@@ -27,7 +31,7 @@ const impactAreasByLocale: Record<Locale, ImpactArea[]> = {
     { code: '04', label: 'Logística', headline: 'Inventario, rutas y excepciones en sincronía.', description: 'Anticipa demanda, prioriza incidencias y coordina el flujo de cada pedido con menos fricción.', image: '/media/industry-logistics.webp', alt: 'Gerente observando la operación de un centro de distribución automatizado' },
     { code: '05', label: 'Servicios financieros', headline: 'Decisiones más rápidas, con evidencia.', description: 'Agiliza revisiones, detecta anomalías y conserva trazabilidad para cada acción relevante.', image: '/media/industry-financial-services.webp', alt: 'Equipo de operaciones financieras revisando una excepción de riesgo' },
     { code: '06', label: 'Energía', headline: 'Activos críticos bajo vigilancia continua.', description: 'Detecta señales tempranas, prioriza mantenimiento y ayuda a coordinar operaciones con mayor resiliencia.', image: '/media/industry-energy.webp', alt: 'Ingenieros supervisando una instalación energética desde un centro de control' },
-    { code: '07', label: 'Legal', headline: 'Contratos y obligaciones bajo control.', description: 'Acelera revisiones, identifica riesgos y conserva trazabilidad en cada aprobación y vencimiento.', image: '/media/industry-legal.webp', alt: 'Equipo jurídico empresarial revisando contratos y obligaciones con apoyo tecnológico' },
+    { code: '07', label: 'Legal', headline: 'Contratos y obligaciones bajo control.', description: 'Acelera revisiones, identifica riesgos y conserva trazabilidad en cada aprobación y vencimiento.', image: '/media/industry-legal.webp', alt: 'Equipo jurídico empresarial revisando contratos y obligaciones con apoyo tecnológico', href: '/industrias/legal', linkLabel: 'Ver IA para el sector legal' },
   ],
   en: [
     { code: '01', label: 'Manufacturing', headline: 'Production with fewer interruptions.', description: 'AI connects maintenance, quality, and planning to anticipate deviations and keep operations moving.', image: '/media/industry-manufacturing.webp', alt: 'Engineer supervising an automated manufacturing line' },
@@ -36,7 +40,7 @@ const impactAreasByLocale: Record<Locale, ImpactArea[]> = {
     { code: '04', label: 'Logistics', headline: 'Inventory, routes, and exceptions in sync.', description: 'Anticipate demand, prioritize incidents, and coordinate every order with less friction.', image: '/media/industry-logistics.webp', alt: 'Manager observing an automated distribution center' },
     { code: '05', label: 'Financial services', headline: 'Faster decisions, backed by evidence.', description: 'Accelerate reviews, detect anomalies, and preserve traceability for every relevant action.', image: '/media/industry-financial-services.webp', alt: 'Financial operations team reviewing a risk exception' },
     { code: '06', label: 'Energy', headline: 'Critical assets under continuous watch.', description: 'Detect early signals, prioritize maintenance, and coordinate operations with greater resilience.', image: '/media/industry-energy.webp', alt: 'Engineers supervising an energy facility from a control room' },
-    { code: '07', label: 'Legal', headline: 'Contracts and obligations under control.', description: 'Accelerate reviews, identify risks, and preserve traceability across every approval and deadline.', image: '/media/industry-legal.webp', alt: 'Enterprise legal team reviewing contracts and obligations with technology support' },
+    { code: '07', label: 'Legal', headline: 'Contracts and obligations under control.', description: 'Accelerate reviews, identify risks, and preserve traceability across every approval and deadline.', image: '/media/industry-legal.webp', alt: 'Enterprise legal team reviewing contracts and obligations with technology support', href: '/industrias/legal', linkLabel: 'AI for the legal sector (Spanish)' },
   ],
 }
 
@@ -44,14 +48,14 @@ const capabilitiesByLocale: Record<Locale, Capability[]> = {
   es: [
     { title: 'Diagnóstico operativo', copy: 'Identificamos dónde existe una oportunidad económica real antes de decidir qué construir.', glyph: 'diagnostic' },
     { title: 'Automatización inteligente', copy: 'Conectamos reglas, datos e inteligencia artificial para ejecutar procesos con menos fricción.', glyph: 'automation' },
-    { title: 'Agentes y asistentes', copy: 'Creamos sistemas que investigan, recomiendan, responden y actúan dentro de límites definidos.', glyph: 'agents' },
+    { title: 'Agentes y asistentes', copy: 'Creamos sistemas que investigan, recomiendan, responden y actúan dentro de límites definidos.', glyph: 'agents', href: '/agentes-de-ia' },
     { title: 'Integración empresarial', copy: 'Llevamos la IA a las aplicaciones, documentos, APIs y bases de datos que la empresa ya utiliza.', glyph: 'integration' },
     { title: 'IA privada e híbrida', copy: 'Diseñamos la arquitectura según los requisitos de control, privacidad, rendimiento y costo.', glyph: 'private' },
   ],
   en: [
     { title: 'Operational assessment', copy: 'We identify where a real economic opportunity exists before deciding what to build.', glyph: 'diagnostic' },
     { title: 'Intelligent automation', copy: 'We connect rules, data, and artificial intelligence to execute processes with less friction.', glyph: 'automation' },
-    { title: 'Agents and assistants', copy: 'We build systems that research, recommend, respond, and act within defined boundaries.', glyph: 'agents' },
+    { title: 'Agents and assistants', copy: 'We build systems that research, recommend, respond, and act within defined boundaries.', glyph: 'agents', href: '/agentes-de-ia' },
     { title: 'Enterprise integration', copy: 'We bring AI into the applications, documents, APIs, and databases your company already uses.', glyph: 'integration' },
     { title: 'Private and hybrid AI', copy: 'We design the architecture around your control, privacy, performance, and cost requirements.', glyph: 'private' },
   ],
@@ -111,7 +115,7 @@ const pageCopy = {
     softwareBefore: 'El resultado es una empresa donde ', softwareStrong: 'agentes de IA operan procesos completos con autonomía', softwareMiddle: ', mientras su equipo se concentra en ', softwareDecision: 'las decisiones de mayor impacto.',
     evaluationAlt: 'Centro de operaciones supervisando sistemas industriales', evaluationEyebrow: 'Evaluación operativa', evaluationTitle: 'Primero identificamos dónde vale la pena actuar.', evaluationBody: 'En 5–10 días laborables analizamos un área concreta de su operación. Usted recibe:', evaluationDeliverables: ['Mapa de oportunidades priorizadas por impacto económico', 'Un piloto viable con alcance y arquitectura definidos', 'Hoja de ruta de implementación de 4 semanas'], explore: 'Explorar una oportunidad',
     principlesTitle: 'La tecnología al servicio del resultado.', faqEyebrow: 'Preguntas frecuentes', faqTitle: 'Lo que necesita saber.', nextSteps: 'Próximos pasos', evaluate: 'Evaluar una oportunidad', whatsapp: 'Escríbanos por WhatsApp',
-    footerDescription: 'Consultoría, ingeniería e implementación de inteligencia artificial.', footerLabel: 'Enlaces del pie', operationalAssessment: 'Diagnóstico operativo', automation: 'Automatización con IA', agents: 'Agentes y asistentes', privateAi: 'IA privada e híbrida', whatIs: 'Qué es AUTONOMYX', howWeStart: 'Cómo comenzamos', contact: 'Contacto', coverage: 'Cobertura', dominicanRepublic: 'República Dominicana', latinAmerica: 'América Latina', privacyPolicy: 'Privacidad', terms: 'Términos', dataDeletion: 'Eliminación de datos', backToTop: 'Volver arriba',
+    footerDescription: 'Consultoría, ingeniería e implementación de inteligencia artificial.', footerLabel: 'Enlaces del pie', operationalAssessment: 'Diagnóstico operativo', automation: 'Automatización con IA', agents: 'Agentes y asistentes', privateAi: 'IA privada e híbrida', legalAi: 'IA para el sector legal', whatIs: 'Qué es AUTONOMYX', howWeStart: 'Cómo comenzamos', contact: 'Contacto', coverage: 'Cobertura', dominicanRepublic: 'República Dominicana', latinAmerica: 'América Latina', privacyPolicy: 'Privacidad', terms: 'Términos', dataDeletion: 'Eliminación de datos', backToTop: 'Volver arriba',
   },
   en: {
     start: 'Get started', capabilities: 'Capabilities', company: 'Company',
@@ -121,7 +125,7 @@ const pageCopy = {
     softwareBefore: 'The result is a company where ', softwareStrong: 'AI agents run end-to-end processes autonomously', softwareMiddle: ', while your team focuses on ', softwareDecision: 'the highest-impact decisions.',
     evaluationAlt: 'Operations center supervising industrial systems', evaluationEyebrow: 'Operational assessment', evaluationTitle: 'First, we identify where action is worth taking.', evaluationBody: 'In 5–10 business days, we analyze a specific area of your operations. You receive:', evaluationDeliverables: ['A map of opportunities prioritized by economic impact', 'A viable pilot with defined scope and architecture', 'A 4-week implementation roadmap'], explore: 'Explore an opportunity',
     principlesTitle: 'Technology in service of outcomes.', faqEyebrow: 'Frequently asked questions', faqTitle: 'What you need to know.', nextSteps: 'Next steps', evaluate: 'Evaluate an opportunity', whatsapp: 'Message us on WhatsApp',
-    footerDescription: 'Artificial intelligence consulting, engineering, and implementation.', footerLabel: 'Footer links', operationalAssessment: 'Operational assessment', automation: 'AI automation', agents: 'Agents and assistants', privateAi: 'Private and hybrid AI', whatIs: 'What is AUTONOMYX', howWeStart: 'How we begin', contact: 'Contact', coverage: 'Coverage', dominicanRepublic: 'Dominican Republic', latinAmerica: 'Latin America', privacyPolicy: 'Privacy', terms: 'Terms', dataDeletion: 'Data deletion', backToTop: 'Back to top',
+    footerDescription: 'Artificial intelligence consulting, engineering, and implementation.', footerLabel: 'Footer links', operationalAssessment: 'Operational assessment', automation: 'AI automation', agents: 'Agents and assistants', privateAi: 'Private and hybrid AI', legalAi: 'AI for the legal sector', whatIs: 'What is AUTONOMYX', howWeStart: 'How we begin', contact: 'Contact', coverage: 'Coverage', dominicanRepublic: 'Dominican Republic', latinAmerica: 'Latin America', privacyPolicy: 'Privacy', terms: 'Terms', dataDeletion: 'Data deletion', backToTop: 'Back to top',
   },
 }
 
@@ -198,7 +202,7 @@ function CapabilityGlyph({ type }: { type: CapabilityGlyphType }) {
 
 function Brand({ inverse = false, locale = 'es' }: { inverse?: boolean; locale?: Locale }) {
   return (
-    <a className={`brand${inverse ? ' brand-inverse' : ''}`} href="#inicio" aria-label={locale === 'es' ? 'AUTONOMYX, ir al inicio' : 'AUTONOMYX, go to the top'}>
+    <a className={`brand${inverse ? ' brand-inverse' : ''}`} href="/#inicio" aria-label={locale === 'es' ? 'AUTONOMYX, ir al inicio' : 'AUTONOMYX, go to the top'}>
       <span className="brand-symbol">
         <img src="/brand/autonomyx-logo-transparent.png" alt="" width="1024" height="1024" decoding="async" />
       </span>
@@ -306,7 +310,100 @@ function ContactModal({ open, onClose, locale }: { open: boolean; onClose: () =>
   )
 }
 
-function App() {
+function SubPage({ page, onContact, evaluate, whatsapp, nextSteps }: { page: SitePage; onContact: () => void; evaluate: string; whatsapp: string; nextSteps: string }) {
+  return (
+    <>
+      <section className="hero page-hero" id="inicio">
+        <div className="hero-video-slot" aria-hidden="true">
+          <img className="hero-video" src={page.heroImage} alt="" width="1536" height="1024" decoding="async" fetchPriority="high" />
+        </div>
+        <div className="hero-content">
+          <nav className="page-crumbs" aria-label="Ruta">
+            <a href="/">AUTONOMYX</a>
+            {page.crumbs.map((crumb) => (
+              <span key={crumb.label}>
+                <i aria-hidden="true">/</i>
+                {crumb.href ? <a href={crumb.href}>{crumb.label}</a> : <b aria-current="page">{crumb.label}</b>}
+              </span>
+            ))}
+          </nav>
+          <h1><span>{page.h1[0]}</span>{' '}<span>{page.h1[1]}</span></h1>
+          <p className="hero-subtitle">{page.subtitle}</p>
+          <button className="hero-cta" type="button" onClick={onContact}>{evaluate} <Arrow/></button>
+        </div>
+      </section>
+
+      <section className="manifesto page-width">
+        <p data-reveal="up">{page.manifesto.before}<strong>{page.manifesto.strong}</strong>{page.manifesto.middle}<strong>{page.manifesto.strong2}</strong>{page.manifesto.after}</p>
+      </section>
+
+      <section className="capabilities page-width" aria-labelledby="page-list-title">
+        <h2 id="page-list-title" data-reveal="up">{page.listTitle}</h2>
+        <div className="capability-list">
+          {page.items.map((item) => (
+            <article className="capability-row page-row" key={item.title} data-reveal="up">
+              <p>{item.copy}</p>
+              <CapabilityGlyph type={item.glyph} />
+              <h3>{item.title}</h3>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="evaluation page-control">
+        <div className="evaluation-inner page-width">
+          <div className="evaluation-visual" data-reveal="clip">
+            <img className="evaluation-photo" src={page.control.image} alt={page.control.alt} loading="lazy" decoding="async" />
+          </div>
+          <div className="evaluation-copy" data-reveal="right">
+            <p className="eyebrow">{page.control.eyebrow}</p>
+            <h2>{page.control.title}</h2>
+            <p>{page.control.body}</p>
+            <ul className="evaluation-deliverables">
+              {page.control.bullets.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+            <button className="outline-button" type="button" onClick={onContact}>{evaluate} <Arrow/></button>
+          </div>
+        </div>
+      </section>
+
+      <section className="faq page-width" aria-labelledby="page-faq-title">
+        <div className="faq-heading" data-reveal="left">
+          <p className="eyebrow">Preguntas frecuentes</p>
+          <h2 id="page-faq-title">Lo que necesita saber.</h2>
+        </div>
+        <div className="faq-list">
+          {page.faqs.map((faq) => (
+            <details key={faq.question} data-reveal="right">
+              <summary>{faq.question}<span>+</span></summary>
+              <p>{faq.answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section className="related page-width" aria-labelledby="related-title">
+        <p className="eyebrow" id="related-title">Siga explorando</p>
+        <div className="related-list">
+          {page.related.map((link) => (
+            <a href={link.href} key={link.href} data-reveal="up">
+              <span><b>{link.label}</b><small>{link.copy}</small></span>
+              <Arrow/>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section className="dual-cta page-width" aria-label={nextSteps}>
+        <button className="cta-panel cta-light" type="button" onClick={onContact} data-reveal="left"><span>{evaluate}</span><Arrow/></button>
+        <a className="cta-panel cta-dark" href={whatsappHref('es')} target="_blank" rel="noopener noreferrer" data-reveal="right"><span>{whatsapp}</span><Arrow diagonal/></a>
+      </section>
+    </>
+  )
+}
+
+function App({ path = '/' }: { path?: string }) {
+  const page = findSitePage(path)
   const [contactOpen, setContactOpen] = useState(false)
   const [locale, setLocale] = useState<Locale>('es')
   const [activeIndustry, setActiveIndustry] = useState(0)
@@ -320,8 +417,8 @@ function App() {
 
   useEffect(() => {
     const browserLanguage = window.navigator.languages?.[0] ?? window.navigator.language
-    setLocale(browserLanguage.toLowerCase().startsWith('es') ? 'es' : 'en')
-  }, [])
+    setLocale(page || browserLanguage.toLowerCase().startsWith('es') ? 'es' : 'en')
+  }, [page])
 
   useEffect(() => {
     document.documentElement.lang = locale
@@ -418,6 +515,7 @@ function App() {
         </div>
       </header>
       <main>
+        {page ? <SubPage page={page} onContact={openContact} evaluate={copy.evaluate} whatsapp={copy.whatsapp} nextSteps={copy.nextSteps} /> : <>
         <section className="hero" id="inicio">
           <div className="hero-video-slot" aria-hidden="true">
             <video className="hero-video" autoPlay muted loop playsInline preload="metadata">
@@ -479,6 +577,7 @@ function App() {
                   <p>{area.label}</p>
                   <h2>{area.headline}</h2>
                   <span>{area.description}</span>
+                  {area.href ? <a className="industry-link" href={area.href} tabIndex={index === activeIndustry ? 0 : -1}>{area.linkLabel} <Arrow/></a> : null}
                 </div>
               </article>
             ))}
@@ -496,7 +595,7 @@ function App() {
               <article className="capability-row" key={capability.title} data-reveal="up">
                 <p>{capability.copy}</p>
                 <CapabilityGlyph type={capability.glyph} />
-                <h3>{capability.title}</h3>
+                <h3>{capability.href ? <a className="capability-link" href={capability.href}>{capability.title}</a> : capability.title}</h3>
                 <Arrow/>
               </article>
             ))}
@@ -561,6 +660,7 @@ function App() {
           <button className="cta-panel cta-light" type="button" onClick={openContact} data-reveal="left"><span>{copy.evaluate}</span><Arrow/></button>
           <a className="cta-panel cta-dark" href={whatsappHref(locale)} target="_blank" rel="noopener noreferrer" data-reveal="right"><span>{copy.whatsapp}</span><Arrow diagonal/></a>
         </section>
+        </>}
       </main>
 
       <footer className="footer page-width">
@@ -570,8 +670,8 @@ function App() {
             <p>{copy.footerDescription}</p>
           </div>
           <nav aria-label={copy.footerLabel}>
-            <div data-reveal="up"><b>{copy.capabilities}</b><a href="#capacidades">{copy.operationalAssessment}</a><a href="#capacidades">{copy.automation}</a><a href="#capacidades">{copy.agents}</a><a href="#capacidades">{copy.privateAi}</a></div>
-            <div data-reveal="up"><b>{copy.company}</b><a href="#empresa">{copy.whatIs}</a><a href="#enfoque">{copy.howWeStart}</a><button type="button" onClick={openContact}>{copy.contact}</button></div>
+            <div data-reveal="up"><b>{copy.capabilities}</b><a href="/#capacidades">{copy.operationalAssessment}</a><a href="/#capacidades">{copy.automation}</a><a href="/agentes-de-ia">{copy.agents}</a><a href="/#capacidades">{copy.privateAi}</a><a href="/industrias/legal">{copy.legalAi}</a></div>
+            <div data-reveal="up"><b>{copy.company}</b><a href="/#empresa">{copy.whatIs}</a><a href="/#enfoque">{copy.howWeStart}</a><button type="button" onClick={openContact}>{copy.contact}</button></div>
             <div data-reveal="up"><b>{copy.coverage}</b><span>{copy.dominicanRepublic}</span><span>{copy.latinAmerica}</span><a href="mailto:alejandro@autonomyxdr.com">alejandro@autonomyxdr.com</a><a href={whatsappHref(locale)} target="_blank" rel="noopener noreferrer">{WHATSAPP_DISPLAY}</a></div>
           </nav>
         </div>

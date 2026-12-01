@@ -6,6 +6,11 @@
 
 - [AUTONOMYX](https://autonomyxdr.com/): información canónica sobre la empresa, sus servicios, metodología y contacto.
 
+## Páginas
+
+- [Agentes de IA para empresas](https://autonomyxdr.com/agentes-de-ia): agentes que ejecutan procesos completos de la operación, conectados a los sistemas de la empresa y con sus reglas.
+- [Inteligencia artificial para el sector legal](https://autonomyxdr.com/industrias/legal): investigación y análisis jurídico con citas verificables.
+
 ## Servicios principales
 
 - Consultoría estratégica de inteligencia artificial aplicada al negocio.
