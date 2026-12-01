@@ -946,7 +946,7 @@ section[id] { scroll-margin-top: 104px; }
 
 .footer-main nav {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 32px;
 }
 
@@ -1171,6 +1171,7 @@ section[id] { scroll-margin-top: 104px; }
 
 /* Páginas de servicio e industria */
 .page-hero { min-height: 82svh; }
+main:has(> .page-hero) { overflow-x: clip; }
 .page-hero .hero-content h1 { font-size: clamp(40px, 5.4vw, 80px); }
 .page-crumbs {
   margin: 0 0 30px;

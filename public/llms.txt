@@ -10,6 +10,9 @@
 
 - [Agentes de IA para empresas](https://autonomyxdr.com/agentes-de-ia): agentes que ejecutan procesos completos de la operación, conectados a los sistemas de la empresa y con sus reglas.
 - [Inteligencia artificial para el sector legal](https://autonomyxdr.com/industrias/legal): investigación y análisis jurídico con citas verificables.
+- [Inteligencia artificial para la construcción](https://autonomyxdr.com/industrias/construccion): supervisión de obras con avance desde el iPad, cronograma de Project, desviaciones, reportes y recomendaciones semanales.
+- [Inteligencia artificial para medios digitales](https://autonomyxdr.com/industrias/medios-digitales): automatización editorial del tema a la publicación, con aprobación del editor.
+- [Inteligencia artificial para agencias de medios](https://autonomyxdr.com/industrias/agencias-de-medios): producción de piezas y video con IA, aprobación y publicación programada en redes.
 
 ## Servicios principales
 
