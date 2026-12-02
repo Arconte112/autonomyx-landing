@@ -8,6 +8,8 @@
 
 ## Páginas
 
+- [Automatización de procesos con IA](https://autonomyxdr.com/automatizacion-con-ia): procesos completos de la operación, de la información que entra a la acción en sus sistemas, con reglas y aprobaciones.
+- [Integración de la IA con sus sistemas](https://autonomyxdr.com/integracion-de-sistemas): conexión con ERP, CRM, bases de datos y documentos, con permisos por sistema y por acción.
 - [Agentes de IA para empresas](https://autonomyxdr.com/agentes-de-ia): agentes que ejecutan procesos completos de la operación, conectados a los sistemas de la empresa y con sus reglas.
 - [Inteligencia artificial para el sector legal](https://autonomyxdr.com/industrias/legal): investigación y análisis jurídico con citas verificables.
 - [Inteligencia artificial para la construcción](https://autonomyxdr.com/industrias/construccion): supervisión de obras con avance desde el iPad, cronograma de Project, desviaciones, reportes y recomendaciones semanales.

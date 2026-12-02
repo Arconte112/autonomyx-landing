@@ -47,9 +47,9 @@ const impactAreasByLocale: Record<Locale, ImpactArea[]> = {
 const capabilitiesByLocale: Record<Locale, Capability[]> = {
   es: [
     { title: 'Diagnóstico operativo', copy: 'Identificamos dónde existe una oportunidad económica real antes de decidir qué construir.', glyph: 'diagnostic' },
-    { title: 'Automatización inteligente', copy: 'Conectamos reglas, datos e inteligencia artificial para ejecutar procesos con menos fricción.', glyph: 'automation' },
+    { title: 'Automatización inteligente', copy: 'Conectamos reglas, datos e inteligencia artificial para ejecutar procesos con menos fricción.', glyph: 'automation', href: '/automatizacion-con-ia' },
     { title: 'Agentes y asistentes', copy: 'Creamos sistemas que investigan, recomiendan, responden y actúan dentro de límites definidos.', glyph: 'agents', href: '/agentes-de-ia' },
-    { title: 'Integración empresarial', copy: 'Llevamos la IA a las aplicaciones, documentos, APIs y bases de datos que la empresa ya utiliza.', glyph: 'integration' },
+    { title: 'Integración empresarial', copy: 'Llevamos la IA a las aplicaciones, documentos, APIs y bases de datos que la empresa ya utiliza.', glyph: 'integration', href: '/integracion-de-sistemas' },
     { title: 'IA privada e híbrida', copy: 'Diseñamos la arquitectura según los requisitos de control, privacidad, rendimiento y costo.', glyph: 'private' },
   ],
   en: [
@@ -670,7 +670,7 @@ function App({ path = '/' }: { path?: string }) {
             <p>{copy.footerDescription}</p>
           </div>
           <nav aria-label={copy.footerLabel}>
-            <div data-reveal="up"><b>{copy.capabilities}</b><a href="/#capacidades">{copy.operationalAssessment}</a><a href="/#capacidades">{copy.automation}</a><a href="/agentes-de-ia">{copy.agents}</a><a href="/#capacidades">{copy.privateAi}</a></div>
+            <div data-reveal="up"><b>{copy.capabilities}</b><a href="/#capacidades">{copy.operationalAssessment}</a><a href="/automatizacion-con-ia">{copy.automation}</a><a href="/agentes-de-ia">{copy.agents}</a><a href="/#capacidades">{copy.privateAi}</a></div>
             <div data-reveal="up"><b>{copy.industriesTitle}</b><a href="/industrias/legal">{copy.legalAi}</a><a href="/industrias/construccion">{copy.constructionAi}</a><a href="/industrias/medios-digitales">{copy.digitalMediaAi}</a><a href="/industrias/agencias-de-medios">{copy.mediaAgenciesAi}</a></div>
             <div data-reveal="up"><b>{copy.company}</b><a href="/#empresa">{copy.whatIs}</a><a href="/#enfoque">{copy.howWeStart}</a><button type="button" onClick={openContact}>{copy.contact}</button></div>
             <div data-reveal="up"><b>{copy.coverage}</b><span>{copy.dominicanRepublic}</span><span>{copy.latinAmerica}</span><a href="mailto:alejandro@autonomyxdr.com">alejandro@autonomyxdr.com</a><a href={whatsappHref(locale)} target="_blank" rel="noopener noreferrer">{WHATSAPP_DISPLAY}</a></div>
