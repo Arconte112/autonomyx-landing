@@ -9,7 +9,7 @@ const serverEntryPath = path.join(projectDirectory, 'tmp', 'ssr', 'entry-server.
 const placeholder = '<div id="root"></div>'
 const origin = 'https://autonomyxdr.com'
 
-const [{ render, sitePages }, template] = await Promise.all([
+const [{ render, sitePages, AUTO_OPS_META }, template] = await Promise.all([
   import(pathToFileURL(serverEntryPath).href),
   readFile(indexPath, 'utf8'),
 ])
@@ -79,6 +79,11 @@ const pageHtml = (page) => {
     },
   ]
 
+  return withMeta(page, graph)
+}
+
+const withMeta = (page, graph) => {
+  const url = `${origin}${page.path}`
   let html = template
   html = replaceOnce(html, /<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(page.seoTitle)}</title>`)
   html = replaceOnce(html, /<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${escapeHtml(page.description)}" />`)
@@ -102,4 +107,60 @@ for (const page of sitePages) {
   await writeFile(path.join(directory, 'index.html'), pageHtml(page))
 }
 
-console.log(`Prerendered the AUTONOMYX landing and ${sitePages.length} pages into dist/.`)
+const autoOpsHtml = () => {
+  const page = AUTO_OPS_META
+  const url = `${origin}${page.path}`
+  const graph = [
+    organization,
+    website,
+    {
+      '@type': 'WebPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: page.seoTitle,
+      description: page.description,
+      inLanguage: 'es-DO',
+      isPartOf: { '@id': `${origin}/#website` },
+      about: { '@id': `${url}#software` },
+      primaryImageOfPage: { '@type': 'ImageObject', url: `${origin}${page.image}` },
+      breadcrumb: { '@id': `${url}#breadcrumb` },
+      mainEntity: { '@id': `${url}#software` },
+    },
+    {
+      '@type': 'SoftwareApplication',
+      '@id': `${url}#software`,
+      name: 'Auto Ops',
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Web',
+      description: page.description,
+      url,
+      image: `${origin}${page.image}`,
+      publisher: { '@id': `${origin}/#organization` },
+      offers: page.plans.map((plan) => ({
+        '@type': 'Offer',
+        name: plan.name,
+        description: plan.audience,
+        price: plan.price,
+        priceCurrency: 'DOP',
+        priceSpecification: { '@type': 'UnitPriceSpecification', price: plan.price, priceCurrency: 'DOP', unitText: 'MONTH', valueAddedTaxIncluded: false },
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${url}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'AUTONOMYX', item: `${origin}/` },
+        { '@type': 'ListItem', position: 2, name: 'Auto Ops', item: url },
+      ],
+    },
+  ]
+  return withMeta(page, graph)
+}
+
+{
+  const directory = path.join(distDirectory, ...AUTO_OPS_META.path.split('/').filter(Boolean))
+  await mkdir(directory, { recursive: true })
+  await writeFile(path.join(directory, 'index.html'), autoOpsHtml())
+}
+
+console.log(`Prerendered the AUTONOMYX landing, ${sitePages.length} pages and Auto Ops into dist/.`)

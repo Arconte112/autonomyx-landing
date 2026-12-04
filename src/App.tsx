@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { findSitePage, type SitePage } from './sitePages'
+import { AUTO_OPS_PATH, AutoOpsPage } from './AutoOpsPage'
 
 type Locale = 'es' | 'en'
 
@@ -404,6 +405,7 @@ function SubPage({ page, onContact, evaluate, whatsapp, nextSteps }: { page: Sit
 
 function App({ path = '/' }: { path?: string }) {
   const page = findSitePage(path)
+  const isAutoOps = path.replace(/\/+$/, '') === AUTO_OPS_PATH
   const [contactOpen, setContactOpen] = useState(false)
   const [locale, setLocale] = useState<Locale>('es')
   const [activeIndustry, setActiveIndustry] = useState(0)
@@ -417,8 +419,8 @@ function App({ path = '/' }: { path?: string }) {
 
   useEffect(() => {
     const browserLanguage = window.navigator.languages?.[0] ?? window.navigator.language
-    setLocale(page || browserLanguage.toLowerCase().startsWith('es') ? 'es' : 'en')
-  }, [page])
+    setLocale(page || isAutoOps || browserLanguage.toLowerCase().startsWith('es') ? 'es' : 'en')
+  }, [page, isAutoOps])
 
   useEffect(() => {
     document.documentElement.lang = locale
@@ -515,7 +517,7 @@ function App({ path = '/' }: { path?: string }) {
         </div>
       </header>
       <main>
-        {page ? <SubPage page={page} onContact={openContact} evaluate={copy.evaluate} whatsapp={copy.whatsapp} nextSteps={copy.nextSteps} /> : <>
+        {isAutoOps ? <AutoOpsPage onContact={openContact} whatsappHref={whatsappHref('es')} /> : page ? <SubPage page={page} onContact={openContact} evaluate={copy.evaluate} whatsapp={copy.whatsapp} nextSteps={copy.nextSteps} /> : <>
         <section className="hero" id="inicio">
           <div className="hero-video-slot" aria-hidden="true">
             <video className="hero-video" autoPlay muted loop playsInline preload="metadata">
@@ -667,14 +669,18 @@ function App({ path = '/' }: { path?: string }) {
         <div className="footer-main">
           <div data-reveal="up">
             <Brand locale={locale} />
-            <p>{copy.footerDescription}</p>
+            <p>{isAutoOps ? 'Sistemas avanzados de inteligencia artificial para industrias y operaciones complejas. República Dominicana.' : copy.footerDescription}</p>
           </div>
-          <nav aria-label={copy.footerLabel}>
+          {isAutoOps ? <nav aria-label="Auto Ops">
+            <div data-reveal="up"><b>Auto Ops</b><a href="#producto">Producto</a><a href="#modulos">Módulos</a><a href="#planes">Planes</a></div>
+            <div data-reveal="up"><b>AUTONOMYX</b><a href="/">autonomyxdr.com</a><button type="button" onClick={openContact}>Evaluar una operación</button></div>
+            <div data-reveal="up"><b>Contacto</b><a href="mailto:alejandro@autonomyxdr.com">alejandro@autonomyxdr.com</a><span>Santo Domingo, República Dominicana</span></div>
+          </nav> : <nav aria-label={copy.footerLabel}>
             <div data-reveal="up"><b>{copy.capabilities}</b><a href="/#capacidades">{copy.operationalAssessment}</a><a href="/automatizacion-con-ia">{copy.automation}</a><a href="/agentes-de-ia">{copy.agents}</a><a href="/#capacidades">{copy.privateAi}</a></div>
             <div data-reveal="up"><b>{copy.industriesTitle}</b><a href="/industrias/legal">{copy.legalAi}</a><a href="/industrias/construccion">{copy.constructionAi}</a><a href="/industrias/medios-digitales">{copy.digitalMediaAi}</a><a href="/industrias/agencias-de-medios">{copy.mediaAgenciesAi}</a></div>
             <div data-reveal="up"><b>{copy.company}</b><a href="/#empresa">{copy.whatIs}</a><a href="/#enfoque">{copy.howWeStart}</a><button type="button" onClick={openContact}>{copy.contact}</button></div>
             <div data-reveal="up"><b>{copy.coverage}</b><span>{copy.dominicanRepublic}</span><span>{copy.latinAmerica}</span><a href="mailto:alejandro@autonomyxdr.com">alejandro@autonomyxdr.com</a><a href={whatsappHref(locale)} target="_blank" rel="noopener noreferrer">{WHATSAPP_DISPLAY}</a></div>
-          </nav>
+          </nav>}
         </div>
         <div className="footer-bottom" data-reveal="up">
           <span>© {new Date().getFullYear()} AUTONOMYX SRL</span>
