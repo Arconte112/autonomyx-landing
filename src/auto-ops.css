@@ -71,6 +71,9 @@
 .aops-hero-figure { margin: 0; }
 .aops-hero-frame { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; border: 1px solid var(--stage-line); background: var(--stage); }
 .aops-hero-figure .aops-note { margin-top: 14px; }
+.aops-video { aspect-ratio: 16 / 9; object-fit: contain; background: #000; }
+.aops-video-tall { display: none; aspect-ratio: 9 / 16; }
+@media (max-width: 760px) { .aops-video-wide { display: none; } .aops-video-tall { display: block; max-height: 86vh; width: auto; max-width: 100%; margin: 0 auto; } }
 
 /* Ver y actuar */
 .aops-ask { display: grid; grid-template-columns: 4fr 8fr; gap: 48px; align-items: start; }

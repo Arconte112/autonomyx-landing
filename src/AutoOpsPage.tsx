@@ -19,11 +19,15 @@ export const AUTO_OPS_META = {
 const media = (name: string) => `/media/auto-ops/${name}.webp`
 
 /*
- * Video del inicio: todavía no existe. Mientras HERO_VIDEO sea null, el bloque muestra
- * una pantalla real del sistema, sin botón de reproducir. Cuando el video esté listo,
- * basta con rellenar src (y poster) para que se muestre con sus controles.
+ * Video del inicio (45 s): 16:9 en escritorio y 9:16 en el teléfono. Sin reproducción
+ * automática; preload="none" para que solo se descargue el que la persona reproduce.
+ * Con HERO_VIDEO en null, el bloque vuelve a mostrar la pantalla real del sistema.
  */
-const HERO_VIDEO: { src: string; poster: string; label: string } | null = null
+const HERO_VIDEO: { wide: { src: string; poster: string }; tall: { src: string; poster: string }; label: string } | null = {
+  wide: { src: '/media/auto-ops/auto-ops-45s-16x9.mp4', poster: media('auto-ops-video-16x9') },
+  tall: { src: '/media/auto-ops/auto-ops-45s-9x16.mp4', poster: media('auto-ops-video-9x16') },
+  label: 'Video de Auto Ops: ventas, compras e inventario, distribución, facturación y el Asistente en empresas de distintos sectores',
+}
 
 const QUESTIONS = [
   { k: 'Compras · Acción', q: 'Prepara la orden de compra de lo que está bajo mínimo.', img: 'd-compra', mimg: 'd-compra-m', w: 1600, h: 1049, mw: 1550, mh: 538, cap: 'El Asistente preparó la orden; espera la confirmación de una persona', mods: 'Compras · Inventario' },
@@ -121,7 +125,10 @@ export function AutoOpsPage({ onContact, whatsappHref }: { onContact: () => void
         </div>
         <div className="aops-w aops-hero-media">
           {HERO_VIDEO ? (
-            <video className="aops-hero-frame" src={HERO_VIDEO.src} poster={HERO_VIDEO.poster} controls playsInline preload="none" aria-label={HERO_VIDEO.label} />
+            <>
+              <video className="aops-hero-frame aops-video aops-video-wide" src={HERO_VIDEO.wide.src} poster={HERO_VIDEO.wide.poster} width={1920} height={1080} controls playsInline preload="none" aria-label={HERO_VIDEO.label} />
+              <video className="aops-hero-frame aops-video aops-video-tall" src={HERO_VIDEO.tall.src} poster={HERO_VIDEO.tall.poster} width={720} height={1280} controls playsInline preload="none" aria-label={HERO_VIDEO.label} />
+            </>
           ) : (
             <figure className="aops-hero-figure">
               <img className="aops-hero-frame" src={media('d-facturas-asistente')} width={1600} height={1000} alt="Pantalla real de Auto Ops: facturación con el Asistente abierto al lado" fetchPriority="high" />
