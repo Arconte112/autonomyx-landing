@@ -116,7 +116,7 @@ const pageCopy = {
     softwareBefore: 'El resultado es una empresa donde ', softwareStrong: 'agentes de IA operan procesos completos con autonomía', softwareMiddle: ', mientras su equipo se concentra en ', softwareDecision: 'las decisiones de mayor impacto.',
     evaluationAlt: 'Centro de operaciones supervisando sistemas industriales', evaluationEyebrow: 'Evaluación operativa', evaluationTitle: 'Primero identificamos dónde vale la pena actuar.', evaluationBody: 'En 5–10 días laborables analizamos un área concreta de su operación. Usted recibe:', evaluationDeliverables: ['Mapa de oportunidades priorizadas por impacto económico', 'Un piloto viable con alcance y arquitectura definidos', 'Hoja de ruta de implementación de 4 semanas'], explore: 'Explorar una oportunidad',
     principlesTitle: 'La tecnología al servicio del resultado.', faqEyebrow: 'Preguntas frecuentes', faqTitle: 'Lo que necesita saber.', nextSteps: 'Próximos pasos', evaluate: 'Evaluar una oportunidad', whatsapp: 'Escríbanos por WhatsApp',
-    footerDescription: 'Consultoría, ingeniería e implementación de inteligencia artificial.', footerLabel: 'Enlaces del pie', operationalAssessment: 'Diagnóstico operativo', automation: 'Automatización con IA', agents: 'Agentes y asistentes', privateAi: 'IA privada e híbrida', legalAi: 'Legal', constructionAi: 'Construcción', digitalMediaAi: 'Medios digitales', mediaAgenciesAi: 'Agencias de medios', industriesTitle: 'Industrias', whatIs: 'Qué es AUTONOMYX', howWeStart: 'Cómo comenzamos', contact: 'Contacto', coverage: 'Cobertura', dominicanRepublic: 'República Dominicana', latinAmerica: 'América Latina', privacyPolicy: 'Privacidad', terms: 'Términos', dataDeletion: 'Eliminación de datos', backToTop: 'Volver arriba',
+    footerDescription: 'Consultoría, ingeniería e implementación de inteligencia artificial.', footerLabel: 'Enlaces del pie', operationalAssessment: 'Diagnóstico operativo', automation: 'Automatización con IA', agents: 'Agentes y asistentes', integration: 'Integración de sistemas', einvoicing: 'Facturación electrónica e-CF', privateAi: 'IA privada e híbrida', legalAi: 'Legal', constructionAi: 'Construcción', digitalMediaAi: 'Medios digitales', mediaAgenciesAi: 'Agencias de medios', industriesTitle: 'Industrias', whatIs: 'Qué es AUTONOMYX', howWeStart: 'Cómo comenzamos', contact: 'Contacto', coverage: 'Cobertura', dominicanRepublic: 'República Dominicana', latinAmerica: 'América Latina', privacyPolicy: 'Privacidad', terms: 'Términos', dataDeletion: 'Eliminación de datos', backToTop: 'Volver arriba',
   },
   en: {
     start: 'Get started', capabilities: 'Capabilities', company: 'Company',
@@ -126,7 +126,7 @@ const pageCopy = {
     softwareBefore: 'The result is a company where ', softwareStrong: 'AI agents run end-to-end processes autonomously', softwareMiddle: ', while your team focuses on ', softwareDecision: 'the highest-impact decisions.',
     evaluationAlt: 'Operations center supervising industrial systems', evaluationEyebrow: 'Operational assessment', evaluationTitle: 'First, we identify where action is worth taking.', evaluationBody: 'In 5–10 business days, we analyze a specific area of your operations. You receive:', evaluationDeliverables: ['A map of opportunities prioritized by economic impact', 'A viable pilot with defined scope and architecture', 'A 4-week implementation roadmap'], explore: 'Explore an opportunity',
     principlesTitle: 'Technology in service of outcomes.', faqEyebrow: 'Frequently asked questions', faqTitle: 'What you need to know.', nextSteps: 'Next steps', evaluate: 'Evaluate an opportunity', whatsapp: 'Message us on WhatsApp',
-    footerDescription: 'Artificial intelligence consulting, engineering, and implementation.', footerLabel: 'Footer links', operationalAssessment: 'Operational assessment', automation: 'AI automation', agents: 'Agents and assistants', privateAi: 'Private and hybrid AI', legalAi: 'Legal', constructionAi: 'Construction', digitalMediaAi: 'Digital media', mediaAgenciesAi: 'Media agencies', industriesTitle: 'Industries', whatIs: 'What is AUTONOMYX', howWeStart: 'How we begin', contact: 'Contact', coverage: 'Coverage', dominicanRepublic: 'Dominican Republic', latinAmerica: 'Latin America', privacyPolicy: 'Privacy', terms: 'Terms', dataDeletion: 'Data deletion', backToTop: 'Back to top',
+    footerDescription: 'Artificial intelligence consulting, engineering, and implementation.', footerLabel: 'Footer links', operationalAssessment: 'Operational assessment', automation: 'AI automation', agents: 'Agents and assistants', integration: 'Systems integration', einvoicing: 'E-invoicing (e-CF)', privateAi: 'Private and hybrid AI', legalAi: 'Legal', constructionAi: 'Construction', digitalMediaAi: 'Digital media', mediaAgenciesAi: 'Media agencies', industriesTitle: 'Industries', whatIs: 'What is AUTONOMYX', howWeStart: 'How we begin', contact: 'Contact', coverage: 'Coverage', dominicanRepublic: 'Dominican Republic', latinAmerica: 'Latin America', privacyPolicy: 'Privacy', terms: 'Terms', dataDeletion: 'Data deletion', backToTop: 'Back to top',
   },
 }
 
@@ -311,7 +311,8 @@ function ContactModal({ open, onClose, locale }: { open: boolean; onClose: () =>
   )
 }
 
-function SubPage({ page, onContact, evaluate, whatsapp, nextSteps }: { page: SitePage; onContact: () => void; evaluate: string; whatsapp: string; nextSteps: string }) {
+function SubPage({ page, onContact, evaluate: defaultCta, whatsapp, nextSteps }: { page: SitePage; onContact: () => void; evaluate: string; whatsapp: string; nextSteps: string }) {
+  const evaluate = page.cta ?? defaultCta
   return (
     <>
       <section className="hero page-hero" id="inicio">
@@ -338,6 +339,29 @@ function SubPage({ page, onContact, evaluate, whatsapp, nextSteps }: { page: Sit
         <p data-reveal="up">{page.manifesto.before}<strong>{page.manifesto.strong}</strong>{page.manifesto.middle}<strong>{page.manifesto.strong2}</strong>{page.manifesto.after}</p>
       </section>
 
+      {page.facts && (
+        <section className="page-facts page-width" aria-labelledby="page-facts-title">
+          <div className="page-facts-heading" data-reveal="left">
+            <p className="eyebrow">{page.facts.eyebrow}</p>
+            <h2 id="page-facts-title">{page.facts.title}</h2>
+            <p>{page.facts.intro}</p>
+          </div>
+          <div className="page-facts-body" data-reveal="right">
+            <dl>
+              {page.facts.rows.map((row) => (
+                <div key={row.label}><dt>{row.label}</dt><dd>{row.value}</dd></div>
+              ))}
+            </dl>
+            {page.facts.note && <p className="page-facts-note">{page.facts.note}</p>}
+            <ul className="page-sources" aria-label="Fuentes">
+              {page.facts.sources.map((source) => (
+                <li key={source.href}><a href={source.href} target="_blank" rel="noopener noreferrer">{source.label}</a></li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
       <section className="capabilities page-width" aria-labelledby="page-list-title">
         <h2 id="page-list-title" data-reveal="up">{page.listTitle}</h2>
         <div className="capability-list">
@@ -351,9 +375,44 @@ function SubPage({ page, onContact, evaluate, whatsapp, nextSteps }: { page: Sit
         </div>
       </section>
 
+      {page.screens && (
+        <section className="page-screens page-width" aria-labelledby="page-screens-title">
+          <p className="eyebrow">{page.screens.eyebrow}</p>
+          <h2 id="page-screens-title" data-reveal="up">{page.screens.title}</h2>
+          <div className="page-screens-grid">
+            {page.screens.items.map((screen) => (
+              <figure key={screen.image} data-reveal="up">
+                <img src={screen.image} alt={screen.alt} width={screen.width} height={screen.height} loading="lazy" decoding="async" />
+                <figcaption>{screen.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <p className="page-screens-note">{page.screens.note}</p>
+        </section>
+      )}
+
+      {page.example && (
+        <section className="page-example page-width" aria-labelledby="page-example-title">
+          <div className="page-example-heading" data-reveal="left">
+            <p className="eyebrow">{page.example.eyebrow}</p>
+            <h2 id="page-example-title">{page.example.title}</h2>
+            <p>{page.example.intro}</p>
+          </div>
+          <ol className="page-example-steps">
+            {page.example.steps.map((step, index) => (
+              <li key={step.title} data-reveal="right">
+                <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                <div><h3>{step.title}</h3><p>{step.copy}</p></div>
+              </li>
+            ))}
+          </ol>
+          {page.example.note && <p className="page-screens-note">{page.example.note}</p>}
+        </section>
+      )}
+
       <section className="evaluation page-control">
         <div className="evaluation-inner page-width">
-          <div className="evaluation-visual" data-reveal="clip">
+          <div className={page.controlIsScreen ? 'evaluation-visual is-screen' : 'evaluation-visual'} data-reveal="clip">
             <img className="evaluation-photo" src={page.control.image} alt={page.control.alt} loading="lazy" decoding="async" />
           </div>
           <div className="evaluation-copy" data-reveal="right">
@@ -672,11 +731,11 @@ function App({ path = '/' }: { path?: string }) {
             <p>{isAutoOps ? 'Sistemas avanzados de inteligencia artificial para industrias y operaciones complejas. República Dominicana.' : copy.footerDescription}</p>
           </div>
           {isAutoOps ? <nav aria-label="Auto Ops">
-            <div data-reveal="up"><b>Auto Ops</b><a href="#producto">Producto</a><a href="#modulos">Módulos</a><a href="#planes">Planes</a></div>
+            <div data-reveal="up"><b>Auto Ops</b><a href="#producto">Producto</a><a href="#modulos">Módulos</a><a href="#planes">Planes</a><a href="/facturacion-electronica">Facturación electrónica e-CF</a></div>
             <div data-reveal="up"><b>AUTONOMYX</b><a href="/">autonomyxdr.com</a><button type="button" onClick={openContact}>Evaluar una operación</button></div>
             <div data-reveal="up"><b>Contacto</b><a href="mailto:alejandro@autonomyxdr.com">alejandro@autonomyxdr.com</a><span>Santo Domingo, República Dominicana</span></div>
           </nav> : <nav aria-label={copy.footerLabel}>
-            <div data-reveal="up"><b>{copy.capabilities}</b><a href="/#capacidades">{copy.operationalAssessment}</a><a href="/automatizacion-con-ia">{copy.automation}</a><a href="/agentes-de-ia">{copy.agents}</a><a href="/auto-ops">Auto Ops</a><a href="/#capacidades">{copy.privateAi}</a></div>
+            <div data-reveal="up"><b>{copy.capabilities}</b><a href="/#capacidades">{copy.operationalAssessment}</a><a href="/automatizacion-con-ia">{copy.automation}</a><a href="/agentes-de-ia">{copy.agents}</a><a href="/integracion-de-sistemas">{copy.integration}</a><a href="/auto-ops">Auto Ops</a><a href="/facturacion-electronica">{copy.einvoicing}</a><a href="/#capacidades">{copy.privateAi}</a></div>
             <div data-reveal="up"><b>{copy.industriesTitle}</b><a href="/industrias/legal">{copy.legalAi}</a><a href="/industrias/construccion">{copy.constructionAi}</a><a href="/industrias/medios-digitales">{copy.digitalMediaAi}</a><a href="/industrias/agencias-de-medios">{copy.mediaAgenciesAi}</a></div>
             <div data-reveal="up"><b>{copy.company}</b><a href="/#empresa">{copy.whatIs}</a><a href="/#enfoque">{copy.howWeStart}</a><button type="button" onClick={openContact}>{copy.contact}</button></div>
             <div data-reveal="up"><b>{copy.coverage}</b><span>{copy.dominicanRepublic}</span><span>{copy.latinAmerica}</span><a href="mailto:alejandro@autonomyxdr.com">alejandro@autonomyxdr.com</a><a href={whatsappHref(locale)} target="_blank" rel="noopener noreferrer">{WHATSAPP_DISPLAY}</a></div>

@@ -45,6 +45,7 @@ const pageHtml = (page) => {
       name: page.seoTitle,
       description: page.description,
       inLanguage: 'es-DO',
+      ...(page.updated ? { dateModified: page.updated } : {}),
       isPartOf: { '@id': `${origin}/#website` },
       about: { '@id': `${origin}/#organization` },
       primaryImageOfPage: { '@type': 'ImageObject', url: `${origin}${page.heroImage}` },
