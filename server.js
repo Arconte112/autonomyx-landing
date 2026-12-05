@@ -13,6 +13,16 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const distDirectory = path.join(__dirname, 'dist')
 
 app.set('trust proxy', 1)
+
+// Vista previa (NOINDEX_ALL=1): ninguna respuesta se indexa, aunque una ruta pida lo contrario.
+if (process.env.NOINDEX_ALL === '1') {
+  app.use((_request, response, next) => {
+    const setHeader = response.setHeader.bind(response)
+    response.setHeader = (name, value) => setHeader(name, String(name).toLowerCase() === 'x-robots-tag' ? 'noindex, nofollow' : value)
+    response.setHeader('X-Robots-Tag', 'noindex, nofollow')
+    next()
+  })
+}
 app.disable('x-powered-by')
 app.use(express.json({ limit: '32kb' }))
 
@@ -180,6 +190,10 @@ app.use(express.static(distDirectory, {
   index: false,
   redirect: false,
   setHeaders(response, filePath) {
+    if (filePath.includes(`${path.sep}demo-despacho${path.sep}`)) {
+      response.setHeader('X-Robots-Tag', 'noindex, nofollow')
+      response.setHeader('Cache-Control', 'no-cache')
+    }
     if (filePath.endsWith('llms.txt')) {
       response.setHeader('Content-Type', 'text/plain; charset=utf-8')
       response.setHeader('X-Robots-Tag', 'index, follow')
@@ -212,6 +226,8 @@ app.get('/terms', (_request, response) => {
 })
 
 const sitePagePattern = /^\/[a-z0-9-]+(?:\/[a-z0-9-]+)?\/?$/
+// Propuestas en vista previa: se sirven, pero no se indexan.
+const noindexPages = new Set(['/distribuidoras'])
 
 app.get(sitePagePattern, (request, response, next) => {
   const cleanPath = request.path.replace(/\/+$/, '')
@@ -219,7 +235,7 @@ app.get(sitePagePattern, (request, response, next) => {
   const filePath = path.join(distDirectory, ...cleanPath.split('/').filter(Boolean), 'index.html')
   if (!filePath.startsWith(distDirectory) || !fs.existsSync(filePath)) return next()
   response.setHeader('Content-Language', 'es-DO')
-  response.setHeader('X-Robots-Tag', 'index, follow, max-image-preview:large, max-snippet:-1')
+  response.setHeader('X-Robots-Tag', noindexPages.has(cleanPath) ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1')
   return response.sendFile(filePath)
 })
 
