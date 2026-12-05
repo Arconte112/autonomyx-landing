@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { findSitePage, type SitePage } from './sitePages'
 import { AUTO_OPS_PATH, AutoOpsPage } from './AutoOpsPage'
+import { DISTRIBUIDORAS_PATH, DistribuidorasPage } from './DistribuidorasPage'
 
 type Locale = 'es' | 'en'
 
@@ -465,6 +466,7 @@ function SubPage({ page, onContact, evaluate: defaultCta, whatsapp, nextSteps }:
 function App({ path = '/' }: { path?: string }) {
   const page = findSitePage(path)
   const isAutoOps = path.replace(/\/+$/, '') === AUTO_OPS_PATH
+  const isDistribuidoras = path.replace(/\/+$/, '') === DISTRIBUIDORAS_PATH
   const [contactOpen, setContactOpen] = useState(false)
   const [locale, setLocale] = useState<Locale>('es')
   const [activeIndustry, setActiveIndustry] = useState(0)
@@ -478,8 +480,8 @@ function App({ path = '/' }: { path?: string }) {
 
   useEffect(() => {
     const browserLanguage = window.navigator.languages?.[0] ?? window.navigator.language
-    setLocale(page || isAutoOps || browserLanguage.toLowerCase().startsWith('es') ? 'es' : 'en')
-  }, [page, isAutoOps])
+    setLocale(page || isAutoOps || isDistribuidoras || browserLanguage.toLowerCase().startsWith('es') ? 'es' : 'en')
+  }, [page, isAutoOps, isDistribuidoras])
 
   useEffect(() => {
     document.documentElement.lang = locale
@@ -576,7 +578,7 @@ function App({ path = '/' }: { path?: string }) {
         </div>
       </header>
       <main>
-        {isAutoOps ? <AutoOpsPage onContact={openContact} whatsappHref={whatsappHref('es')} /> : page ? <SubPage page={page} onContact={openContact} evaluate={copy.evaluate} whatsapp={copy.whatsapp} nextSteps={copy.nextSteps} /> : <>
+        {isAutoOps ? <AutoOpsPage onContact={openContact} whatsappHref={whatsappHref('es')} /> : isDistribuidoras ? <DistribuidorasPage onContact={openContact} whatsappHref={whatsappHref('es')} /> : page ? <SubPage page={page} onContact={openContact} evaluate={copy.evaluate} whatsapp={copy.whatsapp} nextSteps={copy.nextSteps} /> : <>
         <section className="hero" id="inicio">
           <div className="hero-video-slot" aria-hidden="true">
             <video className="hero-video" autoPlay muted loop playsInline preload="metadata">

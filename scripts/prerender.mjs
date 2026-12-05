@@ -9,7 +9,7 @@ const serverEntryPath = path.join(projectDirectory, 'tmp', 'ssr', 'entry-server.
 const placeholder = '<div id="root"></div>'
 const origin = 'https://autonomyxdr.com'
 
-const [{ render, sitePages, AUTO_OPS_META }, template] = await Promise.all([
+const [{ render, sitePages, AUTO_OPS_META, DISTRIBUIDORAS_META }, template] = await Promise.all([
   import(pathToFileURL(serverEntryPath).href),
   readFile(indexPath, 'utf8'),
 ])
@@ -164,4 +164,20 @@ const autoOpsHtml = () => {
   await writeFile(path.join(directory, 'index.html'), autoOpsHtml())
 }
 
-console.log(`Prerendered the AUTONOMYX landing, ${sitePages.length} pages and Auto Ops into dist/.`)
+// Distribuidoras: propuesta en vista previa, fuera del sitemap y sin indexar.
+{
+  const page = DISTRIBUIDORAS_META
+  const url = `${origin}${page.path}`
+  const graph = [
+    organization,
+    website,
+    { '@type': 'WebPage', '@id': `${url}#webpage`, url, name: page.seoTitle, description: page.description, inLanguage: 'es-DO', isPartOf: { '@id': `${origin}/#website` } },
+  ]
+  let html = withMeta(page, graph)
+  html = replaceOnce(html, /<meta name="robots" content="[^"]*" \/>/, `<meta name="robots" content="${page.robots}" />`)
+  const directory = path.join(distDirectory, ...page.path.split('/').filter(Boolean))
+  await mkdir(directory, { recursive: true })
+  await writeFile(path.join(directory, 'index.html'), html)
+}
+
+console.log(`Prerendered the AUTONOMYX landing, ${sitePages.length} pages, Auto Ops and Distribuidoras into dist/.`)
