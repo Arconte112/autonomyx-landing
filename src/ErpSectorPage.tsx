@@ -4,6 +4,7 @@ import './distribuidoras.css'
 import './erp-sector.css'
 import { DespachoDemo } from './DespachoDemo'
 import { ConstructoraDemo } from './demos/ConstructoraDemo'
+import { FerreteriaDemo } from './demos/FerreteriaDemo'
 
 /*
  * Molde de las páginas de campaña por sector (/erp/<sector>).
@@ -178,6 +179,69 @@ export const erpSectors: ErpSector[] = [
     related: [
       { href: '/industrias/construccion', label: 'Inteligencia artificial para la construcción', copy: 'Bitácora de obra: avance desde el iPad, cronograma, desviaciones y recomendaciones semanales.' },
       { href: '/erp/distribuidoras', label: 'ERP para distribuidoras', copy: 'Así quedó el despacho de una distribuidora: escaneo, rutas, crédito y cobros.' },
+      { href: '/facturacion-electronica', label: 'Facturación electrónica e-CF', copy: 'La factura nace del pedido y el estado de cada comprobante ante la DGII queda a la vista.' },
+    ],
+  },
+  {
+    path: '/erp/ferreterias',
+    label: 'Ferreterías',
+    seoTitle: 'ERP para ferreterías en RD: inventario, cotizaciones y crédito | AUTONOMYX',
+    socialTitle: 'Así quedó la venta de una ferretería · ERP de AUTONOMYX',
+    description: 'ERP para ferreterías: miles de artículos, cotización que pasa a pedido, crédito por cliente, entregas y existencias por sucursal. Pruebe la demo.',
+    updated: '2026-12-05',
+    image: '/media/ferreterias-demo.webp',
+    proof: 'Así quedó la venta de una ferretería con tres sucursales.',
+    lead: 'El ERP de AUTONOMYX se amolda a cómo trabaja cada empresa y personaliza cualquier flujo en 24 horas. Esta es la prueba: el vendedor cotiza entre miles de artículos, ve la existencia de cada sucursal, pasa la cotización a pedido con el crédito controlado y deja la entrega programada.',
+    demo: {
+      eyebrow: 'Pruébelo aquí · sin registrarse',
+      title: 'Cotice, venda a crédito y entregue como lo haría su mostrador.',
+      intro: 'Es el ERP con una ferretería, sus sucursales, sus artículos y sus clientes ficticios. Siga los pasos del recorrido.',
+      note: 'Demostración: Ferretería Caoba, sus sucursales, artículos, precios y clientes son ficticios. Lo que haga aquí no sale de su navegador.',
+      render: (onContact) => <FerreteriaDemo onContact={onContact} />,
+    },
+    checks: {
+      eyebrow: 'Qué controla el ERP',
+      title: 'Cada venta, con la existencia y el crédito a la vista.',
+      items: [
+        ['Artículo exacto', 'Búsqueda por nombre o código entre miles de artículos, con su unidad de venta y su precio.'],
+        ['Existencia real', 'Lo que no alcanza en una sucursal se ve antes de vender y se toma de otra con su transferencia.'],
+        ['Crédito por cliente', 'El pedido que pasa del límite del cliente queda retenido hasta que alguien lo libere o se registre un abono.'],
+        ['Entrega con dueño', 'Cada entrega sale con su camión, su fecha y la sucursal que despacha cada artículo.'],
+      ],
+    },
+    split: {
+      eyebrow: 'De la cotización a la entrega',
+      title: 'La cotización no se vuelve a escribir.',
+      body: 'La misma cotización pasa a pedido, a factura con su e-CF y a entrega. El mostrador, el almacén de cada sucursal y cobros trabajan sobre el mismo documento.',
+      rows: [
+        ['Cotización', 'Mostrador'],
+        ['Pedido y crédito', 'Gerencia'],
+        ['Entrega', 'Almacén de la sucursal'],
+      ],
+    },
+    modules: {
+      title: 'La venta es una parte. El ERP es toda la ferretería.',
+      intro: 'Artículos, sucursales, clientes, compras y cobros en el mismo sistema. Cada módulo se amolda a cómo trabaja su empresa.',
+      items: [
+        ['Catálogo grande', 'Miles de artículos con códigos, unidades de venta, listas de precios y artículos equivalentes.'],
+        ['Existencias por sucursal', 'Lo que hay en cada sucursal, transferencias entre ellas y mínimos para reponer.'],
+        ['Cotizaciones y pedidos', 'La cotización pasa a pedido sin volver a escribirla y queda el historial por cliente.'],
+        ['Crédito y cobros', 'Límite por cliente, retención del pedido, abonos y lo vencido por cliente.'],
+        ['Compras', 'Órdenes a proveedores desde lo que está bajo mínimo en cada sucursal.'],
+        ['Facturación e-CF', 'La factura sale con su e-CF desde el pedido y se ve su estado ante la DGII.'],
+      ],
+    },
+    faqs: [
+      COMMON_FAQS[0],
+      { question: '¿Aguanta miles de artículos?', answer: 'Sí. La búsqueda trabaja por nombre o por código, con la unidad de venta, el precio y la existencia de cada sucursal en el mismo resultado.' },
+      { question: '¿Ve la existencia de todas las sucursales?', answer: 'Sí. Al cotizar se ve lo que hay en cada sucursal y lo que falta en una se puede tomar de otra con su transferencia.' },
+      { question: '¿Controla el crédito de cada cliente?', answer: 'Sí. Cada cliente tiene su límite y el pedido que lo pasa queda retenido hasta que alguien con permiso lo libere o se registre un abono.' },
+      COMMON_FAQS[1],
+      COMMON_FAQS[2],
+    ],
+    related: [
+      { href: '/erp/distribuidoras', label: 'ERP para distribuidoras', copy: 'Así quedó el despacho de una distribuidora: escaneo, rutas, crédito y cobros.' },
+      { href: '/erp/constructoras', label: 'ERP para constructoras', copy: 'Reservas de unidades, planes de pago por hitos, comisiones y costo de obra.' },
       { href: '/facturacion-electronica', label: 'Facturación electrónica e-CF', copy: 'La factura nace del pedido y el estado de cada comprobante ante la DGII queda a la vista.' },
     ],
   },
