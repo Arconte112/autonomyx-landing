@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -9,7 +10,7 @@ const serverEntryPath = path.join(projectDirectory, 'tmp', 'ssr', 'entry-server.
 const placeholder = '<div id="root"></div>'
 const origin = 'https://autonomyxdr.com'
 
-const [{ render, sitePages, AUTO_OPS_META }, template] = await Promise.all([
+const [{ render, sitePages, AUTO_OPS_META, erpSectors, ERP_HEADLINE }, template] = await Promise.all([
   import(pathToFileURL(serverEntryPath).href),
   readFile(indexPath, 'utf8'),
 ])
@@ -96,6 +97,19 @@ const withMeta = (page, graph) => {
   html = replaceOnce(html, /<meta property="og:description" content="[^"]*" \/>/, `<meta property="og:description" content="${escapeHtml(page.description)}" />`)
   html = replaceOnce(html, /<meta name="twitter:title" content="[^"]*" \/>/, `<meta name="twitter:title" content="${escapeHtml(page.socialTitle)}" />`)
   html = replaceOnce(html, /<meta name="twitter:description" content="[^"]*" \/>/, `<meta name="twitter:description" content="${escapeHtml(page.description)}" />`)
+  // Imagen social: la versión JPG 1200x630 de public/og/ (WhatsApp, LinkedIn y correo no leen bien WebP).
+  const sourceImage = page.image ?? page.heroImage
+  const ogFile = sourceImage ? `/og/${path.basename(sourceImage).replace(/\.webp$/, '.jpg')}` : null
+  const socialImage = ogFile && existsSync(path.join(distDirectory, ogFile)) ? ogFile : null
+  if (socialImage) {
+    html = replaceOnce(html, /<meta property="og:image" content="[^"]*" \/>/, `<meta property="og:image" content="${origin}${socialImage}" />`)
+    html = replaceOnce(html, /<meta property="og:image:type" content="[^"]*" \/>\s*<meta property="og:image:width" content="[^"]*" \/>\s*<meta property="og:image:height" content="[^"]*" \/>/, `<meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />`)
+    html = replaceOnce(html, /<meta property="og:image:alt" content="[^"]*" \/>/, `<meta property="og:image:alt" content="${escapeHtml(page.socialTitle)}" />`)
+    html = replaceOnce(html, /<meta name="twitter:card" content="[^"]*" \/>/, '<meta name="twitter:card" content="summary_large_image" />')
+    html = replaceOnce(html, /<meta name="twitter:image" content="[^"]*" \/>/, `<meta name="twitter:image" content="${origin}${socialImage}" />`)
+  }
   html = replaceOnce(html, ldPattern, `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2)}</script>`)
   return html.replace(placeholder, () => `<div id="root">${render(page.path)}</div>`)
 }
@@ -164,4 +178,56 @@ const autoOpsHtml = () => {
   await writeFile(path.join(directory, 'index.html'), autoOpsHtml())
 }
 
-console.log(`Prerendered the AUTONOMYX landing, ${sitePages.length} pages and Auto Ops into dist/.`)
+// Páginas de campaña por sector: el ERP de AUTONOMYX con la demo del sector.
+for (const sector of erpSectors) {
+  const url = `${origin}${sector.path}`
+  const graph = [
+    organization,
+    website,
+    {
+      '@type': 'WebPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: sector.seoTitle,
+      description: sector.description,
+      inLanguage: 'es-DO',
+      dateModified: sector.updated,
+      isPartOf: { '@id': `${origin}/#website` },
+      about: { '@id': `${url}#software` },
+      primaryImageOfPage: { '@type': 'ImageObject', url: `${origin}${sector.image}` },
+      breadcrumb: { '@id': `${url}#breadcrumb` },
+      mainEntity: { '@id': `${url}#software` },
+    },
+    {
+      '@type': 'SoftwareApplication',
+      '@id': `${url}#software`,
+      name: `ERP de AUTONOMYX para ${sector.label.toLowerCase()}`,
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Web, Android',
+      description: `${ERP_HEADLINE} ${sector.description}`,
+      url,
+      image: `${origin}${sector.image}`,
+      publisher: { '@id': `${origin}/#organization` },
+      audience: { '@type': 'BusinessAudience', audienceType: sector.label },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${url}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'AUTONOMYX', item: `${origin}/` },
+        { '@type': 'ListItem', position: 2, name: `ERP para ${sector.label.toLowerCase()}`, item: url },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${url}#faq`,
+      isPartOf: { '@id': `${url}#webpage` },
+      mainEntity: sector.faqs.map((faq) => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } })),
+    },
+  ]
+  const directory = path.join(distDirectory, ...sector.path.split('/').filter(Boolean))
+  await mkdir(directory, { recursive: true })
+  await writeFile(path.join(directory, 'index.html'), withMeta(sector, graph))
+}
+
+console.log(`Prerendered the AUTONOMYX landing, ${sitePages.length} pages, Auto Ops and ${erpSectors.length} ERP sector pages into dist/.`)

@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { findSitePage, type SitePage } from './sitePages'
 import { AUTO_OPS_PATH, AutoOpsPage } from './AutoOpsPage'
+import { ERP_CONTACT, ErpSectorPage, findErpSector } from './ErpSectorPage'
 
 type Locale = 'es' | 'en'
 
@@ -212,10 +213,12 @@ function Brand({ inverse = false, locale = 'es' }: { inverse?: boolean; locale?:
   )
 }
 
-function ContactModal({ open, onClose, locale }: { open: boolean; onClose: () => void; locale: Locale }) {
+type ContactOverride = { kicker: string; title: string; intro: string; message: string }
+
+function ContactModal({ open, onClose, locale, override }: { open: boolean; onClose: () => void; locale: Locale; override?: ContactOverride }) {
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
   const [errorMessage, setErrorMessage] = useState('')
-  const copy = contactCopy[locale]
+  const copy = override ? { ...contactCopy[locale], ...override } : contactCopy[locale]
 
   useEffect(() => {
     if (!open) return
@@ -465,6 +468,7 @@ function SubPage({ page, onContact, evaluate: defaultCta, whatsapp, nextSteps }:
 function App({ path = '/' }: { path?: string }) {
   const page = findSitePage(path)
   const isAutoOps = path.replace(/\/+$/, '') === AUTO_OPS_PATH
+  const erpSector = findErpSector(path)
   const [contactOpen, setContactOpen] = useState(false)
   const [locale, setLocale] = useState<Locale>('es')
   const [activeIndustry, setActiveIndustry] = useState(0)
@@ -478,8 +482,8 @@ function App({ path = '/' }: { path?: string }) {
 
   useEffect(() => {
     const browserLanguage = window.navigator.languages?.[0] ?? window.navigator.language
-    setLocale(page || isAutoOps || browserLanguage.toLowerCase().startsWith('es') ? 'es' : 'en')
-  }, [page, isAutoOps])
+    setLocale(page || isAutoOps || erpSector || browserLanguage.toLowerCase().startsWith('es') ? 'es' : 'en')
+  }, [page, isAutoOps, erpSector])
 
   useEffect(() => {
     document.documentElement.lang = locale
@@ -576,7 +580,7 @@ function App({ path = '/' }: { path?: string }) {
         </div>
       </header>
       <main>
-        {isAutoOps ? <AutoOpsPage onContact={openContact} whatsappHref={whatsappHref('es')} /> : page ? <SubPage page={page} onContact={openContact} evaluate={copy.evaluate} whatsapp={copy.whatsapp} nextSteps={copy.nextSteps} /> : <>
+        {isAutoOps ? <AutoOpsPage onContact={openContact} whatsappHref={whatsappHref('es')} /> : erpSector ? <ErpSectorPage sector={erpSector} onContact={openContact} whatsappHref={whatsappHref('es')} /> : page ? <SubPage page={page} onContact={openContact} evaluate={copy.evaluate} whatsapp={copy.whatsapp} nextSteps={copy.nextSteps} /> : <>
         <section className="hero" id="inicio">
           <div className="hero-video-slot" aria-hidden="true">
             <video className="hero-video" autoPlay muted loop playsInline preload="metadata">
@@ -748,7 +752,7 @@ function App({ path = '/' }: { path?: string }) {
         </div>
       </footer>
 
-      <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} locale={locale} />
+      <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} locale={locale} override={erpSector ? ERP_CONTACT : undefined} />
     </>
   )
 }

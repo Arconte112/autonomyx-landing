@@ -180,6 +180,10 @@ app.use(express.static(distDirectory, {
   index: false,
   redirect: false,
   setHeaders(response, filePath) {
+    if (filePath.includes(`${path.sep}demo-despacho${path.sep}`)) {
+      response.setHeader('X-Robots-Tag', 'noindex, nofollow')
+      response.setHeader('Cache-Control', 'no-cache')
+    }
     if (filePath.endsWith('llms.txt')) {
       response.setHeader('Content-Type', 'text/plain; charset=utf-8')
       response.setHeader('X-Robots-Tag', 'index, follow')
