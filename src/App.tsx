@@ -314,8 +314,60 @@ function ContactModal({ open, onClose, locale, override }: { open: boolean; onCl
   )
 }
 
+/* Formato corto (regla del 5/12): titular, prueba visible, hechos de una línea, botón y 3 preguntas plegadas. */
+function CompactPage({ page, compact, onContact, evaluate }: { page: SitePage; compact: NonNullable<SitePage['compact']>; onContact: () => void; evaluate: string }) {
+  return (
+    <div className="aops dd erp">
+      <section className="aops-stage erp-top" id="inicio">
+        <div className="aops-w">
+          <nav className="erp-crumbs aops-mono" aria-label="Ruta">
+            <a href="/">AUTONOMYX</a>
+            {page.crumbs.map((crumb) => (
+              <span key={crumb.label}><i aria-hidden="true">/</i>{crumb.href ? <a href={crumb.href}>{crumb.label}</a> : <b aria-current="page">{crumb.label}</b>}</span>
+            ))}
+          </nav>
+          <h1 className="erp-h1">{page.h1[0]} {page.h1[1]}</h1>
+          <p className="erp-proof">{compact.lead}</p>
+        </div>
+      </section>
+      <section className="aops-panel erp-demo-sec">
+        <div className="aops-w">
+          <figure className="erp-screen">
+            <img src={compact.screen.image} alt={compact.screen.alt} width={compact.screen.width} height={compact.screen.height} decoding="async" fetchPriority="high" />
+            <figcaption className="aops-note">{compact.screen.note}</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section className="erp-facts-sec">
+        <div className="aops-w">
+          <ul className="erp-facts">{compact.facts.map((fact) => <li key={fact}>{fact}</li>)}</ul>
+          <p className="erp-24">{compact.context} <a href={compact.source.href} target="_blank" rel="noopener noreferrer">{compact.source.label}</a></p>
+          <div className="erp-cta">
+            <button className="dd-btn dd-btn-dark" type="button" onClick={onContact}>{evaluate} <span aria-hidden="true">→</span></button>
+            <a className="dd-link" href={whatsappHref('es')} target="_blank" rel="noopener noreferrer">o escríbanos por WhatsApp</a>
+          </div>
+        </div>
+      </section>
+      <section className="erp-faq-sec" aria-labelledby="page-faq-title">
+        <div className="aops-w">
+          <h2 id="page-faq-title" className="erp-h2">Preguntas frecuentes</h2>
+          <div className="faq-list">
+            {page.faqs.slice(0, 3).map((faq) => (
+              <details key={faq.question}><summary>{faq.question}<span>+</span></summary><p>{faq.answer}</p></details>
+            ))}
+          </div>
+          <nav className="erp-others aops-mono" aria-label="Siga explorando">
+            <a href="/auto-ops">Auto Ops</a><a href="/erp/distribuidoras">ERP para distribuidoras</a><a href="/integracion-de-sistemas">Integración de sistemas</a>
+          </nav>
+        </div>
+      </section>
+    </div>
+  )
+}
+
 function SubPage({ page, onContact, evaluate: defaultCta, whatsapp, nextSteps }: { page: SitePage; onContact: () => void; evaluate: string; whatsapp: string; nextSteps: string }) {
   const evaluate = page.cta ?? defaultCta
+  if (page.compact) return <CompactPage page={page} compact={page.compact} onContact={onContact} evaluate={evaluate} />
   return (
     <>
       <section className="hero page-hero" id="inicio">

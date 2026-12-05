@@ -115,3 +115,39 @@
 .erpw-total { justify-content: space-between; align-items: center; }
 .erpw-btn:disabled { opacity: .4; cursor: default; }
 .erpw-dl.wide div { grid-template-columns: 130px 1fr; }
+
+/* Molde corto (5/12): titular + demo arriba, hechos, botón y preguntas plegadas. */
+.erp-top { padding: 118px 0 34px; text-align: center; }
+.erp-top .erp-crumbs { margin-bottom: 16px; }
+.erp-h1 { margin: 0 auto; max-width: 980px; font: 400 clamp(30px, 3.6vw, 50px)/1.04 var(--font-display); letter-spacing: -.04em; }
+.erp-top .erp-proof { margin-top: 12px; font-size: clamp(17px, 1.6vw, 22px); color: rgba(255, 255, 255, .72); }
+.erp-demo-sec { padding: 32px 0 40px; }
+.erp-facts-sec { padding: 56px 0 24px; }
+.erp-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.erp-facts li { position: relative; padding: 16px 0 16px 26px; border-bottom: 1px solid var(--line); font-size: 17px; line-height: 1.4; }
+.erp-facts li::before { content: '✓'; position: absolute; left: 0; top: 16px; color: var(--ink-soft); }
+.erp-24 { margin: 22px 0 0; color: var(--ink-soft); font-size: 15px; }
+.erp-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 26px; }
+.erp-faq-sec { padding: 40px 0 72px; }
+.erp-h2 { margin: 0 0 14px; font: 400 22px/1.2 var(--font-display); letter-spacing: -.02em; }
+.erp-others { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 30px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+.erp-others a { color: var(--ink-soft); }
+.erp-others a:hover { color: var(--ink); }
+@media (max-width: 760px) {
+  .erp-top { padding: 96px 0 24px; text-align: left; }
+  .erp-top .erp-crumbs { justify-content: flex-start; }
+  .erp-demo-sec { padding: 20px 0 28px; }
+  .erp-facts { grid-template-columns: 1fr; }
+  .erp-facts li { font-size: 16px; }
+}
+.erp-demo-sec .dd-demo-wrap { margin-top: 0; }
+/* Entre 1041 y 1180 px la demo sigue a dos columnas: los pasos se quedan en una sola columna. */
+@media (min-width: 1041px) and (max-width: 1180px) {
+  .erpw-demo { grid-template-columns: minmax(200px, 230px) minmax(0, 1fr); gap: 28px; }
+  .erpw-demo .dd-steps { display: block; position: sticky; top: 96px; border-top: 1px solid var(--line); }
+  .erpw-demo .dd-steps li { border-top: 0; border-bottom: 1px solid var(--line); }
+}
+.erp-screen { margin: 0; }
+.erp-screen img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 30px 70px rgb(21 23 25 / .14); }
+.erp-screen figcaption { margin-top: 12px; }
+.erp-24 a { color: inherit; text-underline-offset: 3px; }

@@ -30,6 +30,12 @@ export type SitePage = {
   example?: { eyebrow: string; title: string; intro: string; steps: { title: string; copy: string }[]; note?: string }
   /** La imagen de control es una pantalla (se muestra entera, sin recorte). */
   controlIsScreen?: boolean
+  /**
+   * Formato corto (regla del 5/12): titular, una pantalla real, 3–4 hechos de una línea, una línea de
+   * contexto con su fuente, el botón y máximo 3 preguntas plegadas. Si existe, la página se pinta así
+   * y no se muestran manifesto, items, control ni related.
+   */
+  compact?: { lead: string; screen: { image: string; alt: string; width: number; height: number; note: string }; facts: string[]; context: string; source: { label: string; href: string } }
 }
 
 export const sitePages: SitePage[] = [
@@ -367,89 +373,38 @@ export const sitePages: SitePage[] = [
   {
     path: '/facturacion-electronica',
     kind: 'product',
-    updated: '2026-12-04',
+    updated: '2026-12-05',
     seoTitle: 'Facturación electrónica e-CF para empresas en RD | AUTONOMYX',
     description: 'Emita e-CF desde el mismo sistema donde vende, despacha y cobra. Estado de cada comprobante ante la DGII, notas de crédito y compras para el 606.',
     socialTitle: 'Facturación electrónica e-CF para empresas | AUTONOMYX',
     crumbs: [{ label: 'Auto Ops', href: '/auto-ops' }, { label: 'Facturación electrónica' }],
     h1: ['Facturación electrónica e-CF', 'para empresas en República Dominicana'],
-    subtitle: 'La factura sale del mismo sistema donde se toma el pedido, se despacha y se cobra, y llega directo a la DGII. Usted ve qué aceptó, qué rechazó y qué hay que corregir hoy.',
+    subtitle: 'La factura sale del pedido y llega directo a la DGII.',
     heroImage: '/media/industry-financial-services.webp',
     heroAlt: 'Equipo de finanzas revisando la facturación de la empresa en una oficina',
     cta: 'Agendar una demostración',
-    manifesto: {
-      before: 'El e-CF no debería ser otro programa: con Auto Ops, ',
-      strong: 'la factura nace del pedido',
-      middle: ' y el estado de cada comprobante ante la DGII ',
-      strong2: 'queda a la vista de su equipo',
-      after: ', junto a lo que le deben y lo que falta por cobrar.',
-    },
-    facts: {
-      eyebrow: 'Lo vigente · revisado el 4 de diciembre de 2026',
-      title: 'Qué le aplica hoy a su empresa.',
-      intro: 'La Ley 32-23 de Facturación Electrónica incorpora a las empresas por grupos, según la clasificación que les asigna la DGII.',
-      rows: [
-        { label: 'Grandes locales y medianos', value: 'Desde el 1 de noviembre de 2026 emiten solo e-CF (secuencias tipo E). Las secuencias B valieron hasta el 31 de octubre y ahora solo se usan en una contingencia declarada.' },
-        { label: 'Pequeños, micro y no clasificados', value: 'Su plazo, prorrogado por la DGII, venció el 15 de noviembre de 2026. La DGII informó que por el momento no aplica multas ni bloqueos, que anunciará los nuevos plazos en el primer trimestre de 2027 y que quien esté listo se incorpore ya.' },
+    compact: {
+      lead: 'La factura sale del pedido y llega directo a la DGII.',
+      screen: { image: '/media/auto-ops/d-facturas-asistente.webp', alt: 'Lista de facturas con su e-NCF tipo E31 y E32 y el estado de cada comprobante', width: 1600, height: 1000, note: 'Pantalla real en una instancia de demostración. Empresas y montos ficticios.' },
+      facts: [
+        'La factura sale del pedido con su e-NCF (E31 o E32).',
+        'Cada comprobante muestra si la DGII lo aceptó o lo rechazó.',
+        'Lo rechazado se corrige y se reenvía el mismo día.',
+        'Notas de crédito y compras para el 606, en el mismo sistema.',
       ],
-      note: 'Si no sabe en qué grupo está su empresa, lo revisamos juntos en la primera reunión.',
-      sources: [
-        { label: 'DGII, 16/11/2026: acompañamiento sin aplicar por el momento multas ni bloqueos', href: 'https://dgii.gov.do/noticias/Paginas/DGII-mantendra-acompa%C3%B1amiento-Facturacion-Electronica-sin-aplicar-multas-bloqueos.aspx' },
-        { label: 'DGII, 26/8/2026: emisión exclusiva de e-CF para grandes locales y medianos', href: 'https://presidencia.gob.do/noticias/dgii-informa-emision-exclusiva-de-facturas-electronicas-para-grandes-locales-y-medianos' },
-        { label: 'DGII, Aviso 06-26: prórroga hasta el 15/11/2026', href: 'https://dgii.gov.do/publicacionesOficiales/avisosInformativos/Documents/2026/06-26.pdf' },
-      ],
+      context: 'Lo vigente: grandes y medianos emiten solo e-CF desde el 1/11/2026; para los demás, la DGII anunciará plazos en el primer trimestre de 2027.',
+      source: { label: 'Fuente: DGII', href: 'https://dgii.gov.do/noticias/Paginas/DGII-mantendra-acompa%C3%B1amiento-Facturacion-Electronica-sin-aplicar-multas-bloqueos.aspx' },
     },
-    listTitle: 'Qué hace el sistema.',
-    items: [
-      { title: 'Factura desde el pedido', copy: 'Cuando se confirma la venta, la factura sale con los impuestos de cada producto y su e-NCF: crédito fiscal (E31) o consumo (E32).', glyph: 'automation' },
-      { title: 'Estado ante la DGII', copy: 'Cada comprobante muestra si la DGII lo aceptó, lo rechazó o lo devolvió con observaciones, sin entrar a otro portal.', glyph: 'diagnostic' },
-      { title: 'Rechazos para corregir', copy: 'Lo que la DGII rechaza aparece en el tablero con su respuesta, para corregirlo y reenviarlo el mismo día.', glyph: 'agents' },
-      { title: 'Notas de crédito y débito', copy: 'Devoluciones, descuentos y ajustes salen como e-CF (E34 y E33) ligados a la factura de origen.', glyph: 'integration' },
-      { title: 'Clientes con el padrón de RNC', copy: 'Al crear un cliente, su nombre y su RNC salen del padrón de la DGII que ya está dentro del sistema.', glyph: 'private' },
-      { title: 'Compras para el 606', copy: 'Las facturas de proveedores quedan registradas para su reporte 606, y los cobros y lo vencido, por cliente.', glyph: 'diagnostic' },
-    ],
-    screens: {
-      eyebrow: 'El producto',
-      title: 'Así se ve en Auto Ops.',
-      note: 'Pantallas reales de Auto Ops en una instancia de demostración. Las empresas y los montos son ficticios.',
-      items: [
-        { image: '/media/auto-ops/d-facturas-asistente.webp', alt: 'Lista de facturas de Auto Ops con su e-NCF tipo E31 y E32, y el Asistente respondiendo cuánto se facturó en noviembre', caption: 'Facturas con su e-NCF. Al lado, el Asistente responde cuánto se facturó y quién pagó más.', width: 1600, height: 1000 },
-        { image: '/media/auto-ops/d-cobros.webp', alt: 'Cuentas por cobrar por cliente en Auto Ops', caption: 'Lo que le deben, por cliente y por vencimiento, en el mismo sistema que factura.', width: 1600, height: 1047 },
-      ],
-    },
-    example: {
-      eyebrow: 'Recorrido de demostración',
-      title: 'Una mañana de facturación en una distribuidora.',
-      intro: 'Lo que ve la encargada de facturación al abrir Auto Ops, paso a paso, en la instancia de demostración de las pantallas de arriba.',
-      steps: [
-        { title: 'El tablero avisa', copy: 'La DGII rechazó la factura E310000000148 de un cliente, y una factura de un colmado venció hace tres días.' },
-        { title: 'Corrige y reenvía', copy: 'Abre la respuesta de la DGII desde el aviso, corrige la factura y la reenvía. Publicar, anular o reenviar siempre lo confirma una persona.' },
-        { title: 'Cobra lo vencido', copy: 'Desde la misma pantalla envía el recordatorio de pago al colmado y registra el abono cuando llega.' },
-        { title: 'Pregunta en vez de buscar', copy: '«¿Hay comprobantes rechazados o con observaciones de la DGII?» «¿Quién me debe más?» El Asistente responde con los datos del sistema.' },
-      ],
-    },
-    control: {
-      image: '/media/auto-ops/d-tablero.webp',
-      alt: 'Tablero de Auto Ops con lo facturado hoy, lo que falta por cobrar, los e-CF aceptados y una factura rechazada por la DGII',
-      eyebrow: 'Control',
-      title: 'Una persona confirma lo que va a la DGII.',
-      body: 'El Asistente prepara el trabajo; su equipo decide:',
-      bullets: ['Publicar, anular o reenviar un e-CF pasa por la confirmación de una persona', 'Permisos por usuario y registro de cada cambio', 'Copias cifradas de sus datos cada noche'],
-    },
-    controlIsScreen: true,
+    manifesto: { before: '', strong: '', middle: '', strong2: '', after: '' },
+    listTitle: '',
+    items: [],
+    control: { image: '', alt: '', eyebrow: '', title: '', body: '', bullets: [] },
     faqs: [
-      { question: '¿Qué es la facturación electrónica e-CF?', answer: 'Es el comprobante fiscal electrónico de la DGII. Cada factura se firma digitalmente y se envía a la DGII, que la acepta, la acepta con observaciones o la rechaza. Sustituye a las facturas con secuencias B.' },
-      { question: '¿Mi empresa ya está obligada a facturar con e-CF?', answer: 'Los grandes locales y los medianos emiten solo e-CF desde el 1 de noviembre de 2026. Para los pequeños, micro y no clasificados el plazo venció el 15 de noviembre de 2026; la DGII anunciará los nuevos plazos en el primer trimestre de 2027 y pide incorporarse ya.' },
-      { question: '¿Qué pasa si no me incorporé antes del 15 de noviembre?', answer: 'La DGII informó el 16 de noviembre de 2026 que por el momento no aplicará multas, penalidades ni bloqueos a quienes no han completado la incorporación, y que seguirá acompañando a los contribuyentes.' },
-      { question: '¿Necesito un certificado digital?', answer: 'Sí. Cada e-CF se firma con el certificado digital de la empresa, emitido por una entidad de certificación autorizada. En la primera reunión revisamos qué tiene ya su empresa y qué falta.' },
-      { question: '¿Sirve el Facturador Gratuito de la DGII?', answer: 'Sirve para pocas facturas al mes. Cuando la factura depende de pedidos, inventario, rutas y cobros, conviene emitirla desde el sistema donde ocurre la venta, para no copiar datos de un lado a otro.' },
-      { question: '¿Cuánto cuesta?', answer: 'La facturación electrónica está incluida en todos los planes de Auto Ops, con usuarios ilimitados. Los precios por tamaño de empresa están publicados en la página de Auto Ops.' },
+      { question: '¿Mi empresa ya está obligada?', answer: 'Grandes y medianos, desde el 1/11/2026. Para pequeños y micro, la DGII anunciará plazos en 2027 y pide incorporarse ya.' },
+      { question: '¿Necesito un certificado digital?', answer: 'Sí, el de la empresa. En la demostración vemos qué tiene y qué falta.' },
+      { question: '¿Y si no me incorporé a tiempo?', answer: 'La DGII informó el 16/11/2026 que por ahora no aplica multas ni bloqueos.' },
     ],
-    related: [
-      { href: '/auto-ops', label: 'Auto Ops: el sistema operativo de su empresa', copy: 'Ventas, inventario, despacho, cobros y facturación con el Asistente en cada módulo.' },
-      { href: '/integracion-de-sistemas', label: 'Integración de sistemas', copy: 'ERP, CRM, bases de datos y documentos, con permisos por sistema.' },
-      { href: '/automatizacion-con-ia', label: 'Automatización de procesos con IA', copy: 'Procesos completos, de la información que entra a la acción en sus sistemas.' },
-    ],
+    related: [],
     service: { name: 'Facturación electrónica e-CF', serviceType: 'Sistema de facturación electrónica (e-CF) conectado a la DGII', audience: 'Empresas en República Dominicana' },
   },
 ]
