@@ -5,6 +5,7 @@ import './erp-sector.css'
 import { DespachoDemo } from './DespachoDemo'
 import { ConstructoraDemo } from './demos/ConstructoraDemo'
 import { FerreteriaDemo } from './demos/FerreteriaDemo'
+import { LaboratorioDemo } from './demos/LaboratorioDemo'
 
 /*
  * Molde de las páginas de campaña por sector (/erp/<sector>).
@@ -116,7 +117,7 @@ export const erpSectors: ErpSector[] = [
     related: [
       { href: '/facturacion-electronica', label: 'Facturación electrónica e-CF', copy: 'La factura nace del pedido y el estado de cada comprobante ante la DGII queda a la vista.' },
       { href: '/erp/constructoras', label: 'ERP para constructoras', copy: 'Reservas de unidades, planes de pago por hitos, comisiones y costo de obra.' },
-      { href: '/integracion-de-sistemas', label: 'Integración de sistemas', copy: 'ERP, CRM, bases de datos y documentos, con permisos por sistema.' },
+      { href: '/erp/laboratorios', label: 'ERP para laboratorios', copy: 'Lotes, vencimientos, liberación por Calidad y trazabilidad hasta la farmacia.' },
     ],
   },
   {
@@ -242,6 +243,69 @@ export const erpSectors: ErpSector[] = [
     related: [
       { href: '/erp/distribuidoras', label: 'ERP para distribuidoras', copy: 'Así quedó el despacho de una distribuidora: escaneo, rutas, crédito y cobros.' },
       { href: '/erp/constructoras', label: 'ERP para constructoras', copy: 'Reservas de unidades, planes de pago por hitos, comisiones y costo de obra.' },
+      { href: '/facturacion-electronica', label: 'Facturación electrónica e-CF', copy: 'La factura nace del pedido y el estado de cada comprobante ante la DGII queda a la vista.' },
+    ],
+  },
+  {
+    path: '/erp/laboratorios',
+    label: 'Laboratorios',
+    seoTitle: 'ERP para laboratorios farmacéuticos en RD: lotes y vencimientos | AUTONOMYX',
+    socialTitle: 'Así quedó el control de lotes de un laboratorio · ERP de AUTONOMYX',
+    description: 'ERP para laboratorios y distribución farmacéutica: lotes, vencimientos, cuarentena y liberación, bloqueo del lote vencido y trazabilidad. Pruebe la demo.',
+    updated: '2026-12-05',
+    image: '/media/laboratorios-demo.webp',
+    proof: 'Así quedó el control de lotes de un laboratorio que distribuye a farmacias.',
+    lead: 'El ERP de AUTONOMYX se amolda a cómo trabaja cada empresa y personaliza cualquier flujo en 24 horas. Esta es la prueba: cada caja entra con su lote y su vencimiento, no se vende hasta que Calidad la libera, el lote vencido no puede salir y se sabe a qué farmacia llegó cada lote.',
+    demo: {
+      eyebrow: 'Pruébelo aquí · sin registrarse',
+      title: 'Reciba, libere, despache y rastree un lote como lo haría su almacén.',
+      intro: 'Es el ERP con un laboratorio, sus productos, sus lotes y sus clientes ficticios. Siga los pasos del recorrido.',
+      note: 'Demostración: Laboratorio Almendro, sus productos, lotes, proveedores y clientes son ficticios. Lo que haga aquí no sale de su navegador.',
+      render: (onContact) => <LaboratorioDemo onContact={onContact} />,
+    },
+    checks: {
+      eyebrow: 'Qué controla el ERP',
+      title: 'Ninguna caja sale sin su lote, ni vencida, ni sin liberar.',
+      items: [
+        ['Lote y vencimiento', 'Cada recepción registra el lote y el vencimiento del empaque, y la política de vencimiento mínimo de compras.'],
+        ['Cuarentena y liberación', 'Lo recibido no se vende hasta que Calidad revisa el certificado de análisis y libera el lote.'],
+        ['Vence primero, sale primero', 'El despacho propone el lote que vence antes y bloquea el vencido, aunque esté en el estante.'],
+        ['Trazabilidad', 'De cada lote se sabe de quién llegó, quién lo liberó, a qué cliente salió y cuánto queda.'],
+      ],
+    },
+    split: {
+      eyebrow: 'De la compra a la farmacia',
+      title: 'El lote viaja con el documento.',
+      body: 'La recepción, la liberación, el pedido, la factura con su e-CF y el conduce llevan el lote y el vencimiento de cada caja. Si hay que retirar un lote, la lista de clientes ya está hecha.',
+      rows: [
+        ['Recepción', 'Almacén'],
+        ['Liberación', 'Calidad'],
+        ['Despacho y factura', 'Ventas y almacén'],
+      ],
+    },
+    modules: {
+      title: 'El lote es una parte. El ERP es todo el laboratorio.',
+      intro: 'Compras, almacén, calidad, ventas y cobros en el mismo sistema. Cada módulo se amolda a cómo trabaja su empresa.',
+      items: [
+        ['Inventario por lote', 'Existencia por producto, lote, vencimiento y almacén, con alertas de lo que vence pronto.'],
+        ['Calidad', 'Cuarentena, revisión del certificado de análisis, liberación o rechazo con quién y cuándo.'],
+        ['Despacho', 'Pedidos a farmacias y clínicas con el lote propuesto por vencimiento y el bloqueo del vencido.'],
+        ['Retiros de lote', 'Bloqueo del lote en el almacén y lista de clientes con sus facturas y cantidades.'],
+        ['Compras', 'Órdenes a proveedores con el vencimiento mínimo aceptado y la recepción contra la orden.'],
+        ['Facturación e-CF', 'La factura sale con su e-CF desde el pedido, con el lote de cada producto.'],
+      ],
+    },
+    faqs: [
+      COMMON_FAQS[0],
+      { question: '¿Controla lotes y vencimientos?', answer: 'Sí. Cada recepción registra el lote y el vencimiento, la existencia se ve por lote y el despacho propone primero el que vence antes.' },
+      { question: '¿Qué pasa con un lote vencido?', answer: 'Queda bloqueado: no se puede tomar para un pedido aunque haya existencia, y se separa para su destrucción con su registro.' },
+      { question: '¿Sirve para un retiro de mercado?', answer: 'Sí. Al buscar un lote se ve de quién llegó, quién lo liberó y a qué clientes salió, con sus facturas y cantidades, y se puede bloquear lo que queda en el almacén.' },
+      COMMON_FAQS[1],
+      COMMON_FAQS[2],
+    ],
+    related: [
+      { href: '/erp/distribuidoras', label: 'ERP para distribuidoras', copy: 'Así quedó el despacho de una distribuidora: escaneo, rutas, crédito y cobros.' },
+      { href: '/erp/ferreterias', label: 'ERP para ferreterías', copy: 'Miles de artículos, existencias por sucursal, crédito por cliente y entregas.' },
       { href: '/facturacion-electronica', label: 'Facturación electrónica e-CF', copy: 'La factura nace del pedido y el estado de cada comprobante ante la DGII queda a la vista.' },
     ],
   },

@@ -12,6 +12,7 @@
 - [ERP para distribuidoras](https://autonomyxdr.com/erp/distribuidoras): el ERP de AUTONOMYX, que se amolda a cómo trabaja cada empresa y personaliza un flujo en 24 horas, con una demo del despacho con código de barras (datos ficticios).
 - [ERP para constructoras](https://autonomyxdr.com/erp/constructoras): reservas de unidades, planes de pago por hitos de obra, comisiones de corredores y costo por partida contra presupuesto, con una demo (datos ficticios).
 - [ERP para ferreterías](https://autonomyxdr.com/erp/ferreterias): miles de artículos, cotización que pasa a pedido, crédito por cliente, entregas y existencias por sucursal, con una demo (datos ficticios).
+- [ERP para laboratorios](https://autonomyxdr.com/erp/laboratorios): lotes y vencimientos, cuarentena y liberación por Calidad, bloqueo del lote vencido en el despacho y trazabilidad hasta la farmacia, con una demo (datos ficticios).
 - [Facturación electrónica e-CF para empresas](https://autonomyxdr.com/facturacion-electronica): emisión de e-CF desde el pedido, estado de cada comprobante ante la DGII, notas de crédito y débito, y lo vigente de la Ley 32-23 con sus fuentes.
 - [Automatización de procesos con IA](https://autonomyxdr.com/automatizacion-con-ia): procesos completos de la operación, de la información que entra a la acción en sus sistemas, con reglas y aprobaciones.
 - [Integración de la IA con sus sistemas](https://autonomyxdr.com/integracion-de-sistemas): conexión con ERP, CRM, bases de datos y documentos, con permisos por sistema y por acción.

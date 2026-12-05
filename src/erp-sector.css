@@ -74,6 +74,14 @@
 .erpw-tag.ok { background: #E5F2E9; color: #1D6B3A; }
 .erpw-tag.bad { background: #FDECEA; color: #8F1D14; }
 .erpw-tag.warn { background: #FFF3DC; color: #7A4B00; }
+.erpw-sub { display: block; margin-top: 2px; font-size: 12px; color: var(--ink-muted); }
+.erpw-check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--ink); cursor: pointer; }
+.erpw-check input { width: 18px; height: 18px; margin: 1px 0 0; accent-color: #16191c; flex: none; }
+.erpw-trace { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; border-left: 2px solid var(--line-strong); }
+.erpw-trace li { position: relative; display: grid; gap: 2px; padding: 0 0 14px 16px; font-size: 13px; color: var(--ink-soft); }
+.erpw-trace li::before { content: ''; position: absolute; left: -7px; top: 3px; width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 2px solid var(--line-strong); }
+.erpw-trace li.ok::before { background: #1D6B3A; border-color: #1D6B3A; }
+.erpw-trace b { color: var(--ink); font-weight: 600; }
 @media (max-width: 1040px) {
   .erpw-demo { grid-template-columns: 1fr; }
   .erpw-demo .dd-steps { position: static; }
@@ -88,6 +96,7 @@
   .erpw-main { padding: 16px 12px 12px; }
   .erpw-split { grid-template-columns: 1fr; }
   .erpw-table { display: block; overflow-x: auto; white-space: nowrap; }
+  .erpw-table th, .erpw-table td { padding: 8px 7px; }
 }
 .erpw-input, .erpw-select { min-height: 40px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: 4px; background: #fff; color: var(--ink); font: 400 14px/1 var(--font-sans); }
 .erpw-select { min-height: 32px; font-size: 13px; }
