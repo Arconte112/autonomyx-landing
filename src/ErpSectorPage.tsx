@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import './auto-ops.css'
+import './automata.css'
 import './distribuidoras.css'
 import './erp-sector.css'
 import { DespachoDemo } from './DespachoDemo'

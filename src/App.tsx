@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { findSitePage, type SitePage } from './sitePages'
-import { AUTO_OPS_PATH, AutoOpsPage } from './AutoOpsPage'
+import { AUTOMATA_PATH, AutomataPage } from './AutomataPage'
 import { ERP_CONTACT, ErpSectorPage, findErpSector } from './ErpSectorPage'
 
 type Locale = 'es' | 'en'
@@ -357,7 +357,7 @@ function CompactPage({ page, compact, onContact, evaluate }: { page: SitePage; c
             ))}
           </div>
           <nav className="erp-others aops-mono" aria-label="Siga explorando">
-            <a href="/auto-ops">Auto Ops</a><a href="/erp/distribuidoras">ERP para distribuidoras</a><a href="/integracion-de-sistemas">Integración de sistemas</a>
+            <a href="/automata">Automata</a><a href="/erp/distribuidoras">ERP para distribuidoras</a><a href="/integracion-de-sistemas">Integración de sistemas</a>
           </nav>
         </div>
       </section>
@@ -519,7 +519,7 @@ function SubPage({ page, onContact, evaluate: defaultCta, whatsapp, nextSteps }:
 
 function App({ path = '/' }: { path?: string }) {
   const page = findSitePage(path)
-  const isAutoOps = path.replace(/\/+$/, '') === AUTO_OPS_PATH
+  const isAutomata = path.replace(/\/+$/, '') === AUTOMATA_PATH
   const erpSector = findErpSector(path)
   const [contactOpen, setContactOpen] = useState(false)
   const [locale, setLocale] = useState<Locale>('es')
@@ -534,8 +534,8 @@ function App({ path = '/' }: { path?: string }) {
 
   useEffect(() => {
     const browserLanguage = window.navigator.languages?.[0] ?? window.navigator.language
-    setLocale(page || isAutoOps || erpSector || browserLanguage.toLowerCase().startsWith('es') ? 'es' : 'en')
-  }, [page, isAutoOps, erpSector])
+    setLocale(page || isAutomata || erpSector || browserLanguage.toLowerCase().startsWith('es') ? 'es' : 'en')
+  }, [page, isAutomata, erpSector])
 
   useEffect(() => {
     document.documentElement.lang = locale
@@ -632,7 +632,7 @@ function App({ path = '/' }: { path?: string }) {
         </div>
       </header>
       <main>
-        {isAutoOps ? <AutoOpsPage onContact={openContact} whatsappHref={whatsappHref('es')} /> : erpSector ? <ErpSectorPage sector={erpSector} onContact={openContact} whatsappHref={whatsappHref('es')} /> : page ? <SubPage page={page} onContact={openContact} evaluate={copy.evaluate} whatsapp={copy.whatsapp} nextSteps={copy.nextSteps} /> : <>
+        {isAutomata ? <AutomataPage onContact={openContact} whatsappHref={whatsappHref('es')} /> : erpSector ? <ErpSectorPage sector={erpSector} onContact={openContact} whatsappHref={whatsappHref('es')} /> : page ? <SubPage page={page} onContact={openContact} evaluate={copy.evaluate} whatsapp={copy.whatsapp} nextSteps={copy.nextSteps} /> : <>
         <section className="hero" id="inicio">
           <div className="hero-video-slot" aria-hidden="true">
             <video className="hero-video" autoPlay muted loop playsInline preload="metadata">
@@ -784,14 +784,14 @@ function App({ path = '/' }: { path?: string }) {
         <div className="footer-main">
           <div data-reveal="up">
             <Brand locale={locale} />
-            <p>{isAutoOps ? 'Sistemas avanzados de inteligencia artificial para industrias y operaciones complejas. República Dominicana.' : copy.footerDescription}</p>
+            <p>{isAutomata ? 'Sistemas avanzados de inteligencia artificial para industrias y operaciones complejas. República Dominicana.' : copy.footerDescription}</p>
           </div>
-          {isAutoOps ? <nav aria-label="Auto Ops">
-            <div data-reveal="up"><b>Auto Ops</b><a href="#producto">Producto</a><a href="#modulos">Módulos</a><a href="#planes">Planes</a><a href="/facturacion-electronica">Facturación electrónica e-CF</a></div>
+          {isAutomata ? <nav aria-label="Automata">
+            <div data-reveal="up"><b>Automata</b><a href="#producto">Producto</a><a href="#modulos">Módulos</a><a href="#planes">Planes</a><a href="/facturacion-electronica">Facturación electrónica e-CF</a></div>
             <div data-reveal="up"><b>AUTONOMYX</b><a href="/">autonomyxdr.com</a><button type="button" onClick={openContact}>Evaluar una operación</button></div>
             <div data-reveal="up"><b>Contacto</b><a href="mailto:alejandro@autonomyxdr.com">alejandro@autonomyxdr.com</a><span>Santo Domingo, República Dominicana</span></div>
           </nav> : <nav aria-label={copy.footerLabel}>
-            <div data-reveal="up"><b>{copy.capabilities}</b><a href="/#capacidades">{copy.operationalAssessment}</a><a href="/automatizacion-con-ia">{copy.automation}</a><a href="/agentes-de-ia">{copy.agents}</a><a href="/integracion-de-sistemas">{copy.integration}</a><a href="/auto-ops">Auto Ops</a><a href="/facturacion-electronica">{copy.einvoicing}</a><a href="/#capacidades">{copy.privateAi}</a></div>
+            <div data-reveal="up"><b>{copy.capabilities}</b><a href="/#capacidades">{copy.operationalAssessment}</a><a href="/automatizacion-con-ia">{copy.automation}</a><a href="/agentes-de-ia">{copy.agents}</a><a href="/integracion-de-sistemas">{copy.integration}</a><a href="/automata">Automata</a><a href="/facturacion-electronica">{copy.einvoicing}</a><a href="/#capacidades">{copy.privateAi}</a></div>
             <div data-reveal="up"><b>{copy.industriesTitle}</b><a href="/industrias/legal">{copy.legalAi}</a><a href="/industrias/construccion">{copy.constructionAi}</a><a href="/industrias/medios-digitales">{copy.digitalMediaAi}</a><a href="/industrias/agencias-de-medios">{copy.mediaAgenciesAi}</a></div>
             <div data-reveal="up"><b>{copy.company}</b><a href="/#empresa">{copy.whatIs}</a><a href="/#enfoque">{copy.howWeStart}</a><button type="button" onClick={openContact}>{copy.contact}</button></div>
             <div data-reveal="up"><b>{copy.coverage}</b><span>{copy.dominicanRepublic}</span><span>{copy.latinAmerica}</span><a href="mailto:alejandro@autonomyxdr.com">alejandro@autonomyxdr.com</a><a href={whatsappHref(locale)} target="_blank" rel="noopener noreferrer">{WHATSAPP_DISPLAY}</a></div>

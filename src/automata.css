@@ -1,4 +1,4 @@
-/* Auto Ops (/auto-ops): sistema de diseño AUTONOMYX, versión 3 del lienzo. Todo va bajo .aops. */
+/* Automata (/automata): sistema de diseño AUTONOMYX, versión 3 del lienzo. Todo va bajo .aops. */
 .aops {
   --paper: #f5f5f3;
   --panel: #ececea;
@@ -148,5 +148,8 @@
   .aops-tile-ic { margin-bottom: 14px; }
 }
 
-.footer-main nav[aria-label="Auto Ops"] { grid-template-columns: repeat(3, 1fr); }
-@media (max-width: 760px) { .footer-main nav[aria-label="Auto Ops"] { grid-template-columns: 1fr; } }
+.footer-main nav[aria-label="Automata"] { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 760px) { .footer-main nav[aria-label="Automata"] { grid-template-columns: 1fr; } }
+.aops-brand-eb { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.aops-brand-eb img { display: block; width: auto; height: 34px; }
+@media (max-width: 760px) { .aops-brand-eb { align-items: flex-start; } .aops-brand-eb img { height: 28px; } }

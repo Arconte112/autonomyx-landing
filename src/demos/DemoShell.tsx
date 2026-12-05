@@ -49,7 +49,7 @@ export function DemoShell({ steps, done, company, user, nav, active, onNav, onRe
 
       <div className="erpw" role="region" aria-label={`Demo del ERP · ${company} (datos ficticios)`}>
         <aside className="erpw-side">
-          <p className="erpw-brand"><span aria-hidden="true">✕</span> ERP</p>
+          <p className="erpw-brand"><img src="/brand/automata/automata-logo-white.svg" alt="Automata" width={96} height={20} /></p>
           <nav className="erpw-nav" aria-label="Módulos">
             {nav.map((item) => (
               <button key={item} type="button" className={item === active ? 'on' : ''} aria-current={item === active ? 'page' : undefined} onClick={() => onNav(item)}>{item}</button>

@@ -175,7 +175,7 @@ export const sitePages: SitePage[] = [
       { question: '¿Cómo empezamos?', answer: 'Con un diagnóstico operativo de cómo se supervisan hoy sus obras: reportes, cronograma y decisiones. De ahí sale el alcance del primer sistema.' },
     ],
     related: [
-      { href: '/auto-ops', label: 'Auto Ops: el sistema operativo de su empresa', copy: 'Ventas, inventario, despacho, cobros y facturación electrónica, con el Asistente en cada módulo.' },
+      { href: '/automata', label: 'Automata: el sistema operativo de su empresa', copy: 'Ventas, inventario, despacho, cobros y facturación electrónica, con el Asistente en cada módulo.' },
       { href: '/agentes-de-ia', label: 'Agentes de IA para empresas', copy: 'Agentes que ejecutan procesos completos, conectados a sus sistemas.' },
       { href: '/industrias/legal', label: 'Inteligencia artificial para el sector legal', copy: 'Investigación y análisis jurídico con citas verificables.' },
     ],
@@ -316,7 +316,7 @@ export const sitePages: SitePage[] = [
       { question: '¿Cómo empezamos?', answer: 'Con un diagnóstico operativo de un área concreta. De ahí sale el proceso que conviene automatizar primero y el alcance del primer sistema.' },
     ],
     related: [
-      { href: '/auto-ops', label: 'Auto Ops: el sistema operativo de su empresa', copy: 'Ventas, inventario, despacho, cobros y facturación electrónica, con el Asistente en cada módulo.' },
+      { href: '/automata', label: 'Automata: el sistema operativo de su empresa', copy: 'Ventas, inventario, despacho, cobros y facturación electrónica, con el Asistente en cada módulo.' },
       { href: '/agentes-de-ia', label: 'Agentes de IA para empresas', copy: 'Agentes que ejecutan procesos completos, conectados a sus sistemas.' },
       { href: '/integracion-de-sistemas', label: 'Integración de la IA con sus sistemas', copy: 'ERP, CRM, bases de datos y documentos, con permisos por sistema.' },
     ],
@@ -364,7 +364,7 @@ export const sitePages: SitePage[] = [
       { question: '¿Cómo empezamos?', answer: 'Con un diagnóstico operativo que revisa sus sistemas, sus accesos y el proceso que conviene conectar primero.' },
     ],
     related: [
-      { href: '/auto-ops', label: 'Auto Ops: el sistema operativo de su empresa', copy: 'Ventas, inventario, despacho, cobros y facturación electrónica, con el Asistente en cada módulo.' },
+      { href: '/automata', label: 'Automata: el sistema operativo de su empresa', copy: 'Ventas, inventario, despacho, cobros y facturación electrónica, con el Asistente en cada módulo.' },
       { href: '/automatizacion-con-ia', label: 'Automatización de procesos con IA', copy: 'Procesos completos, de la información que entra a la acción en sus sistemas.' },
       { href: '/agentes-de-ia', label: 'Agentes de IA para empresas', copy: 'Agentes que ejecutan procesos completos, conectados a sus sistemas.' },
     ],
@@ -377,7 +377,7 @@ export const sitePages: SitePage[] = [
     seoTitle: 'Facturación electrónica e-CF para empresas en RD | AUTONOMYX',
     description: 'Emita e-CF desde el mismo sistema donde vende, despacha y cobra. Estado de cada comprobante ante la DGII, notas de crédito y compras para el 606.',
     socialTitle: 'Facturación electrónica e-CF para empresas | AUTONOMYX',
-    crumbs: [{ label: 'Auto Ops', href: '/auto-ops' }, { label: 'Facturación electrónica' }],
+    crumbs: [{ label: 'Automata', href: '/automata' }, { label: 'Facturación electrónica' }],
     h1: ['Facturación electrónica e-CF', 'para empresas en República Dominicana'],
     subtitle: 'La factura sale del pedido y llega directo a la DGII.',
     heroImage: '/media/industry-financial-services.webp',
@@ -385,7 +385,7 @@ export const sitePages: SitePage[] = [
     cta: 'Agendar una demostración',
     compact: {
       lead: 'La factura sale del pedido y llega directo a la DGII.',
-      screen: { image: '/media/auto-ops/d-facturas-asistente.webp', alt: 'Lista de facturas con su e-NCF tipo E31 y E32 y el estado de cada comprobante', width: 1600, height: 1000, note: 'Pantalla real en una instancia de demostración. Empresas y montos ficticios.' },
+      screen: { image: '/media/automata/d-facturas-asistente.webp', alt: 'Lista de facturas con su e-NCF tipo E31 y E32 y el estado de cada comprobante', width: 1600, height: 1000, note: 'Pantalla real en una instancia de demostración. Empresas y montos ficticios.' },
       facts: [
         'La factura sale del pedido con su e-NCF (E31 o E32).',
         'Cada comprobante muestra si la DGII lo aceptó o lo rechazó.',

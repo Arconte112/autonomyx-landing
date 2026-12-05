@@ -10,7 +10,7 @@ const serverEntryPath = path.join(projectDirectory, 'tmp', 'ssr', 'entry-server.
 const placeholder = '<div id="root"></div>'
 const origin = 'https://autonomyxdr.com'
 
-const [{ render, sitePages, AUTO_OPS_META, erpSectors, ERP_HEADLINE }, template] = await Promise.all([
+const [{ render, sitePages, AUTOMATA_META, erpSectors, ERP_HEADLINE }, template] = await Promise.all([
   import(pathToFileURL(serverEntryPath).href),
   readFile(indexPath, 'utf8'),
 ])
@@ -122,8 +122,8 @@ for (const page of sitePages) {
   await writeFile(path.join(directory, 'index.html'), pageHtml(page))
 }
 
-const autoOpsHtml = () => {
-  const page = AUTO_OPS_META
+const automataHtml = () => {
+  const page = AUTOMATA_META
   const url = `${origin}${page.path}`
   const graph = [
     organization,
@@ -144,7 +144,7 @@ const autoOpsHtml = () => {
     {
       '@type': 'SoftwareApplication',
       '@id': `${url}#software`,
-      name: 'Auto Ops',
+      name: 'Automata',
       applicationCategory: 'BusinessApplication',
       operatingSystem: 'Web',
       description: page.description,
@@ -165,7 +165,7 @@ const autoOpsHtml = () => {
       '@id': `${url}#breadcrumb`,
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'AUTONOMYX', item: `${origin}/` },
-        { '@type': 'ListItem', position: 2, name: 'Auto Ops', item: url },
+        { '@type': 'ListItem', position: 2, name: 'Automata', item: url },
       ],
     },
   ]
@@ -173,9 +173,9 @@ const autoOpsHtml = () => {
 }
 
 {
-  const directory = path.join(distDirectory, ...AUTO_OPS_META.path.split('/').filter(Boolean))
+  const directory = path.join(distDirectory, ...AUTOMATA_META.path.split('/').filter(Boolean))
   await mkdir(directory, { recursive: true })
-  await writeFile(path.join(directory, 'index.html'), autoOpsHtml())
+  await writeFile(path.join(directory, 'index.html'), automataHtml())
 }
 
 // Páginas de campaña por sector: el ERP de AUTONOMYX con la demo del sector.
@@ -230,4 +230,4 @@ for (const sector of erpSectors) {
   await writeFile(path.join(directory, 'index.html'), withMeta(sector, graph))
 }
 
-console.log(`Prerendered the AUTONOMYX landing, ${sitePages.length} pages, Auto Ops and ${erpSectors.length} ERP sector pages into dist/.`)
+console.log(`Prerendered the AUTONOMYX landing, ${sitePages.length} pages, Automata and ${erpSectors.length} ERP sector pages into dist/.`)

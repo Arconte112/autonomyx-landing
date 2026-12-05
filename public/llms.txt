@@ -8,7 +8,7 @@
 
 ## Páginas
 
-- [Auto Ops](https://autonomyxdr.com/auto-ops): sistema de gestión de AUTONOMYX con ventas, inventario, despacho, distribución, cobros y facturación electrónica e-CF, con un asistente de IA en cada módulo.
+- [Automata](https://autonomyxdr.com/automata): sistema de gestión de AUTONOMYX con ventas, inventario, despacho, distribución, cobros y facturación electrónica e-CF, con un asistente de IA en cada módulo.
 - [ERP para distribuidoras](https://autonomyxdr.com/erp/distribuidoras): el ERP de AUTONOMYX, que se amolda a cómo trabaja cada empresa y personaliza un flujo en 24 horas, con una demo del despacho con código de barras (datos ficticios).
 - [ERP para constructoras](https://autonomyxdr.com/erp/constructoras): reservas de unidades, planes de pago por hitos de obra, comisiones de corredores y costo por partida contra presupuesto, con una demo (datos ficticios).
 - [ERP para ferreterías](https://autonomyxdr.com/erp/ferreterias): miles de artículos, cotización que pasa a pedido, crédito por cliente, entregas y existencias por sucursal, con una demo (datos ficticios).

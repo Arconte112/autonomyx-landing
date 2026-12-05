@@ -1,14 +1,14 @@
 import { useState } from 'react'
-import './auto-ops.css'
+import './automata.css'
 
-export const AUTO_OPS_PATH = '/auto-ops'
+export const AUTOMATA_PATH = '/automata'
 
-export const AUTO_OPS_META = {
-  path: AUTO_OPS_PATH,
-  seoTitle: 'Auto Ops: el sistema operativo de su empresa | AUTONOMYX',
-  socialTitle: 'Auto Ops · ERP de AUTONOMYX',
+export const AUTOMATA_META = {
+  path: AUTOMATA_PATH,
+  seoTitle: 'Automata: el sistema operativo de su empresa | AUTONOMYX',
+  socialTitle: 'Automata · ERP de AUTONOMYX',
   description: 'Toda la operación en un solo lugar. La inteligencia artificial prepara el trabajo; su gente decide. ERP con facturación electrónica e-CF.',
-  image: '/media/auto-ops/d-facturas-asistente.webp',
+  image: '/media/automata/d-facturas-asistente.webp',
   plans: [
     { name: 'Pequeña', price: 18500, audience: 'Hasta 50 empleados' },
     { name: 'Mediana', price: 36000, audience: 'De 51 a 150 empleados' },
@@ -16,17 +16,21 @@ export const AUTO_OPS_META = {
   ],
 }
 
-const media = (name: string) => `/media/auto-ops/${name}.webp`
+const media = (name: string) => `/media/automata/${name}.webp`
 
 /*
  * Video del inicio (45 s): 16:9 en escritorio y 9:16 en el teléfono. Sin reproducción
  * automática; preload="none" para que solo se descargue el que la persona reproduce.
  * Con HERO_VIDEO en null, el bloque vuelve a mostrar la pantalla real del sistema.
  */
-const HERO_VIDEO: { wide: { src: string; poster: string }; tall: { src: string; poster: string }; label: string } | null = {
-  wide: { src: '/media/auto-ops/auto-ops-45s-16x9.mp4', poster: media('auto-ops-video-16x9') },
-  tall: { src: '/media/auto-ops/auto-ops-45s-9x16.mp4', poster: media('auto-ops-video-9x16') },
-  label: 'Video de Auto Ops: ventas, compras e inventario, distribución, facturación y el Asistente en empresas de distintos sectores',
+type HeroVideo = { wide: { src: string; poster: string }; tall: { src: string; poster: string }; label: string }
+/* 5/12/2026: apagado. El video muestra el nombre anterior del ERP dentro de la imagen; se vuelve a
+ * encender (HERO_VIDEO = VIDEO_45S) cuando exista el render con el nombre «Automata». */
+const HERO_VIDEO: HeroVideo | null = null
+export const VIDEO_45S: HeroVideo = {
+  wide: { src: '/media/automata/automata-45s-16x9.mp4', poster: media('automata-video-16x9') },
+  tall: { src: '/media/automata/automata-45s-9x16.mp4', poster: media('automata-video-9x16') },
+  label: 'Video de Automata: ventas, compras e inventario, distribución, facturación y el Asistente en empresas de distintos sectores',
 }
 
 const QUESTIONS = [
@@ -97,7 +101,7 @@ const PLANS = [
   { name: 'Grande', price: 'RD$62,000', staff: 'Más de 150 empleados', builds: '2 mejoras a la vez' },
 ]
 
-const INCLUDED = ['Todos los módulos de Auto Ops', 'Usuarios ilimitados', 'Facturación electrónica (e-CF)', 'Asistente en cada módulo', 'Copias cifradas cada noche', 'Soporte de 8:00 a 5:00']
+const INCLUDED = ['Todos los módulos de Automata', 'Usuarios ilimitados', 'Facturación electrónica (e-CF)', 'Asistente en cada módulo', 'Copias cifradas cada noche', 'Soporte de 8:00 a 5:00']
 
 function Icon({ name }: { name: string }) {
   return (
@@ -111,7 +115,7 @@ function Arrow({ diagonal = false }: { diagonal?: boolean }) {
   return <span className="arrow" aria-hidden="true">{diagonal ? '↗' : '→'}</span>
 }
 
-export function AutoOpsPage({ onContact, whatsappHref }: { onContact: () => void; whatsappHref: string }) {
+export function AutomataPage({ onContact, whatsappHref }: { onContact: () => void; whatsappHref: string }) {
   const [active, setActive] = useState(0)
   const current = QUESTIONS[active]
 
@@ -119,7 +123,7 @@ export function AutoOpsPage({ onContact, whatsappHref }: { onContact: () => void
     <div className="aops">
       <section className="aops-stage" id="inicio">
         <div className="aops-w aops-hero">
-          <p className="aops-eb">Auto Ops · ERP de AUTONOMYX</p>
+          <p className="aops-eb aops-brand-eb"><img src="/brand/automata/automata-logo-white.svg" alt="Automata" width={163} height={34} /><span>ERP de AUTONOMYX</span></p>
           <h1 className="aops-h-hero">El sistema operativo de su empresa.</h1>
           <p className="aops-lead">Toda la operación en un solo lugar. La inteligencia artificial prepara el trabajo; su gente decide.</p>
         </div>
@@ -131,7 +135,7 @@ export function AutoOpsPage({ onContact, whatsappHref }: { onContact: () => void
             </>
           ) : (
             <figure className="aops-hero-figure">
-              <img className="aops-hero-frame" src={media('d-facturas-asistente')} width={1600} height={1000} alt="Pantalla real de Auto Ops: facturación con el Asistente abierto al lado" fetchPriority="high" />
+              <img className="aops-hero-frame" src={media('d-facturas-asistente')} width={1600} height={1000} alt="Pantalla real de Automata: facturación con el Asistente abierto al lado" fetchPriority="high" />
               <figcaption className="aops-note">Pantallas reales · datos de ejemplo</figcaption>
             </figure>
           )}
@@ -159,10 +163,10 @@ export function AutoOpsPage({ onContact, whatsappHref }: { onContact: () => void
             {'mimg' in current ? (
               <picture>
                 <source media="(max-width: 760px)" srcSet={media(current.mimg)} width={current.mw} height={current.mh} />
-                <img className="aops-shot" src={media(current.img)} width={current.w} height={current.h} alt={`Pantalla real de Auto Ops: ${current.cap}`} />
+                <img className="aops-shot" src={media(current.img)} width={current.w} height={current.h} alt={`Pantalla real de Automata: ${current.cap}`} />
               </picture>
             ) : (
-              <img className="aops-shot" src={media(current.img)} width={current.w} height={current.h} alt={`Pantalla real de Auto Ops: ${current.cap}`} />
+              <img className="aops-shot" src={media(current.img)} width={current.w} height={current.h} alt={`Pantalla real de Automata: ${current.cap}`} />
             )}
           </div>
         </div>
@@ -190,7 +194,7 @@ export function AutoOpsPage({ onContact, whatsappHref }: { onContact: () => void
         <div className="aops-w">
           <p className="aops-eb">Mejoras</p>
           <h2 className="aops-h-block" style={{ maxWidth: 1050 }}>Construido sobre cómo ya trabaja su empresa.</h2>
-          <p className="aops-lead aops-mt28">Cada empresa trabaja a su manera. Lo que la suya necesita y no está en el sistema se construye como una mejora, dentro de Auto Ops. Ejemplos de módulos que piden empresas de rubros distintos.</p>
+          <p className="aops-lead aops-mt28">Cada empresa trabaja a su manera. Lo que la suya necesita y no está en el sistema se construye como una mejora, dentro de Automata. Ejemplos de módulos que piden empresas de rubros distintos.</p>
         </div>
         <div className="aops-w aops-below">
           <div className="aops-builts">
@@ -236,7 +240,7 @@ export function AutoOpsPage({ onContact, whatsappHref }: { onContact: () => void
         <div className="aops-w">
           <p className="aops-eb">Planes</p>
           <h2 className="aops-h-sec" style={{ maxWidth: 980 }}>Todo incluido. El plan depende del tamaño de su empresa.</h2>
-          <div className="aops-table aops-below aops-hide-m" role="table" aria-label="Planes de Auto Ops">
+          <div className="aops-table aops-below aops-hide-m" role="table" aria-label="Planes de Automata">
             <div className="aops-tr aops-th" role="row">
               <span role="columnheader" />
               {PLANS.map((plan) => (
@@ -281,7 +285,7 @@ export function AutoOpsPage({ onContact, whatsappHref }: { onContact: () => void
         <div className="aops-w">
           <p className="aops-eb">AUTONOMYX · Transformamos industrias</p>
           <h2 className="aops-h-sec" style={{ maxWidth: 900 }}>Empiece por un área de su empresa.</h2>
-          <p className="aops-lead aops-mt28">La revisamos con usted y le mostramos Auto Ops funcionando con un flujo suyo.</p>
+          <p className="aops-lead aops-mt28">La revisamos con usted y le mostramos Automata funcionando con un flujo suyo.</p>
         </div>
         <div className="aops-w aops-below"><div className="dual-cta" aria-label="Próximos pasos">
           <button className="cta-panel cta-light" type="button" onClick={onContact}><span>Evaluar una operación</span><Arrow/></button>

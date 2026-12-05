@@ -175,6 +175,15 @@ app.get('/terms.html', (_request, response) => {
   response.redirect(301, '/terms')
 })
 
+// 5/12/2026: el ERP pasó de llamarse «Auto Ops» a «Automata». Las direcciones viejas redirigen.
+app.get(/^\/auto-ops\/?$/, (_request, response) => {
+  response.redirect(301, '/automata')
+})
+
+app.get(/^\/media\/auto-ops\/([a-z0-9.-]+)$/, (request, response) => {
+  response.redirect(301, `/media/automata/${request.params[0].replace(/^auto-ops-/, 'automata-')}`)
+})
+
 app.use(express.static(distDirectory, {
   maxAge: '1h',
   index: false,

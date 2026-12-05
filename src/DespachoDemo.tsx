@@ -285,6 +285,7 @@ export function DespachoDemo({ onContact }: { onContact: () => void }) {
         </div>
         <div className="dd-phone">
           <iframe key={run} ref={frame} src={DEMO_SRC} title="App Despacho con datos ficticios" onLoad={attach} />
+          <img className="dd-phone-brand" src="/brand/automata/automata-logo-white.svg" alt="Automata" width={77} height={16} />
         </div>
         <div className="dd-mfoot">
           <button className="dd-btn dd-btn-light" type="button" onClick={() => setSheetOpen((v) => !v)} aria-expanded={sheetOpen}>{sheetOpen ? 'Ocultar códigos' : 'Hoja de códigos'}</button>
