@@ -3,6 +3,7 @@ import './auto-ops.css'
 import './distribuidoras.css'
 import './erp-sector.css'
 import { DespachoDemo } from './DespachoDemo'
+import { ConstructoraDemo } from './demos/ConstructoraDemo'
 
 /*
  * Molde de las páginas de campaña por sector (/erp/<sector>).
@@ -113,7 +114,71 @@ export const erpSectors: ErpSector[] = [
     ],
     related: [
       { href: '/facturacion-electronica', label: 'Facturación electrónica e-CF', copy: 'La factura nace del pedido y el estado de cada comprobante ante la DGII queda a la vista.' },
+      { href: '/erp/constructoras', label: 'ERP para constructoras', copy: 'Reservas de unidades, planes de pago por hitos, comisiones y costo de obra.' },
       { href: '/integracion-de-sistemas', label: 'Integración de sistemas', copy: 'ERP, CRM, bases de datos y documentos, con permisos por sistema.' },
+    ],
+  },
+  {
+    path: '/erp/constructoras',
+    label: 'Constructoras',
+    seoTitle: 'ERP para constructoras e inmobiliarias en RD | AUTONOMYX',
+    socialTitle: 'Así quedaron las ventas y la obra de una constructora · ERP de AUTONOMYX',
+    description: 'ERP para constructoras: reservas de unidades, planes de pago por hitos de obra, comisiones de corredores y costo por partida contra presupuesto. Pruebe la demo.',
+    updated: '2026-12-05',
+    image: '/media/construccion-hero.webp',
+    proof: 'Así quedaron las ventas y el costo de obra de una constructora.',
+    lead: 'El ERP de AUTONOMYX se amolda a cómo trabaja cada empresa y personaliza cualquier flujo en 24 horas. Esta es la prueba: cada unidad se reserva con su plan de pagos atado a los hitos de la obra, el corredor cobra según lo que paga el cliente y cada factura se mide contra su partida.',
+    demo: {
+      eyebrow: 'Pruébelo aquí · sin registrarse',
+      title: 'Reserve, cobre y controle la obra como lo haría su equipo.',
+      intro: 'Es el ERP con una constructora, un proyecto, clientes y corredores ficticios. Siga los pasos del recorrido.',
+      note: 'Demostración: Constructora Ceiba, Residencial Vista Ceiba, sus clientes, corredores y proveedores son ficticios. Lo que haga aquí no sale de su navegador.',
+      render: (onContact) => <ConstructoraDemo onContact={onContact} />,
+    },
+    checks: {
+      eyebrow: 'Qué controla el ERP',
+      title: 'Cada venta y cada gasto, con su regla.',
+      items: [
+        ['Una unidad, un cliente', 'Una unidad reservada no se puede volver a reservar ni vender hasta que alguien libere la reserva.'],
+        ['Cuotas atadas al hito', 'Cada cuota del plan de pagos se cobra cuando la obra alcanza su hito, no antes.'],
+        ['Comisión según lo cobrado', 'La comisión de cada corredor se libera en proporción a lo que el cliente ya pagó.'],
+        ['Gasto contra partida', 'La factura que pasa del presupuesto de su partida se detiene hasta que la dirección la apruebe o la devuelva.'],
+      ],
+    },
+    split: {
+      eyebrow: 'Del hito al cobro',
+      title: 'Cuando la obra alcanza un hito, cobranza lo sabe.',
+      body: 'La dirección de obra marca el hito alcanzado y las cuotas de ese hito pasan a cobro para cada cliente del proyecto. Contabilidad ve lo cobrado, lo pendiente y la comisión que se libera, sin hojas de cálculo aparte.',
+      rows: [
+        ['Hito alcanzado', 'Dirección de obra'],
+        ['Cuotas en cobro', 'Cobranza'],
+        ['Comisión liberada', 'Contabilidad'],
+      ],
+    },
+    modules: {
+      title: 'Las ventas y la obra son una parte. El ERP es toda la constructora.',
+      intro: 'Cada proyecto con sus unidades, sus clientes, sus cobros y su presupuesto en el mismo sistema. Cada módulo se amolda a cómo trabaja su empresa.',
+      items: [
+        ['Inventario de unidades', 'Torres, pisos y unidades con su tipo, su precio y su estado: disponible, reservada o vendida.'],
+        ['Planes de pago', 'Separación, cuotas por hito de obra y saldo contra entrega, con lo cobrado y lo vencido por cliente.'],
+        ['Corredores y comisiones', 'Porcentaje por corredor o inmobiliaria y pagos aprobados según lo cobrado.'],
+        ['Presupuesto y costo', 'Presupuesto por partida contra lo comprometido y lo ejecutado, con alertas de desviación.'],
+        ['Bitácora de obra', 'Avance, fotos y observaciones de cada frente reportados desde el iPad, contra el cronograma.'],
+        ['Facturación e-CF', 'Recibos y facturas con su e-CF desde el mismo sistema donde se cobra.'],
+      ],
+    },
+    faqs: [
+      COMMON_FAQS[0],
+      { question: '¿Se puede atar el plan de pagos a los hitos de la obra?', answer: 'Sí. Cada cuota se define por hito (estructura, cerramiento, terminaciones, entrega o los que use su empresa) y pasa a cobro cuando la obra alcanza ese hito.' },
+      { question: '¿Cómo se calcula la comisión del corredor?', answer: 'Con el porcentaje de cada corredor o inmobiliaria. En la demo se libera en proporción a lo cobrado al cliente; si su empresa paga con otra regla, se amolda a esa.' },
+      { question: '¿Controla el costo de obra por partida?', answer: 'Sí. Cada factura de proveedor se registra contra su partida y el sistema compara lo ejecutado con el presupuesto. Lo que se pasa queda detenido hasta que alguien lo apruebe.' },
+      COMMON_FAQS[1],
+      COMMON_FAQS[2],
+    ],
+    related: [
+      { href: '/industrias/construccion', label: 'Inteligencia artificial para la construcción', copy: 'Bitácora de obra: avance desde el iPad, cronograma, desviaciones y recomendaciones semanales.' },
+      { href: '/erp/distribuidoras', label: 'ERP para distribuidoras', copy: 'Así quedó el despacho de una distribuidora: escaneo, rutas, crédito y cobros.' },
+      { href: '/facturacion-electronica', label: 'Facturación electrónica e-CF', copy: 'La factura nace del pedido y el estado de cada comprobante ante la DGII queda a la vista.' },
     ],
   },
 ]
