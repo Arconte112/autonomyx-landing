@@ -176,7 +176,7 @@ export const sitePages: SitePage[] = [
     ],
     related: [
       { href: '/automata', label: 'Automata: el sistema operativo de su empresa', copy: 'Ventas, inventario, despacho, cobros y facturación electrónica, con el Asistente en cada módulo.' },
-      { href: '/agentes-de-ia', label: 'Agentes de IA para empresas', copy: 'Agentes que ejecutan procesos completos, conectados a sus sistemas.' },
+      { href: '/erp/constructoras', label: 'ERP para constructoras', copy: 'Reservas de unidades, planes de pago por hitos, comisiones y costo de obra.' },
       { href: '/industrias/legal', label: 'Inteligencia artificial para el sector legal', copy: 'Investigación y análisis jurídico con citas verificables.' },
     ],
     service: { name: 'Inteligencia artificial para la construcción', serviceType: 'Sistemas de supervisión de obras con inteligencia artificial', audience: 'Constructoras y equipos de supervisión de obras' },
