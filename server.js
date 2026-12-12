@@ -175,6 +175,17 @@ app.get('/terms.html', (_request, response) => {
   response.redirect(301, '/terms')
 })
 
+// 12/12/2026: botón «Agendar una demostración de 20 minutos» de las /erp/. Cuenta el clic en el log
+// (línea JSON con evento cta_calendario y la página) y lleva a la página de citas de Alejandro.
+const BOOKING_URL = 'https://calendar.app.google/Lv8zhmf5eG3W6B3PA'
+app.get('/ir/demostracion', (request, response) => {
+  const page = typeof request.query.p === 'string' && /^[a-z0-9-]{1,40}$/.test(request.query.p) ? request.query.p : 'otra'
+  console.log(JSON.stringify({ event: 'cta_calendario', page, at: new Date().toISOString() }))
+  response.setHeader('X-Robots-Tag', 'noindex, nofollow')
+  response.setHeader('Cache-Control', 'no-store')
+  response.redirect(302, BOOKING_URL)
+})
+
 // 5/12/2026: el ERP pasó de llamarse «Auto Ops» a «Automata». Las direcciones viejas redirigen.
 app.get(/^\/auto-ops\/?$/, (_request, response) => {
   response.redirect(301, '/automata')

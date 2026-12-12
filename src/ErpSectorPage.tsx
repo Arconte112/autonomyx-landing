@@ -6,6 +6,7 @@ import { DespachoDemo } from './DespachoDemo'
 import { ConstructoraDemo } from './demos/ConstructoraDemo'
 import { FerreteriaDemo } from './demos/FerreteriaDemo'
 import { LaboratorioDemo } from './demos/LaboratorioDemo'
+import { ClinicaDemo } from './demos/ClinicaDemo'
 
 /*
  * Molde de las páginas de campaña por sector (/erp/<sector>).
@@ -24,6 +25,9 @@ export const ERP_CONTACT = {
   intro: 'Díganos su empresa y qué flujo quiere ver. Le escribimos para fijar el día y la hora de los 20 minutos.',
   message: '¿Qué flujo de su empresa quiere ver en la demostración? *',
 }
+/** Página de citas de Alejandro (12/12). El botón pasa por /ir/demostracion, que cuenta el clic y redirige. */
+export const BOOKING_URL = 'https://calendar.app.google/Lv8zhmf5eG3W6B3PA'
+const bookingHref = (path: string) => `/ir/demostracion?p=${path.split('/').pop()}`
 const FLOW_LINE = 'En 24 horas se personaliza un flujo de su empresa. La puesta en marcha completa se planifica con usted.'
 
 export type ErpSector = {
@@ -134,6 +138,28 @@ export const erpSectors: ErpSector[] = [
       { question: '¿Factura con e-CF?', answer: 'Sí, desde el pedido y con el lote de cada producto.' },
     ],
   },
+  {
+    path: '/erp/clinicas',
+    label: 'Clínicas',
+    seoTitle: 'ERP para clínicas en RD: citas, ARS, facturación e insumos | AUTONOMYX',
+    socialTitle: 'Así quedó la atención de una clínica · ERP de AUTONOMYX',
+    description: 'ERP para clínicas y centros médicos: agenda sin choques, admisión con ARS y autorización, cobro dividido entre ARS y paciente, e insumos. Pruebe la demo.',
+    updated: '2026-12-12',
+    image: '/media/clinicas-demo.webp',
+    proof: 'Así quedó la atención de una clínica: de la cita a los insumos.',
+    demo: (onContact) => <ClinicaDemo onContact={onContact} />,
+    facts: [
+      'La agenda no da dos citas en el mismo horario.',
+      'La admisión registra la ARS y su autorización.',
+      'Cada factura separa lo que paga la ARS y lo que paga el paciente.',
+      'Cada procedimiento descuenta sus insumos del inventario.',
+    ],
+    faqs: [
+      FAQ_24H,
+      { question: '¿Lleva las reclamaciones a las ARS?', answer: 'Sí. Lo que cubre la ARS queda en reclamación con su autorización hasta que se cobra.' },
+      { question: '¿Factura con e-CF?', answer: 'Sí, al paciente y a la ARS, desde la misma admisión.' },
+    ],
+  },
 ]
 
 export const findErpSector = (path: string) => erpSectors.find((sector) => sector.path === path.replace(/\/+$/, ''))
@@ -143,7 +169,8 @@ const OTHER_LINKS = [
   { href: '/facturacion-electronica', label: 'Facturación e-CF' },
 ]
 
-export function ErpSectorPage({ sector, onContact, whatsappHref }: { sector: ErpSector; onContact: () => void; whatsappHref: string }) {
+export function ErpSectorPage({ sector, whatsappHref }: { sector: ErpSector; onContact?: () => void; whatsappHref: string }) {
+  const book = () => { window.open(bookingHref(sector.path), '_blank', 'noopener') }
   return (
     <div className="aops dd erp">
       <section className="aops-stage erp-top" id="inicio">
@@ -158,7 +185,7 @@ export function ErpSectorPage({ sector, onContact, whatsappHref }: { sector: Erp
 
       <section id="demo" className="aops-panel erp-demo-sec" aria-label="Demo">
         <div className="aops-w dd-demo-wrap">
-          {sector.demo(onContact)}
+          {sector.demo(book)}
           <p className="aops-note dd-demo-note">Demostración con datos ficticios. Lo que haga aquí no sale de su navegador.</p>
         </div>
       </section>
@@ -170,7 +197,7 @@ export function ErpSectorPage({ sector, onContact, whatsappHref }: { sector: Erp
           </ul>
           <p className="erp-24">{FLOW_LINE}</p>
           <div className="erp-cta">
-            <button className="dd-btn dd-btn-dark" type="button" onClick={onContact}>{ERP_CTA} <span aria-hidden="true">→</span></button>
+            <a className="dd-btn dd-btn-dark" href={bookingHref(sector.path)} target="_blank" rel="noopener">{ERP_CTA} <span aria-hidden="true">→</span></a>
             <a className="dd-link" href={whatsappHref} target="_blank" rel="noopener noreferrer">o escríbanos por WhatsApp</a>
           </div>
         </div>
