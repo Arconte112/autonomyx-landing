@@ -204,7 +204,7 @@ for (const sector of erpSectors) {
       name: `ERP de AUTONOMYX para ${sector.label.toLowerCase()}`,
       applicationCategory: 'BusinessApplication',
       operatingSystem: 'Web, Android',
-      description: `${ERP_HEADLINE} ${sector.description}`,
+      description: `${sector.headline ?? ERP_HEADLINE} ${sector.description}`,
       url,
       image: `${origin}${sector.image}`,
       publisher: { '@id': `${origin}/#organization` },

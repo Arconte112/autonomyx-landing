@@ -7,6 +7,7 @@ import { ConstructoraDemo } from './demos/ConstructoraDemo'
 import { FerreteriaDemo } from './demos/FerreteriaDemo'
 import { LaboratorioDemo } from './demos/LaboratorioDemo'
 import { ClinicaDemo } from './demos/ClinicaDemo'
+import { VentasRutaDemo } from './demos/VentasRutaDemo'
 
 /*
  * Molde de las páginas de campaña por sector (/erp/<sector>).
@@ -33,6 +34,8 @@ const FLOW_LINE = 'En 24 horas se personaliza un flujo de su empresa. La puesta 
 export type ErpSector = {
   path: string
   label: string
+  /** Titular propio cuando la página responde a otra búsqueda (p. ej. «sistema de ventas en ruta»). */
+  headline?: string
   seoTitle: string
   socialTitle: string
   description: string
@@ -160,6 +163,29 @@ export const erpSectors: ErpSector[] = [
       { question: '¿Factura con e-CF?', answer: 'Sí, al paciente y a la ARS, desde la misma admisión.' },
     ],
   },
+  {
+    path: '/ventas-en-ruta',
+    label: 'Ventas en ruta',
+    headline: 'Un sistema de ventas en ruta hecho a como vende su empresa, en 24 horas.',
+    seoTitle: 'Sistema de ventas en ruta en RD: pedidos, crédito y cobros | AUTONOMYX',
+    socialTitle: 'Así quedó la ruta de un vendedor · ERP de AUTONOMYX',
+    description: 'Sistema de ventas en ruta para distribuidoras: ruta del día, pedidos con los precios de cada cliente, límite de crédito, cobros con recibo y trabajo sin señal. Pruebe la demo.',
+    updated: '2026-12-14',
+    image: '/media/ventas-en-ruta-demo.webp',
+    proof: 'Así quedó la ruta de un vendedor de una distribuidora.',
+    demo: (onContact) => <VentasRutaDemo onContact={onContact} />,
+    facts: [
+      'El vendedor ve su ruta del día y marca cada visita.',
+      'Toma el pedido con los precios de ese cliente.',
+      'El pedido que pasa el crédito espera un cobro o una autorización.',
+      'Sin señal también vende y cobra; todo sube al volver.',
+    ],
+    faqs: [
+      FAQ_24H,
+      { question: '¿Sirve para preventa y autoventa?', answer: 'Se amolda a cómo vende su empresa: pedido para despachar después o venta desde el camión.' },
+      { question: '¿Factura con e-CF?', answer: 'Sí, desde el pedido aprobado.' },
+    ],
+  },
 ]
 
 export const findErpSector = (path: string) => erpSectors.find((sector) => sector.path === path.replace(/\/+$/, ''))
@@ -178,7 +204,7 @@ export function ErpSectorPage({ sector, whatsappHref }: { sector: ErpSector; onC
           <nav className="erp-crumbs aops-mono" aria-label="Ruta">
             <a href="/">AUTONOMYX</a><i aria-hidden="true">/</i><span>ERP</span><i aria-hidden="true">/</i><b aria-current="page">{sector.label}</b>
           </nav>
-          <h1 className="erp-h1">{ERP_HEADLINE}</h1>
+          <h1 className="erp-h1">{sector.headline ?? ERP_HEADLINE}</h1>
           <p className="erp-proof">{sector.proof}</p>
         </div>
       </section>
