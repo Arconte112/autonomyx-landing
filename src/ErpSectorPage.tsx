@@ -28,7 +28,7 @@ export const ERP_CONTACT = {
 }
 /** Página de citas de Alejandro (12/12). El botón pasa por /ir/demostracion, que cuenta el clic y redirige. */
 export const BOOKING_URL = 'https://calendar.app.google/Lv8zhmf5eG3W6B3PA'
-const bookingHref = (path: string) => `/ir/demostracion?p=${path.split('/').pop()}`
+export const bookingHref = (path: string) => `/ir/demostracion?p=${path.split('/').pop()}`
 const FLOW_LINE = 'En 24 horas se personaliza un flujo de su empresa. La puesta en marcha completa se planifica con usted.'
 
 export type ErpSector = {

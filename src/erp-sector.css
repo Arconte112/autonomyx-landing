@@ -165,3 +165,41 @@
 .erpw-slot.sel b { color: #fff; }
 .erpw-big small { font: 400 13px/1 var(--font-sans); letter-spacing: 0; }
 @media (max-width: 760px) { .erpw-slots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Demo del sector legal (/industrias/legal): hallazgos a la izquierda, contrato a la derecha. */
+.erpw-brand-text { display: block; font: 600 15px/20px var(--font-display); letter-spacing: -.02em; }
+.legal-drop { display: grid; justify-items: center; gap: 10px; padding: 64px 20px; border: 1px dashed var(--line-strong); border-radius: 6px; background: #fff; text-align: center; }
+.legal-split { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.legal-findings, .legal-sources, .legal-report { margin: 0; padding: 0; list-style: none; }
+.legal-findings { border: 1px solid var(--line); border-radius: 6px; background: #fff; overflow: hidden; }
+.legal-findings > li + li { border-top: 1px solid var(--line); }
+.legal-finding { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px; border: 0; background: none; color: var(--ink); font: 400 14px/1.3 var(--font-sans); text-align: left; cursor: pointer; }
+.legal-finding:hover, .legal-findings > li.open .legal-finding { background: #fafaf8; }
+.legal-finding b { font-weight: 500; }
+.legal-detail { display: grid; gap: 12px; padding: 4px 12px 14px; background: #fafaf8; font-size: 14px; line-height: 1.45; color: var(--ink-soft); }
+.legal-detail p { margin: 0; }
+.legal-sources { display: grid; gap: 8px; font-size: 13px; }
+.legal-sources li { padding-left: 10px; border-left: 2px solid #c99a3f; }
+.legal-sources b { display: block; color: var(--ink); font-weight: 500; }
+.legal-detail .legal-nosource { padding: 8px 10px; border: 1px dashed var(--line-strong); color: var(--ink); font-size: 13px; }
+.legal-paper { max-height: 440px; overflow-y: auto; padding: 20px; border: 1px solid var(--line); background: #fff; font-size: 14px; line-height: 1.6; color: var(--ink-soft); }
+.legal-paper p { margin: 0 0 10px; padding: 6px 8px; }
+.legal-paper p.on { background: #f7f3e9; color: var(--ink); }
+.legal-paper b { color: var(--ink); font-weight: 600; }
+.legal-paper mark { background: #f5dfb3; color: inherit; }
+.legal-paper .legal-paper-title { color: var(--ink); font: 500 16px/1.3 var(--font-display); }
+.legal-report { display: grid; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.legal-report li { display: grid; gap: 4px; padding: 14px; font-size: 14px; line-height: 1.45; color: var(--ink-soft); }
+.legal-report li + li { border-top: 1px solid var(--line); }
+.legal-report b { color: var(--ink); font-weight: 500; }
+.legal-report small { font-size: 12px; color: var(--ink-muted); }
+@media (max-width: 760px) {
+  .legal-split { grid-template-columns: 1fr; }
+  .legal-paper { max-height: 260px; padding: 12px; }
+  .legal-finding { min-height: 52px; }
+  .legal-drop { padding: 36px 14px; }
+}
+/* El reinicio de márgenes de .aops p pegaba estas dos líneas a lo de arriba. */
+.aops.erp .erp-24 { margin-top: 22px; }
+.aops.erp .dd-demo-note { margin-top: 22px; }
+.aops.erp .erp-cta .dd-btn { line-height: 1.25; }

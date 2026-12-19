@@ -11,7 +11,7 @@ export type DemoStep = { title: string; copy: string }
 export const money = (value: number, currency = 'US$') =>
   `${currency} ${value.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`
 
-export function DemoShell({ steps, done, company, user, nav, active, onNav, onRestart, onContact, doneCopy, children }: {
+export function DemoShell({ steps, done, company, user, nav, active, onNav, onRestart, onContact, doneCopy, brand, label = 'Demo del ERP', children }: {
   steps: DemoStep[]
   done: boolean[]
   company: string
@@ -22,6 +22,9 @@ export function DemoShell({ steps, done, company, user, nav, active, onNav, onRe
   onRestart: () => void
   onContact: () => void
   doneCopy: string
+  /** Nombre del producto cuando la demo no es del ERP; sin él va el logotipo de Automata. */
+  brand?: string
+  label?: string
   children: ReactNode
 }) {
   const current = done.findIndex((d) => !d)
@@ -47,9 +50,9 @@ export function DemoShell({ steps, done, company, user, nav, active, onNav, onRe
         </li>
       </ol>
 
-      <div className="erpw" role="region" aria-label={`Demo del ERP · ${company} (datos ficticios)`}>
+      <div className="erpw" role="region" aria-label={`${label} · ${company} (datos ficticios)`}>
         <aside className="erpw-side">
-          <p className="erpw-brand"><img src="/brand/automata/automata-logo-white.svg" alt="Automata" width={96} height={20} /></p>
+          <p className="erpw-brand">{brand ? <span className="erpw-brand-text">{brand}</span> : <img src="/brand/automata/automata-logo-white.svg" alt="Automata" width={96} height={20} />}</p>
           <nav className="erpw-nav" aria-label="Módulos">
             {nav.map((item) => (
               <button key={item} type="button" className={item === active ? 'on' : ''} aria-current={item === active ? 'page' : undefined} onClick={() => onNav(item)}>{item}</button>

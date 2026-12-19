@@ -35,7 +35,17 @@ export type SitePage = {
    * contexto con su fuente, el botón y máximo 3 preguntas plegadas. Si existe, la página se pinta así
    * y no se muestran manifesto, items, control ni related.
    */
-  compact?: { lead: string; screen: { image: string; alt: string; width: number; height: number; note: string }; facts: string[]; context: string; source: { label: string; href: string } }
+  compact?: {
+    lead: string
+    /** Pantalla real del producto, o la demo del sector en su lugar. */
+    screen?: { image: string; alt: string; width: number; height: number; note: string }
+    demo?: 'legal'
+    facts: string[]
+    context: string
+    source?: { label: string; href: string }
+    /** El botón abre la página de citas (/ir/demostracion) en vez del formulario. */
+    booking?: boolean
+  }
 }
 
 export const sitePages: SitePage[] = [
@@ -89,6 +99,7 @@ export const sitePages: SitePage[] = [
   {
     path: '/industrias/legal',
     kind: 'industry',
+    updated: '2026-12-19',
     seoTitle: 'Inteligencia artificial para el sector legal en RD | AUTONOMYX',
     description: 'Sistemas de IA para firmas y departamentos legales: investigan leyes, jurisprudencia y documentos del caso, y entregan cada análisis con citas verificables.',
     socialTitle: 'Inteligencia artificial para el sector legal | AUTONOMYX',
@@ -97,6 +108,18 @@ export const sitePages: SitePage[] = [
     subtitle: 'Sistemas que investigan leyes, jurisprudencia y los documentos del caso, y entregan cada análisis con la cita que lo sostiene. Para firmas de abogados y departamentos legales en República Dominicana.',
     heroImage: '/media/legal-hero.webp',
     heroAlt: 'Abogados revisando expedientes en una firma con biblioteca jurídica',
+    compact: {
+      lead: 'Así se revisa un contrato: cada hallazgo con su cita.',
+      demo: 'legal',
+      facts: [
+        'Cada afirmación enlaza a su fuente.',
+        'Lo que no tiene fuente se marca como tal.',
+        'Los contratos se comparan con los criterios y modelos de su firma.',
+        'El acceso se da por usuario y por asunto.',
+      ],
+      context: 'AUTONOMYX ya tiene en producción un asistente jurídico que responde con citas verificables.',
+      booking: true,
+    },
     manifesto: {
       before: 'AUTONOMYX ya tiene en producción un ',
       strong: 'asistente jurídico',
@@ -121,11 +144,9 @@ export const sitePages: SitePage[] = [
       bullets: ['Cada afirmación enlaza a su fuente', 'Lo que no tiene fuente se marca como tal', 'Registro de consultas por usuario y por asunto'],
     },
     faqs: [
-      { question: '¿La inteligencia artificial sustituye al abogado?', answer: 'No. El sistema investiga, ordena y cita; el abogado valida, decide y firma. Está diseñado para que cada conclusión se pueda verificar antes de usarla.' },
+      { question: '¿La inteligencia artificial sustituye al abogado?', answer: 'No. El sistema investiga, ordena y cita; el abogado valida, decide y firma.' },
       { question: '¿Qué fuentes consulta?', answer: 'Las que defina la firma o el departamento: legislación y jurisprudencia, normas sectoriales, sus modelos de contratos y los documentos de cada asunto.' },
       { question: '¿Cómo se protege la confidencialidad?', answer: 'Con una arquitectura privada o híbrida, acceso por usuario y por asunto, y proveedores y modelos elegidos según los requisitos de confidencialidad de la firma.' },
-      { question: '¿Se conecta con nuestros documentos?', answer: 'Sí. Se conecta con los repositorios de documentos y los sistemas que la firma o el departamento ya utiliza.' },
-      { question: '¿Cómo empezamos?', answer: 'Con un diagnóstico operativo de un proceso concreto: investigación, revisión de contratos o vigilancia normativa. De ahí sale el alcance del primer sistema.' },
     ],
     related: [
       { href: '/agentes-de-ia', label: 'Agentes de IA para empresas', copy: 'Agentes que ejecutan procesos completos, conectados a sus sistemas.' },

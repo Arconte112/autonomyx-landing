@@ -1,7 +1,8 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { findSitePage, type SitePage } from './sitePages'
 import { AUTOMATA_PATH, AutomataPage } from './AutomataPage'
-import { ERP_CONTACT, ErpSectorPage, findErpSector } from './ErpSectorPage'
+import { bookingHref, ERP_CONTACT, ERP_CTA, ErpSectorPage, findErpSector } from './ErpSectorPage'
+import { LegalDemo } from './demos/LegalDemo'
 
 type Locale = 'es' | 'en'
 
@@ -330,20 +331,30 @@ function CompactPage({ page, compact, onContact, evaluate }: { page: SitePage; c
           <p className="erp-proof">{compact.lead}</p>
         </div>
       </section>
-      <section className="aops-panel erp-demo-sec">
+      {compact.demo === 'legal' && (
+        <section id="demo" className="aops-panel erp-demo-sec" aria-label="Demo">
+          <div className="aops-w dd-demo-wrap">
+            <LegalDemo onContact={() => { window.open(bookingHref(page.path), '_blank', 'noopener') }} />
+            <p className="aops-note dd-demo-note">Demostración con datos ficticios. Lo que haga aquí no sale de su navegador.</p>
+          </div>
+        </section>
+      )}
+      {compact.screen && <section className="aops-panel erp-demo-sec">
         <div className="aops-w">
           <figure className="erp-screen">
             <img src={compact.screen.image} alt={compact.screen.alt} width={compact.screen.width} height={compact.screen.height} decoding="async" fetchPriority="high" />
             <figcaption className="aops-note">{compact.screen.note}</figcaption>
           </figure>
         </div>
-      </section>
+      </section>}
       <section className="erp-facts-sec">
         <div className="aops-w">
           <ul className="erp-facts">{compact.facts.map((fact) => <li key={fact}>{fact}</li>)}</ul>
-          <p className="erp-24">{compact.context} <a href={compact.source.href} target="_blank" rel="noopener noreferrer">{compact.source.label}</a></p>
+          <p className="erp-24">{compact.context}{compact.source && <> <a href={compact.source.href} target="_blank" rel="noopener noreferrer">{compact.source.label}</a></>}</p>
           <div className="erp-cta">
-            <button className="dd-btn dd-btn-dark" type="button" onClick={onContact}>{evaluate} <span aria-hidden="true">→</span></button>
+            {compact.booking
+              ? <a className="dd-btn dd-btn-dark" href={bookingHref(page.path)} target="_blank" rel="noopener">{ERP_CTA} <span aria-hidden="true">→</span></a>
+              : <button className="dd-btn dd-btn-dark" type="button" onClick={onContact}>{evaluate} <span aria-hidden="true">→</span></button>}
             <a className="dd-link" href={whatsappHref('es')} target="_blank" rel="noopener noreferrer">o escríbanos por WhatsApp</a>
           </div>
         </div>
@@ -357,7 +368,9 @@ function CompactPage({ page, compact, onContact, evaluate }: { page: SitePage; c
             ))}
           </div>
           <nav className="erp-others aops-mono" aria-label="Siga explorando">
-            <a href="/automata">Automata</a><a href="/erp/distribuidoras">ERP para distribuidoras</a><a href="/integracion-de-sistemas">Integración de sistemas</a>
+            {page.kind === 'industry'
+              ? page.related.map((link) => <a key={link.href} href={link.href}>{link.label}</a>)
+              : <><a href="/automata">Automata</a><a href="/erp/distribuidoras">ERP para distribuidoras</a><a href="/integracion-de-sistemas">Integración de sistemas</a></>}
           </nav>
         </div>
       </section>
