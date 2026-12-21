@@ -8,6 +8,7 @@ import { FerreteriaDemo } from './demos/FerreteriaDemo'
 import { LaboratorioDemo } from './demos/LaboratorioDemo'
 import { ClinicaDemo } from './demos/ClinicaDemo'
 import { VentasRutaDemo } from './demos/VentasRutaDemo'
+import { InventarioDemo } from './demos/InventarioDemo'
 
 /*
  * Molde de las páginas de campaña por sector (/erp/<sector>).
@@ -56,10 +57,10 @@ export const erpSectors: ErpSector[] = [
   {
     path: '/erp/distribuidoras',
     label: 'Distribuidoras',
-    seoTitle: 'ERP para distribuidoras en RD: despacho, rutas y cobros | AUTONOMYX',
+    seoTitle: 'Sistema ERP para distribuidoras en RD: despacho y cobros | AUTONOMYX',
     socialTitle: 'Así quedó el despacho de una distribuidora · ERP de AUTONOMYX',
     description: 'ERP para distribuidoras que se amolda a cómo trabaja su empresa: despacho con código de barras, pedidos por ruta, crédito, cobros, lotes y e-CF. Pruebe la demo.',
-    updated: '2026-12-05',
+    updated: '2026-12-21',
     image: '/media/industry-logistics.webp',
     proof: 'Así quedó el despacho de una distribuidora.',
     demo: (onContact) => <DespachoDemo onContact={onContact} />,
@@ -78,10 +79,10 @@ export const erpSectors: ErpSector[] = [
   {
     path: '/erp/constructoras',
     label: 'Constructoras',
-    seoTitle: 'ERP para constructoras e inmobiliarias en RD | AUTONOMYX',
+    seoTitle: 'Sistema ERP para constructoras e inmobiliarias en RD | AUTONOMYX',
     socialTitle: 'Así quedaron las ventas y la obra de una constructora · ERP de AUTONOMYX',
     description: 'ERP para constructoras: reservas de unidades, planes de pago por hitos de obra, comisiones de corredores y costo por partida contra presupuesto. Pruebe la demo.',
-    updated: '2026-12-05',
+    updated: '2026-12-21',
     image: '/media/construccion-hero.webp',
     proof: 'Así quedaron las ventas y el costo de obra de una constructora.',
     demo: (onContact) => <ConstructoraDemo onContact={onContact} />,
@@ -100,10 +101,10 @@ export const erpSectors: ErpSector[] = [
   {
     path: '/erp/ferreterias',
     label: 'Ferreterías',
-    seoTitle: 'ERP para ferreterías en RD: inventario, cotizaciones y crédito | AUTONOMYX',
+    seoTitle: 'Sistema ERP para ferreterías en RD: inventario y crédito | AUTONOMYX',
     socialTitle: 'Así quedó la venta de una ferretería · ERP de AUTONOMYX',
     description: 'ERP para ferreterías: miles de artículos, cotización que pasa a pedido, crédito por cliente, entregas y existencias por sucursal. Pruebe la demo.',
-    updated: '2026-12-05',
+    updated: '2026-12-21',
     image: '/media/ferreterias-demo.webp',
     proof: 'Así quedó la venta de una ferretería con tres sucursales.',
     demo: (onContact) => <FerreteriaDemo onContact={onContact} />,
@@ -122,10 +123,10 @@ export const erpSectors: ErpSector[] = [
   {
     path: '/erp/laboratorios',
     label: 'Laboratorios',
-    seoTitle: 'ERP para laboratorios farmacéuticos en RD: lotes y vencimientos | AUTONOMYX',
+    seoTitle: 'Sistema ERP para laboratorios en RD: lotes y vencimientos | AUTONOMYX',
     socialTitle: 'Así quedó el control de lotes de un laboratorio · ERP de AUTONOMYX',
     description: 'ERP para laboratorios y distribución farmacéutica: lotes, vencimientos, cuarentena y liberación, bloqueo del lote vencido y trazabilidad. Pruebe la demo.',
-    updated: '2026-12-05',
+    updated: '2026-12-21',
     image: '/media/laboratorios-demo.webp',
     proof: 'Así quedó el control de lotes de un laboratorio que distribuye a farmacias.',
     demo: (onContact) => <LaboratorioDemo onContact={onContact} />,
@@ -144,10 +145,10 @@ export const erpSectors: ErpSector[] = [
   {
     path: '/erp/clinicas',
     label: 'Clínicas',
-    seoTitle: 'ERP para clínicas en RD: citas, ARS, facturación e insumos | AUTONOMYX',
+    seoTitle: 'Sistema ERP para clínicas en RD: citas, ARS y facturación | AUTONOMYX',
     socialTitle: 'Así quedó la atención de una clínica · ERP de AUTONOMYX',
     description: 'ERP para clínicas y centros médicos: agenda sin choques, admisión con ARS y autorización, cobro dividido entre ARS y paciente, e insumos. Pruebe la demo.',
-    updated: '2026-12-12',
+    updated: '2026-12-21',
     image: '/media/clinicas-demo.webp',
     proof: 'Así quedó la atención de una clínica: de la cita a los insumos.',
     demo: (onContact) => <ClinicaDemo onContact={onContact} />,
@@ -184,6 +185,29 @@ export const erpSectors: ErpSector[] = [
       FAQ_24H,
       { question: '¿Sirve para preventa y autoventa?', answer: 'Se amolda a cómo vende su empresa: pedido para despachar después o venta desde el camión.' },
       { question: '¿Factura con e-CF?', answer: 'Sí, desde el pedido aprobado.' },
+    ],
+  },
+  {
+    path: '/sistema-de-inventario',
+    label: 'Inventario',
+    headline: 'Un sistema de inventario hecho a como trabaja su almacén, en 24 horas.',
+    seoTitle: 'Sistema de inventario con código de barras en RD | AUTONOMYX',
+    socialTitle: 'Así quedó el conteo de un almacén · ERP de AUTONOMYX',
+    description: 'Sistema de inventario con código de barras: conteo escaneando, diferencias con su motivo, existencias bajo mínimo y orden de compra. Pruebe la demo.',
+    updated: '2026-12-21',
+    image: '/media/inventario-demo.webp',
+    proof: 'Así quedó el conteo de un almacén: del código a la orden de compra.',
+    demo: (onContact) => <InventarioDemo onContact={onContact} />,
+    facts: [
+      'Se cuenta escaneando; la caja de otro tramo no entra.',
+      'Cada diferencia lleva su motivo y su aprobación.',
+      'Lo que baja del mínimo se ve al momento.',
+      'La orden de compra se prepara sola; una persona la confirma.',
+    ],
+    faqs: [
+      FAQ_24H,
+      { question: '¿Qué lector necesito?', answer: 'Un lector Android o la cámara del teléfono.' },
+      { question: '¿Maneja lotes y vencimientos?', answer: 'Sí. Cada lote lleva su vencimiento y sale primero el que vence antes.' },
     ],
   },
 ]
@@ -223,7 +247,7 @@ export function ErpSectorPage({ sector, whatsappHref }: { sector: ErpSector; onC
           </ul>
           <p className="erp-24">{FLOW_LINE}</p>
           <div className="erp-cta">
-            <a className="dd-btn dd-btn-dark" href={bookingHref(sector.path)} target="_blank" rel="noopener">{ERP_CTA} <span aria-hidden="true">→</span></a>
+            <a className="dd-btn dd-btn-dark" href={bookingHref(sector.path)} target="_blank" rel="nofollow noopener">{ERP_CTA} <span aria-hidden="true">→</span></a>
             <a className="dd-link" href={whatsappHref} target="_blank" rel="noopener noreferrer">o escríbanos por WhatsApp</a>
           </div>
         </div>

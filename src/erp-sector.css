@@ -204,3 +204,11 @@
 .aops.erp .dd-demo-note { margin-top: 22px; }
 .aops.erp .dd-btn { line-height: 1.25; }
 .aops.erp .dd-steps-done .dd-btn { justify-self: stretch; padding: 12px 16px; text-align: left; }
+/* Demo de inventario (/sistema-de-inventario): cajas con su código. */
+.inv-boxes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.inv-box { display: grid; gap: 6px; padding: 16px; border: 1px solid var(--line-strong); border-radius: 6px; background: #fff; color: var(--ink-soft); font: 400 13px/1.3 var(--font-sans); text-align: left; cursor: pointer; }
+.inv-box:hover { border-color: #16191c; }
+.inv-box b { color: var(--ink); font-size: 15px; font-weight: 500; }
+.inv-box .aops-mono { font-size: 10px; color: var(--ink-muted); }
+.inv-box.done { background: #E5F2E9; border-color: #9CCBAE; color: #1D6B3A; }
+.inv-bars { display: block; width: 120px; max-width: 100%; height: 34px; background: repeating-linear-gradient(90deg, #16191c 0 2px, transparent 2px 5px, #16191c 5px 6px, transparent 6px 8px, #16191c 8px 11px, transparent 11px 13px); }

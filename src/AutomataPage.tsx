@@ -288,7 +288,7 @@ export function AutomataPage({ onContact, whatsappHref }: { onContact: () => voi
           <p className="aops-lead aops-mt28">La revisamos con usted y le mostramos Automata funcionando con un flujo suyo.</p>
         </div>
         <div className="aops-w aops-below"><div className="dual-cta" aria-label="Próximos pasos">
-          <a className="cta-panel cta-light" href="/ir/demostracion?p=automata" target="_blank" rel="noopener"><span>Agendar una demostración de 20 minutos</span><Arrow diagonal/></a>
+          <a className="cta-panel cta-light" href="/ir/demostracion?p=automata" target="_blank" rel="nofollow noopener"><span>Agendar una demostración de 20 minutos</span><Arrow diagonal/></a>
           <a className="cta-panel cta-dark" href={whatsappHref} target="_blank" rel="noopener noreferrer"><span>Escribir a AUTONOMYX</span><Arrow diagonal/></a>
         </div>
         <p className="aops-alt-cta"><button className="dd-link" type="button" onClick={onContact}>¿Prefiere que le escribamos? Déjenos sus datos</button></p></div>
