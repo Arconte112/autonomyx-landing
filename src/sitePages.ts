@@ -99,7 +99,7 @@ export const sitePages: SitePage[] = [
   {
     path: '/industrias/legal',
     kind: 'industry',
-    updated: '2026-12-19',
+    updated: '2026-12-23',
     seoTitle: 'Inteligencia artificial para el sector legal en RD | AUTONOMYX',
     description: 'Sistemas de IA para firmas y departamentos legales: investigan leyes, jurisprudencia y documentos del caso, y entregan cada análisis con citas verificables.',
     socialTitle: 'Inteligencia artificial para el sector legal | AUTONOMYX',
@@ -115,7 +115,7 @@ export const sitePages: SitePage[] = [
         'Cada afirmación enlaza a su fuente.',
         'Lo que no tiene fuente se marca como tal.',
         'Los contratos se comparan con los criterios y modelos de su firma.',
-        'El acceso se da por usuario y por asunto.',
+        'El acceso se define por usuario y por asunto con cada firma.',
       ],
       context: 'AUTONOMYX ya tiene en producción un asistente jurídico que responde con citas verificables.',
       booking: true,
@@ -133,7 +133,7 @@ export const sitePages: SitePage[] = [
       { title: 'Análisis del expediente', copy: 'Lee los documentos del caso, ordena los hechos y señala lo relevante para la estrategia, con referencia al documento de origen.', glyph: 'integration' },
       { title: 'Revisión de contratos', copy: 'Compara cláusulas con sus criterios y modelos, señala riesgos y obligaciones, y deja el razonamiento a la vista.', glyph: 'automation' },
       { title: 'Vigilancia normativa', copy: 'Sigue los cambios en leyes y regulación que afectan a la empresa e indica qué contratos y procesos tocan.', glyph: 'agents' },
-      { title: 'Confidencialidad', copy: 'Los documentos se procesan en una arquitectura privada o híbrida, con acceso por usuario y por asunto.', glyph: 'private' },
+      { title: 'Confidencialidad', copy: 'Se define con cada firma: arquitectura privada o híbrida, y acceso por usuario y por asunto.', glyph: 'private' },
     ],
     control: {
       image: '/media/legal-detail.webp',
@@ -141,12 +141,12 @@ export const sitePages: SitePage[] = [
       eyebrow: 'Verificación',
       title: 'Cada cita se puede comprobar.',
       body: 'El abogado conserva el criterio y la firma:',
-      bullets: ['Cada afirmación enlaza a su fuente', 'Lo que no tiene fuente se marca como tal', 'Registro de consultas por usuario y por asunto'],
+      bullets: ['Cada afirmación enlaza a su fuente', 'Lo que no tiene fuente se marca como tal', 'Registro de consultas, definido con cada firma'],
     },
     faqs: [
       { question: '¿La inteligencia artificial sustituye al abogado?', answer: 'No. El sistema investiga, ordena y cita; el abogado valida, decide y firma.' },
       { question: '¿Qué fuentes consulta?', answer: 'Las que defina la firma o el departamento: legislación y jurisprudencia, normas sectoriales, sus modelos de contratos y los documentos de cada asunto.' },
-      { question: '¿Cómo se protege la confidencialidad?', answer: 'Con una arquitectura privada o híbrida, acceso por usuario y por asunto, y proveedores y modelos elegidos según los requisitos de confidencialidad de la firma.' },
+      { question: '¿Cómo se protege la confidencialidad?', answer: 'Se define con cada firma: arquitectura privada o híbrida, acceso por usuario y por asunto, y proveedores y modelos según sus requisitos de confidencialidad.' },
     ],
     related: [
       { href: '/agentes-de-ia', label: 'Agentes de IA para empresas', copy: 'Agentes que ejecutan procesos completos, conectados a sus sistemas.' },
