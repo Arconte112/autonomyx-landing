@@ -38,7 +38,7 @@ const QUESTIONS = [
   { k: 'Inventario · Consulta', q: '¿Qué productos están por debajo del mínimo?', img: 'd-minimos', w: 1600, h: 812, cap: 'Respuesta del Asistente con las existencias', mods: 'Inventario' },
   { k: 'Ventas · Acción', q: 'Confirma la cotización del hotel.', img: 'd-pedido', w: 1600, h: 878, cap: 'Pedido confirmado por una persona; el almacén ya tiene la salida', mods: 'Ventas · Inventario' },
   { k: 'Cobros · Consulta', q: '¿Quién me debe más?', img: 'd-cobros', w: 1600, h: 1047, cap: 'Cuentas por cobrar por cliente', mods: 'Cobros' },
-  { k: 'Facturación · Consulta', q: '¿Qué requiere mi atención hoy?', img: 'd-tablero', w: 1600, h: 1000, cap: 'Tablero: lo que rechazó la DGII y lo vencido', mods: 'Facturación' },
+  { k: 'Facturación · Consulta', q: '¿Qué requiere mi atención hoy?', img: 'd-tablero', w: 1600, h: 1000, cap: 'Tablero con datos de ejemplo, también el estado de la DGII: lo rechazado y lo vencido', mods: 'Facturación' },
 ] as const
 
 const CONFIRMS = [
@@ -47,7 +47,7 @@ const CONFIRMS = [
   ['Inventario', 'Validar una transferencia de almacén'],
   ['Distribución', 'Liberar o rechazar un pedido retenido por crédito'],
   ['Cobros', 'Registrar un cobro o enviar recordatorios de pago'],
-  ['Facturación', 'Publicar, anular o reenviar una factura y su e-CF'],
+  ['Facturación', 'Publicar o anular una factura'],
   ['Clientes', 'Crear un cliente con los datos de la DGII'],
 ]
 
@@ -77,7 +77,7 @@ const ICONS: Record<string, string[]> = {
 }
 
 const TILES: { icon: string; note: string; title: string; copy: string; custom?: boolean }[] = [
-  { icon: 'invoice', note: '01 · De base', title: 'Facturación electrónica', copy: 'Facturas con e-CF, notas de crédito y débito, y el estado de cada comprobante ante la DGII.' },
+  { icon: 'invoice', note: '01 · De base', title: 'Facturación electrónica', copy: 'Facturas con e-CF, notas de crédito y débito, y el estado de cada comprobante.' },
   { icon: 'clients', note: '02 · De base', title: 'Clientes', copy: 'Con el padrón de RNC de la DGII dentro del sistema.' },
   { icon: 'cash', note: '03 · De base', title: 'Cobros', copy: 'Pagos, abonos y lo que le deben, por cliente y por vencimiento.' },
   { icon: 'tag', note: '04 · De base', title: 'Productos', copy: 'Catálogo con precios e impuestos.' },

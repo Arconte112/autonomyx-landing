@@ -60,8 +60,8 @@ export const erpSectors: ErpSector[] = [
     label: 'Distribuidoras',
     seoTitle: 'Sistema ERP para distribuidoras en RD: despacho y cobros | AUTONOMYX',
     socialTitle: 'Así quedó el despacho de una distribuidora · ERP de AUTONOMYX',
-    description: 'ERP para distribuidoras que se amolda a cómo trabaja su empresa: despacho con código de barras, pedidos por ruta, crédito, cobros, lotes y e-CF. Pruebe la demo.',
-    updated: '2026-12-21',
+    description: 'ERP para distribuidoras que se amolda a cómo trabaja su empresa: despacho con código de barras, pedidos por ruta, crédito, cobros, lotes y facturación. Pruebe la demo.',
+    updated: '2026-12-23',
     image: '/media/industry-logistics.webp',
     proof: 'Así quedó el despacho de una distribuidora.',
     demo: (onContact) => <DespachoDemo onContact={onContact} />,
@@ -69,7 +69,7 @@ export const erpSectors: ErpSector[] = [
       'Cada caja se escanea: lo que no va en el pedido se rechaza.',
       'Sale primero el lote que vence antes; el vencido no sale.',
       'El bulto de otra ruta no sube al camión equivocado.',
-      'La factura sale con su e-CF con lo que se cargó.',
+      'La factura sale de lo que se cargó, sin volver a digitarla.',
     ],
     faqs: [
       FAQ_24H,
@@ -127,7 +127,7 @@ export const erpSectors: ErpSector[] = [
     seoTitle: 'Sistema ERP para laboratorios en RD: lotes y vencimientos | AUTONOMYX',
     socialTitle: 'Así quedó el control de lotes de un laboratorio · ERP de AUTONOMYX',
     description: 'ERP para laboratorios y distribución farmacéutica: lotes, vencimientos, cuarentena y liberación, bloqueo del lote vencido y trazabilidad. Pruebe la demo.',
-    updated: '2026-12-21',
+    updated: '2026-12-23',
     image: '/media/laboratorios-demo.webp',
     proof: 'Así quedó el control de lotes de un laboratorio que distribuye a farmacias.',
     demo: (onContact) => <LaboratorioDemo onContact={onContact} />,
@@ -140,7 +140,7 @@ export const erpSectors: ErpSector[] = [
     faqs: [
       FAQ_24H,
       { question: '¿Sirve para un retiro de mercado?', answer: 'Sí. Se bloquea el lote y sale la lista de clientes con sus facturas.' },
-      { question: '¿Factura con e-CF?', answer: 'Sí, desde el pedido y con el lote de cada producto.' },
+      { question: '¿La factura lleva el lote?', answer: 'Sí. Sale del pedido, con el lote de cada producto.' },
     ],
   },
   {
@@ -149,7 +149,7 @@ export const erpSectors: ErpSector[] = [
     seoTitle: 'Sistema ERP para clínicas en RD: citas, ARS y facturación | AUTONOMYX',
     socialTitle: 'Así quedó la atención de una clínica · ERP de AUTONOMYX',
     description: 'ERP para clínicas y centros médicos: agenda sin choques, admisión con ARS y autorización, cobro dividido entre ARS y paciente, e insumos. Pruebe la demo.',
-    updated: '2026-12-21',
+    updated: '2026-12-23',
     image: '/media/clinicas-demo.webp',
     proof: 'Así quedó la atención de una clínica: de la cita a los insumos.',
     demo: (onContact) => <ClinicaDemo onContact={onContact} />,
@@ -162,7 +162,7 @@ export const erpSectors: ErpSector[] = [
     faqs: [
       FAQ_24H,
       { question: '¿Lleva las reclamaciones a las ARS?', answer: 'Sí. Lo que cubre la ARS queda en reclamación con su autorización hasta que se cobra.' },
-      { question: '¿Factura con e-CF?', answer: 'Sí, al paciente y a la ARS, desde la misma admisión.' },
+      { question: '¿Hay que volver a digitar la factura?', answer: 'No. La del paciente y la de la ARS salen de la misma admisión.' },
     ],
   },
   {
@@ -172,7 +172,7 @@ export const erpSectors: ErpSector[] = [
     seoTitle: 'Sistema de ventas en ruta en RD: pedidos, crédito y cobros | AUTONOMYX',
     socialTitle: 'Así quedó la ruta de un vendedor · ERP de AUTONOMYX',
     description: 'Sistema de ventas en ruta para distribuidoras: ruta del día, pedidos con los precios de cada cliente, límite de crédito, cobros con recibo y trabajo sin señal. Pruebe la demo.',
-    updated: '2026-12-14',
+    updated: '2026-12-23',
     image: '/media/ventas-en-ruta-demo.webp',
     proof: 'Así quedó la ruta de un vendedor de una distribuidora.',
     demo: (onContact) => <VentasRutaDemo onContact={onContact} />,
@@ -185,7 +185,7 @@ export const erpSectors: ErpSector[] = [
     faqs: [
       FAQ_24H,
       { question: '¿Sirve para preventa y autoventa?', answer: 'Se amolda a cómo vende su empresa: pedido para despachar después o venta desde el camión.' },
-      { question: '¿Factura con e-CF?', answer: 'Sí, desde el pedido aprobado.' },
+      { question: '¿Hay que volver a digitar la factura?', answer: 'No. Sale del pedido aprobado.' },
     ],
   },
   {

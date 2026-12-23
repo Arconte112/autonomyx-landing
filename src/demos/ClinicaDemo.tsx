@@ -125,7 +125,7 @@ function Inner({ onContact, onRestart }: { onContact: () => void; onRestart: () 
             </table>
             <div className="erpw-actions erpw-total">
               <p className="erpw-big">{money(patientPart, 'RD$')} <small className="erpw-soft">paga la paciente</small></p>
-              <button className="erpw-btn" type="button" disabled={paid} onClick={() => { setPaid(true); setToast({ tone: 'ok', text: `Cobrados ${money(patientPart, 'RD$')} a ${PATIENT}. Su factura sale con su e-CF.` }) }}>{paid ? 'Cobrado' : 'Cobrar a la paciente'}</button>
+              <button className="erpw-btn" type="button" disabled={paid} onClick={() => { setPaid(true); setToast({ tone: 'ok', text: `Cobrados ${money(patientPart, 'RD$')} a ${PATIENT}. Su factura queda lista.` }) }}>{paid ? 'Cobrado' : 'Cobrar a la paciente'}</button>
               <button className="erpw-btn ghost" type="button" disabled={claimed} onClick={() => { setClaimed(true); setToast({ tone: 'ok', text: `${money(arsPart, 'RD$')} van a la reclamación de ${ARS} con la autorización ${auth}. Queda pendiente hasta que la ARS pague.` }) }}>{claimed ? 'En reclamación' : 'Enviar a reclamación'}</button>
             </div>
           </>
