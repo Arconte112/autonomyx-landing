@@ -9,6 +9,7 @@ import { LaboratorioDemo } from './demos/LaboratorioDemo'
 import { ClinicaDemo } from './demos/ClinicaDemo'
 import { VentasRutaDemo } from './demos/VentasRutaDemo'
 import { InventarioDemo } from './demos/InventarioDemo'
+import { CobrosDemo } from './demos/CobrosDemo'
 
 /*
  * Molde de las páginas de campaña por sector (/erp/<sector>).
@@ -208,6 +209,29 @@ export const erpSectors: ErpSector[] = [
       FAQ_24H,
       { question: '¿Qué lector necesito?', answer: 'Un lector Android o la cámara del teléfono.' },
       { question: '¿Maneja lotes y vencimientos?', answer: 'Sí. Cada lote lleva su vencimiento y sale primero el que vence antes.' },
+    ],
+  },
+  {
+    path: '/cuentas-por-cobrar',
+    label: 'Cuentas por cobrar',
+    headline: 'Un sistema de cuentas por cobrar hecho a como cobra su empresa, en 24 horas.',
+    seoTitle: 'Sistema de cuentas por cobrar y control de cobros en RD | AUTONOMYX',
+    socialTitle: 'Así quedó la cartera de una suplidora · ERP de AUTONOMYX',
+    description: 'Sistema de cuentas por cobrar: saldos por cliente y días vencidos, cobros y abonos por factura y recordatorios de pago por correo. Pruebe la demo.',
+    updated: '2026-12-23',
+    image: '/media/cobros-demo.webp',
+    proof: 'Así quedó la cartera de una suplidora: del saldo vencido al recordatorio.',
+    demo: (onContact) => <CobrosDemo onContact={onContact} />,
+    facts: [
+      'Lo que le deben, por cliente y por días de atraso.',
+      'Cada cobro o abono baja el saldo de su factura.',
+      'El recordatorio se redacta solo; una persona lo envía.',
+      'Si el cliente no tiene correo, le prepara la llamada.',
+    ],
+    faqs: [
+      FAQ_24H,
+      { question: '¿Los recordatorios salen solos?', answer: 'No. Quedan listos y una persona autorizada confirma cada envío por correo.' },
+      { question: '¿Puedo registrar pagos parciales?', answer: 'Sí. El abono se aplica a la factura y queda el saldo pendiente.' },
     ],
   },
 ]

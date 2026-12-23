@@ -212,3 +212,12 @@
 .inv-box .aops-mono { font-size: 10px; color: var(--ink-muted); }
 .inv-box.done { background: #E5F2E9; border-color: #9CCBAE; color: #1D6B3A; }
 .inv-bars { display: block; width: 120px; max-width: 100%; height: 34px; background: repeating-linear-gradient(90deg, #16191c 0 2px, transparent 2px 5px, #16191c 5px 6px, transparent 6px 8px, #16191c 8px 11px, transparent 11px 13px); }
+
+/* Demo de cuentas por cobrar */
+.cob-ages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0; }
+.cob-ages > div { padding: 12px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.cob-ages dt { font-size: 12px; color: var(--ink-muted); }
+.cob-ages dd { margin: 4px 0 0; color: var(--ink); font-size: 15px; font-weight: 500; }
+.cob-ages dd.late { color: #a3342b; }
+.cob-mail { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14px; line-height: 1.45; color: var(--ink-soft); }
+@media (max-width: 720px) { .cob-ages { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
