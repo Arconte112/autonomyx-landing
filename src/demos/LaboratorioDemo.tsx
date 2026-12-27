@@ -98,7 +98,7 @@ function Inner({ onContact, onRestart }: { onContact: () => void; onRestart: () 
   }
 
   return (
-    <DemoShell steps={STEPS} done={done} company="Laboratorio Almendro" user="Carmen Lora" nav={NAV} active={view} onNav={nav} onRestart={onRestart} onContact={onContact}
+    <DemoShell custom steps={STEPS} done={done} company="Laboratorio Almendro" user="Carmen Lora" nav={NAV} active={view} onNav={nav} onRestart={onRestart} onContact={onContact}
       doneCopy="Cada caja quedó con su lote y su vencimiento, nada salió sin liberar ni vencido, y un retiro se resuelve sabiendo a quién llegó cada lote.">
       <header className="erpw-head">
         <div><p className="aops-mono">Almacén central · {TODAY}</p><h3>{view}</h3></div>

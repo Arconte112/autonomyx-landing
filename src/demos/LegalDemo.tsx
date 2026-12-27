@@ -93,7 +93,7 @@ function Inner({ onContact, onRestart }: { onContact: () => void; onRestart: () 
   }
 
   return (
-    <DemoShell steps={STEPS} done={done} company="Bufete Flamboyán (ficticio)" user={USER} nav={NAV} active={view} onNav={nav} onRestart={onRestart} onContact={onContact}
+    <DemoShell custom steps={STEPS} done={done} company="Bufete Flamboyán (ficticio)" user={USER} nav={NAV} active={view} onNav={nav} onRestart={onRestart} onContact={onContact}
       brand="Asistente jurídico" label="Demo del asistente jurídico"
       doneCopy="Cada hallazgo llevó su cita, lo que no tenía fuente quedó marcado y la decisión fue del abogado.">
       <header className="erpw-head">
@@ -178,7 +178,7 @@ function Inner({ onContact, onRestart }: { onContact: () => void; onRestart: () 
         </>
       ))}
 
-      {view === 'Registro' && (log.length === 0 ? <p className="erpw-soft erpw-lead">Aquí queda lo que hace cada usuario en el asunto.</p> : (
+      {view === 'Registro' && (log.length === 0 ? <p className="erpw-soft erpw-lead">En este ejemplo, aquí queda lo que hace cada usuario en el asunto. El registro se define con cada firma.</p> : (
         <ul className="erpw-trace">
           {log.map((entry, i) => <li key={`${i}-${entry}`} className="ok"><b>{entry}</b><span>{USER} · Asunto 118</span></li>)}
         </ul>

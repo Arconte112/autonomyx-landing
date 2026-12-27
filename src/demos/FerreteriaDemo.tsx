@@ -80,7 +80,7 @@ function Inner({ onContact, onRestart }: { onContact: () => void; onRestart: () 
   }
 
   return (
-    <DemoShell steps={STEPS} done={done} company="Ferretería Caoba" user="Ramón Peña" nav={NAV} active={view} onNav={nav} onRestart={onRestart} onContact={onContact}
+    <DemoShell custom steps={STEPS} done={done} company="Ferretería Caoba" user="Ramón Peña" nav={NAV} active={view} onNav={nav} onRestart={onRestart} onContact={onContact}
       doneCopy="La cotización pasó a pedido con la existencia de la sucursal correcta, el crédito lo decidió una persona y la entrega quedó en la ruta del camión.">
       <header className="erpw-head">
         <div><p className="aops-mono">Sucursal Centro · {TOTAL_SKUS.toLocaleString('en-US')} artículos activos</p><h3>{view}</h3></div>
@@ -146,7 +146,7 @@ function Inner({ onContact, onRestart }: { onContact: () => void; onRestart: () 
                         onChange={(e) => {
                           const from = e.target.value as Branch
                           setLines((ls) => ls.map((x) => (x.sku === l.sku ? { ...x, from } : x)))
-                          setToast(i.stock[from] >= l.qty ? { tone: 'ok', text: `${i.name} sale de la sucursal ${from}. Se crea la transferencia a Centro.` } : { tone: 'bad', text: `La sucursal ${from} tampoco tiene ${l.qty}.` })
+                          setToast(i.stock[from] >= l.qty ? { tone: 'ok', text: `${i.name} sale de la sucursal ${from}. El traslado a Centro lo registra una persona.` } : { tone: 'bad', text: `La sucursal ${from} tampoco tiene ${l.qty}.` })
                         }}>
                         {BRANCHES.map((b) => <option key={b} value={b}>{b}</option>)}
                       </select>

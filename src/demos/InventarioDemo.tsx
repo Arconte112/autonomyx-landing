@@ -64,7 +64,7 @@ function Inner({ onContact, onRestart }: { onContact: () => void; onRestart: () 
   }
 
   return (
-    <DemoShell steps={STEPS} done={done} company="Almacenes Cigua" user="Marcos Lora · almacén" nav={NAV} active={view} onNav={nav} onRestart={onRestart} onContact={onContact}
+    <DemoShell custom steps={STEPS} done={done} company="Almacenes Cigua" user="Marcos Lora · almacén" nav={NAV} active={view} onNav={nav} onRestart={onRestart} onContact={onContact}
       doneCopy="El conteo encontró la diferencia, el ajuste llevó su motivo y la compra salió de la existencia real.">
       <header className="erpw-head">
         <div><p className="aops-mono">Almacén central · tramo A-2</p><h3>{view}</h3></div>

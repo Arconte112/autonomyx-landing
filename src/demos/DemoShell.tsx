@@ -11,7 +11,7 @@ export type DemoStep = { title: string; copy: string }
 export const money = (value: number, currency = 'US$') =>
   `${currency} ${value.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`
 
-export function DemoShell({ steps, done, company, user, nav, active, onNav, onRestart, onContact, doneCopy, brand, label = 'Demo del ERP', children }: {
+export function DemoShell({ steps, done, company, user, nav, active, onNav, onRestart, onContact, doneCopy, brand, custom = false, label = custom ? 'Ejemplo de flujo a medida' : 'Demo del ERP', children }: {
   steps: DemoStep[]
   done: boolean[]
   company: string
@@ -25,6 +25,8 @@ export function DemoShell({ steps, done, company, user, nav, active, onNav, onRe
   /** Nombre del producto cuando la demo no es del ERP; sin él va el logotipo de Automata. */
   brand?: string
   label?: string
+  /** La demo enseña pasos que no existen en el producto: se rotula como ejemplo de flujo a medida. */
+  custom?: boolean
   children: ReactNode
 }) {
   const current = done.findIndex((d) => !d)
@@ -62,7 +64,7 @@ export function DemoShell({ steps, done, company, user, nav, active, onNav, onRe
         </aside>
         <div className="erpw-main">
           {children}
-          <p className="erpw-foot aops-mono">Instancia de demostración · datos ficticios</p>
+          <p className="erpw-foot aops-mono">{custom ? 'Ejemplo de flujo a medida' : 'Ejemplo interactivo'} · datos ficticios</p>
         </div>
       </div>
     </div>

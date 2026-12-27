@@ -221,3 +221,6 @@
 .cob-ages dd.late { color: #a3342b; }
 .cob-mail { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14px; line-height: 1.45; color: var(--ink-soft); }
 @media (max-width: 720px) { .cob-ages { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Rótulo de lo que la demo enseña y el producto no trae: visible antes de la demo. */
+.aops.erp .erp-demo-label { margin: 0 0 28px; padding-left: 14px; border-left: 3px solid #d9a441; max-width: 900px; font-size: 16px; line-height: 1.45; }

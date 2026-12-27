@@ -75,7 +75,7 @@ function Inner({ onContact, onRestart }: { onContact: () => void; onRestart: () 
   }
 
   return (
-    <DemoShell steps={STEPS} done={done} company="Clínica Cayena" user="Laura Céspedes" nav={NAV} active={view} onNav={nav} onRestart={onRestart} onContact={onContact}
+    <DemoShell custom steps={STEPS} done={done} company="Clínica Cayena" user="Laura Céspedes" nav={NAV} active={view} onNav={nav} onRestart={onRestart} onContact={onContact}
       doneCopy="La cita no chocó con otra, la ARS quedó registrada con su autorización, cada quien pagó su parte y los insumos se descontaron solos.">
       <header className="erpw-head">
         <div><p className="aops-mono">Sede principal · martes 15 dic</p><h3>{view}</h3></div>

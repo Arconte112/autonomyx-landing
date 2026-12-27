@@ -77,7 +77,7 @@ function Inner({ onContact, onRestart }: { onContact: () => void; onRestart: () 
   }
 
   return (
-    <DemoShell steps={STEPS} done={done} company="Distribuidora Jagua" user="Rafael Mena · vendedor" nav={NAV} active={view} onNav={nav} onRestart={onRestart} onContact={onContact}
+    <DemoShell custom steps={STEPS} done={done} company="Distribuidora Jagua" user="Rafael Mena · vendedor" nav={NAV} active={view} onNav={nav} onRestart={onRestart} onContact={onContact}
       doneCopy="La visita quedó marcada, el pedido respetó el crédito del cliente, el cobro liberó el pedido y todo subió al volver la señal.">
       <header className="erpw-head">
         <div><p className="aops-mono">Ruta 3 · lunes 14 dic · {synced ? 'sincronizado' : 'sin señal, se guarda en el teléfono'}</p><h3>{view}</h3></div>

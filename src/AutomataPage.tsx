@@ -194,7 +194,7 @@ export function AutomataPage({ onContact, whatsappHref }: { onContact: () => voi
         <div className="aops-w">
           <p className="aops-eb">Mejoras</p>
           <h2 className="aops-h-block" style={{ maxWidth: 1050 }}>Construido sobre cómo ya trabaja su empresa.</h2>
-          <p className="aops-lead aops-mt28">Cada empresa trabaja a su manera. Lo que la suya necesita y no está en el sistema se construye como una mejora, dentro de Automata. Ejemplos de módulos que piden empresas de rubros distintos.</p>
+          <p className="aops-lead aops-mt28">Cada empresa trabaja a su manera. Lo que la suya necesita y no está en el sistema se construye como una mejora, dentro de Automata. Ejemplos de módulos que podemos construir para empresas de rubros distintos.</p>
         </div>
         <div className="aops-w aops-below">
           <div className="aops-builts">

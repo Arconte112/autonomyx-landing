@@ -89,7 +89,7 @@ function Inner({ onContact, onRestart }: { onContact: () => void; onRestart: () 
   const released = unitPrice ? commission * (collected / unitPrice) : 0
 
   return (
-    <DemoShell steps={STEPS} done={done} company="Constructora Ceiba" user="Ana Belén Ruiz" nav={NAV} active={view} onNav={nav} onRestart={onRestart} onContact={onContact}
+    <DemoShell custom steps={STEPS} done={done} company="Constructora Ceiba" user="Ana Belén Ruiz" nav={NAV} active={view} onNav={nav} onRestart={onRestart} onContact={onContact}
       doneCopy="La unidad quedó reservada con su plan de pagos, el corredor cobra en proporción a lo que paga el cliente y la obra se mide contra su presupuesto.">
       <header className="erpw-head">
         <div><p className="aops-mono">Residencial Vista Ceiba · Torre A</p><h3>{view}</h3></div>

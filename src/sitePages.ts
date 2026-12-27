@@ -99,7 +99,7 @@ export const sitePages: SitePage[] = [
   {
     path: '/industrias/legal',
     kind: 'industry',
-    updated: '2026-12-23',
+    updated: '2026-12-27',
     seoTitle: 'Inteligencia artificial para el sector legal en RD | AUTONOMYX',
     description: 'Sistemas de IA para firmas y departamentos legales: investigan leyes, jurisprudencia y documentos del caso, y entregan cada análisis con citas verificables.',
     socialTitle: 'Inteligencia artificial para el sector legal | AUTONOMYX',
@@ -109,12 +109,12 @@ export const sitePages: SitePage[] = [
     heroImage: '/media/legal-hero.webp',
     heroAlt: 'Abogados revisando expedientes en una firma con biblioteca jurídica',
     compact: {
-      lead: 'Así se revisa un contrato: cada hallazgo con su cita.',
+      lead: 'Un ejemplo de cómo se vería la revisión de un contrato: cada hallazgo con su cita.',
       demo: 'legal',
       facts: [
-        'Cada afirmación enlaza a su fuente.',
+        'Cada respuesta lleva la cita de su fuente.',
         'Lo que no tiene fuente se marca como tal.',
-        'Los contratos se comparan con los criterios y modelos de su firma.',
+        'Podemos construirle la comparación de contratos con los criterios de su firma.',
         'El acceso se define por usuario y por asunto con cada firma.',
       ],
       context: 'AUTONOMYX ya tiene en producción un asistente jurídico que responde con citas verificables.',
@@ -197,7 +197,7 @@ export const sitePages: SitePage[] = [
     ],
     related: [
       { href: '/automata', label: 'Automata: el sistema operativo de su empresa', copy: 'Ventas, inventario, despacho, cobros y facturación electrónica, con el Asistente en cada módulo.' },
-      { href: '/erp/constructoras', label: 'ERP para constructoras', copy: 'Reservas de unidades, planes de pago por hitos, comisiones y costo de obra.' },
+      { href: '/erp/constructoras', label: 'ERP para constructoras', copy: 'Compras, inventario, facturación y cobros, con sus flujos de venta y obra construidos a su medida.' },
       { href: '/industrias/legal', label: 'Inteligencia artificial para el sector legal', copy: 'Investigación y análisis jurídico con citas verificables.' },
     ],
     service: { name: 'Inteligencia artificial para la construcción', serviceType: 'Sistemas de supervisión de obras con inteligencia artificial', audience: 'Constructoras y equipos de supervisión de obras' },
