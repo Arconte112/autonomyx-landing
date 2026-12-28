@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import './automata.css'
 import './distribuidoras.css'
 import './erp-sector.css'
+import { clickSource } from './clickSource'
 import { DespachoDemo } from './DespachoDemo'
 import { ConstructoraDemo } from './demos/ConstructoraDemo'
 import { FerreteriaDemo } from './demos/FerreteriaDemo'
@@ -63,8 +64,8 @@ export const erpSectors: ErpSector[] = [
     label: 'Distribuidoras',
     seoTitle: 'Sistema ERP para distribuidoras en RD: despacho y cobros | AUTONOMYX',
     socialTitle: 'Un ejemplo de cómo se vería el despacho de una distribuidora · ERP de AUTONOMYX',
-    description: 'ERP para distribuidoras que se amolda a cómo trabaja su empresa: despacho con código de barras, pedidos por ruta, crédito, cobros, lotes y facturación. Pruebe la demo.',
-    updated: '2026-12-27',
+    description: 'ERP para distribuidores y mayoristas que se amolda a cómo trabaja su empresa: despacho con código de barras, pedidos por ruta, crédito, cobros, lotes y facturación. Pruebe la demo.',
+    updated: '2026-12-28',
     image: '/media/industry-logistics.webp',
     proof: 'Un ejemplo de cómo se vería el despacho de una distribuidora.',
     demoNote: 'Bajar el trabajo y seguir sin señal es un ejemplo de flujo a medida, no una pantalla del producto.',
@@ -225,10 +226,10 @@ export const erpSectors: ErpSector[] = [
     path: '/cuentas-por-cobrar',
     label: 'Cuentas por cobrar',
     headline: 'Un sistema de cuentas por cobrar hecho a como cobra su empresa, en 24 horas.',
-    seoTitle: 'Sistema de cuentas por cobrar y control de cobros en RD | AUTONOMYX',
+    seoTitle: 'Sistema de cobros y cuentas por cobrar en RD | AUTONOMYX',
     socialTitle: 'Un ejemplo de cómo se vería la cartera de una suplidora · ERP de AUTONOMYX',
-    description: 'Sistema de cuentas por cobrar: saldos por cliente y días vencidos, cobros y abonos por factura y recordatorios de pago por correo. Pruebe la demo.',
-    updated: '2026-12-27',
+    description: 'Sistema de cobros y cuentas por cobrar: saldos por cliente y días vencidos, cobros y abonos por factura y recordatorios de pago por correo. Pruebe la demo.',
+    updated: '2026-12-28',
     image: '/media/cobros-demo.webp',
     proof: 'Un ejemplo de cómo se vería la cartera de una suplidora: del saldo vencido al recordatorio.',
     demo: (onContact) => <CobrosDemo onContact={onContact} />,
@@ -254,7 +255,7 @@ const OTHER_LINKS = [
 ]
 
 export function ErpSectorPage({ sector, whatsappHref }: { sector: ErpSector; onContact?: () => void; whatsappHref: string }) {
-  const book = () => { window.open(bookingHref(sector.path), '_blank', 'noopener') }
+  const book = () => { window.open(`${bookingHref(sector.path)}&o=${clickSource()}`, '_blank', 'noopener') }
   return (
     <div className="aops dd erp">
       <section className="aops-stage erp-top" id="inicio">

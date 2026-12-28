@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { findSitePage, type SitePage } from './sitePages'
 import { AUTOMATA_PATH, AutomataPage } from './AutomataPage'
 import { bookingHref, ERP_CONTACT, ERP_CTA, ErpSectorPage, findErpSector } from './ErpSectorPage'
+import { clickSource } from './clickSource'
 import { LegalDemo } from './demos/LegalDemo'
 
 type Locale = 'es' | 'en'
@@ -335,7 +336,7 @@ function CompactPage({ page, compact, onContact, evaluate }: { page: SitePage; c
         <section id="demo" className="aops-panel erp-demo-sec" aria-label="Demo">
           <div className="aops-w dd-demo-wrap">
             <p className="erp-demo-label">Es un ejemplo de flujo a medida, no una pantalla del producto.</p>
-            <LegalDemo onContact={() => { window.open(bookingHref(page.path), '_blank', 'noopener') }} />
+            <LegalDemo onContact={() => { window.open(`${bookingHref(page.path)}&o=${clickSource()}`, '_blank', 'noopener') }} />
             <p className="aops-note dd-demo-note">Demostración con datos ficticios. Lo que haga aquí no sale de su navegador.</p>
           </div>
         </section>

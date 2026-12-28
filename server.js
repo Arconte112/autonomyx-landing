@@ -180,12 +180,13 @@ app.get('/terms.html', (_request, response) => {
 const BOOKING_URL = 'https://calendar.app.google/Lv8zhmf5eG3W6B3PA'
 app.get('/ir/demostracion', (request, response) => {
   const page = typeof request.query.p === 'string' && /^[a-z0-9-]{1,40}$/.test(request.query.p) ? request.query.p : 'otra'
+  const source = typeof request.query.o === 'string' && /^[a-z0-9_-]{1,30}$/.test(request.query.o) ? request.query.o : 'sin_dato'
   // 21/12/2026: los rastreadores también siguen este enlace. Un clic de persona llega como navegación
   // iniciada por el usuario (Sec-Fetch-User); lo demás se anota aparte. No se guarda la IP.
   const agent = String(request.get('user-agent') || '')
   const isBot = /bot|crawl|spider|slurp|preview|scan|monitor|headless|curl|python|wget|http-client|axios|node/i.test(agent)
   const person = !isBot && request.get('sec-fetch-mode') === 'navigate' && request.get('sec-fetch-user') === '?1'
-  console.log(JSON.stringify({ event: 'cta_calendario', page, person, ...(person ? {} : { agent: agent.slice(0, 90) }), at: new Date().toISOString() }))
+  console.log(JSON.stringify({ event: 'cta_calendario', page, person, source, ...(person ? {} : { agent: agent.slice(0, 90) }), at: new Date().toISOString() }))
   response.setHeader('X-Robots-Tag', 'noindex, nofollow')
   response.setHeader('Cache-Control', 'no-store')
   response.redirect(302, BOOKING_URL)

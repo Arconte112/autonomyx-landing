@@ -5,7 +5,7 @@ export const AUTOMATA_PATH = '/automata'
 
 export const AUTOMATA_META = {
   path: AUTOMATA_PATH,
-  seoTitle: 'Automata: el sistema operativo de su empresa | AUTONOMYX',
+  seoTitle: 'Automata: sistema ERP para empresas en RD | AUTONOMYX',
   socialTitle: 'Automata · ERP de AUTONOMYX',
   description: 'Toda la operación en un solo lugar. La inteligencia artificial prepara el trabajo; su gente decide. ERP con facturación electrónica e-CF.',
   image: '/media/automata/d-facturas-asistente.webp',
