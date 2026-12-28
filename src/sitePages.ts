@@ -152,7 +152,7 @@ export const sitePages: SitePage[] = [
     heroImage: '/media/construccion-hero.webp',
     heroAlt: 'Supervisor revisando en un iPad el avance de un edificio en construcción en Santo Domingo',
     manifesto: {
-      before: 'AUTONOMYX ya tiene en producción una ',
+      before: 'AUTONOMYX tiene en piloto una ',
       strong: 'bitácora de obra',
       middle: ' que conecta el avance de campo con el ',
       strong2: 'cronograma del proyecto',
@@ -200,9 +200,9 @@ export const sitePages: SitePage[] = [
     heroImage: '/media/medios-hero.webp',
     heroAlt: 'Redacción de un medio digital en Santo Domingo con editores trabajando frente a sus pantallas',
     manifesto: {
-      before: 'AUTONOMYX ya tiene en producción una ',
+      before: 'Podemos construirle una ',
       strong: 'plataforma de automatización editorial',
-      middle: ' para medios digitales: del tema a la publicación, con ',
+      middle: ' para su medio digital: del tema a la publicación, con ',
       strong2: 'el editor al mando',
       after: '.',
     },
