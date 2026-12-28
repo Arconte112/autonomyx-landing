@@ -1,6 +1,20 @@
 export type PageGlyph = 'diagnostic' | 'automation' | 'agents' | 'integration' | 'private'
 
-export type SitePage = {
+/** Bloques del formato largo. Una página con `compact` no los pinta y puede omitirlos. */
+type LongBlocks = {
+  subtitle: string
+  manifesto: { before: string; strong: string; middle: string; strong2: string; after: string }
+  listTitle: string
+  items: { title: string; copy: string; glyph: PageGlyph }[]
+  control: { image: string; alt: string; eyebrow: string; title: string; body: string; bullets: string[] }
+}
+
+export type SitePage = SitePageBase & (
+  | (LongBlocks & { compact?: undefined })
+  | (Partial<LongBlocks> & { compact: CompactBlock })
+)
+
+type SitePageBase = {
   path: string
   kind: 'service' | 'industry' | 'product'
   seoTitle: string
@@ -8,13 +22,8 @@ export type SitePage = {
   socialTitle: string
   crumbs: { label: string; href?: string }[]
   h1: [string, string]
-  subtitle: string
   heroImage: string
   heroAlt: string
-  manifesto: { before: string; strong: string; middle: string; strong2: string; after: string }
-  listTitle: string
-  items: { title: string; copy: string; glyph: PageGlyph }[]
-  control: { image: string; alt: string; eyebrow: string; title: string; body: string; bullets: string[] }
   faqs: { question: string; answer: string }[]
   related: { href: string; label: string; copy: string }[]
   service: { name: string; serviceType: string; audience: string }
@@ -30,22 +39,23 @@ export type SitePage = {
   example?: { eyebrow: string; title: string; intro: string; steps: { title: string; copy: string }[]; note?: string }
   /** La imagen de control es una pantalla (se muestra entera, sin recorte). */
   controlIsScreen?: boolean
-  /**
-   * Formato corto (regla del 5/12): titular, una pantalla real, 3–4 hechos de una línea, una línea de
-   * contexto con su fuente, el botón y máximo 3 preguntas plegadas. Si existe, la página se pinta así
-   * y no se muestran manifesto, items, control ni related.
-   */
-  compact?: {
-    lead: string
-    /** Pantalla real del producto, o la demo del sector en su lugar. */
-    screen?: { image: string; alt: string; width: number; height: number; note: string }
-    demo?: 'legal'
-    facts: string[]
-    context: string
-    source?: { label: string; href: string }
-    /** El botón abre la página de citas (/ir/demostracion) en vez del formulario. */
-    booking?: boolean
-  }
+}
+
+/**
+ * Formato corto (regla del 5/12): titular, una pantalla real, 3–4 hechos de una línea, una línea de
+ * contexto con su fuente, el botón y máximo 3 preguntas plegadas. Si existe, la página se pinta así
+ * y no se muestran manifesto, items, control ni related.
+ */
+type CompactBlock = {
+  lead: string
+  /** Pantalla real del producto, o la demo del sector en su lugar. */
+  screen?: { image: string; alt: string; width: number; height: number; note: string }
+  demo?: 'legal'
+  facts: string[]
+  context: string
+  source?: { label: string; href: string }
+  /** El botón abre la página de citas (/ir/demostracion) en vez del formulario. */
+  booking?: boolean
 }
 
 export const sitePages: SitePage[] = [
@@ -91,7 +101,7 @@ export const sitePages: SitePage[] = [
       { question: '¿Trabajan con empresas fuera de Santo Domingo?', answer: 'Sí. AUTONOMYX trabaja con empresas de toda la República Dominicana y de América Latina.' },
     ],
     related: [
-      { href: '/industrias/legal', label: 'Inteligencia artificial para el sector legal', copy: 'Investigación y análisis jurídico con citas verificables.' },
+      { href: '/industrias/legal', label: 'Inteligencia artificial para el sector legal', copy: 'Podemos construirle un sistema de investigación y análisis jurídico que cite sus fuentes.' },
       { href: '/#capacidades', label: 'Todas las capacidades', copy: 'Diagnóstico operativo, automatización inteligente, integración empresarial e IA privada.' },
     ],
     service: { name: 'Agentes de IA para empresas', serviceType: 'Desarrollo e implementación de agentes de inteligencia artificial', audience: 'Empresas y organizaciones' },
@@ -101,50 +111,26 @@ export const sitePages: SitePage[] = [
     kind: 'industry',
     updated: '2026-12-27',
     seoTitle: 'Inteligencia artificial para el sector legal en RD | AUTONOMYX',
-    description: 'Sistemas de IA para firmas y departamentos legales: investigan leyes, jurisprudencia y documentos del caso, y entregan cada análisis con citas verificables.',
+    description: 'Podemos construirle un sistema de IA para su firma o departamento legal que lea sus documentos, investigue y entregue cada análisis con la cita de su fuente.',
     socialTitle: 'Inteligencia artificial para el sector legal | AUTONOMYX',
     crumbs: [{ label: 'Industrias', href: '/#oportunidades' }, { label: 'Legal' }],
     h1: ['Inteligencia artificial', 'para el sector legal'],
-    subtitle: 'Sistemas que investigan leyes, jurisprudencia y los documentos del caso, y entregan cada análisis con la cita que lo sostiene. Para firmas de abogados y departamentos legales en República Dominicana.',
     heroImage: '/media/legal-hero.webp',
     heroAlt: 'Abogados revisando expedientes en una firma con biblioteca jurídica',
     compact: {
       lead: 'Un ejemplo de cómo se vería la revisión de un contrato: cada hallazgo con su cita.',
       demo: 'legal',
       facts: [
-        'Cada respuesta lleva la cita de su fuente.',
-        'Lo que no tiene fuente se marca como tal.',
+        'En el ejemplo, cada hallazgo lleva la cita de su fuente.',
+        'En el ejemplo, lo que no tiene fuente se marca como tal.',
         'Podemos construirle la comparación de contratos con los criterios de su firma.',
         'El acceso se define por usuario y por asunto con cada firma.',
       ],
       context: 'Podemos construirle un asistente que lea sus documentos y cite la fuente de cada respuesta.',
       booking: true,
     },
-    manifesto: {
-      before: 'AUTONOMYX ya tiene en producción un ',
-      strong: 'asistente jurídico',
-      middle: ' que responde con ',
-      strong2: 'citas verificables',
-      after: ': cada afirmación lleva la fuente que su equipo puede comprobar.',
-    },
-    listTitle: 'Qué ejecuta el sistema.',
-    items: [
-      { title: 'Investigación jurídica', copy: 'Busca en leyes, códigos, reglamentos y jurisprudencia, y entrega la respuesta con la cita de cada fuente.', glyph: 'diagnostic' },
-      { title: 'Análisis del expediente', copy: 'Lee los documentos del caso, ordena los hechos y señala lo relevante para la estrategia, con referencia al documento de origen.', glyph: 'integration' },
-      { title: 'Revisión de contratos', copy: 'Compara cláusulas con sus criterios y modelos, señala riesgos y obligaciones, y deja el razonamiento a la vista.', glyph: 'automation' },
-      { title: 'Vigilancia normativa', copy: 'Sigue los cambios en leyes y regulación que afectan a la empresa e indica qué contratos y procesos tocan.', glyph: 'agents' },
-      { title: 'Confidencialidad', copy: 'Se define con cada firma: arquitectura privada o híbrida, y acceso por usuario y por asunto.', glyph: 'private' },
-    ],
-    control: {
-      image: '/media/legal-detail.webp',
-      alt: 'Abogado revisando en una tableta un documento con citas enlazadas a sus fuentes, junto a un código legal',
-      eyebrow: 'Verificación',
-      title: 'Cada cita se puede comprobar.',
-      body: 'El abogado conserva el criterio y la firma:',
-      bullets: ['Cada afirmación enlaza a su fuente', 'Lo que no tiene fuente se marca como tal', 'Registro de consultas, definido con cada firma'],
-    },
     faqs: [
-      { question: '¿La inteligencia artificial sustituye al abogado?', answer: 'No. El sistema investiga, ordena y cita; el abogado valida, decide y firma.' },
+      { question: '¿La inteligencia artificial sustituye al abogado?', answer: 'No. El sistema se construye para investigar, ordenar y citar; el abogado valida, decide y firma.' },
       { question: '¿Qué fuentes consulta?', answer: 'Las que defina la firma o el departamento: legislación y jurisprudencia, normas sectoriales, sus modelos de contratos y los documentos de cada asunto.' },
       { question: '¿Cómo se protege la confidencialidad?', answer: 'Se define con cada firma: arquitectura privada o híbrida, acceso por usuario y por asunto, y proveedores y modelos según sus requisitos de confidencialidad.' },
     ],
@@ -198,7 +184,7 @@ export const sitePages: SitePage[] = [
     related: [
       { href: '/automata', label: 'Automata: el sistema operativo de su empresa', copy: 'Ventas, inventario, despacho, cobros y facturación electrónica, con el Asistente en cada módulo.' },
       { href: '/erp/constructoras', label: 'ERP para constructoras', copy: 'Compras, inventario, facturación y cobros, con sus flujos de venta y obra construidos a su medida.' },
-      { href: '/industrias/legal', label: 'Inteligencia artificial para el sector legal', copy: 'Investigación y análisis jurídico con citas verificables.' },
+      { href: '/industrias/legal', label: 'Inteligencia artificial para el sector legal', copy: 'Podemos construirle un sistema de investigación y análisis jurídico que cite sus fuentes.' },
     ],
     service: { name: 'Inteligencia artificial para la construcción', serviceType: 'Sistemas de supervisión de obras con inteligencia artificial', audience: 'Constructoras y equipos de supervisión de obras' },
   },
