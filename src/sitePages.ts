@@ -117,7 +117,7 @@ export const sitePages: SitePage[] = [
         'Podemos construirle la comparación de contratos con los criterios de su firma.',
         'El acceso se define por usuario y por asunto con cada firma.',
       ],
-      context: 'AUTONOMYX ya tiene en producción un asistente jurídico que responde con citas verificables.',
+      context: 'Podemos construirle un asistente que lea sus documentos y cite la fuente de cada respuesta.',
       booking: true,
     },
     manifesto: {
