@@ -27,8 +27,8 @@ export const ERP_CTA = 'Agendar una demostración de 20 minutos'
 export const ERP_CONTACT = {
   kicker: 'Demostración de 20 minutos',
   title: 'Agende su demostración.',
-  intro: 'Díganos su empresa y qué flujo quiere ver. Le escribimos para fijar el día y la hora de los 20 minutos.',
-  message: '¿Qué flujo de su empresa quiere ver en la demostración? *',
+  intro: 'Díganos su empresa y qué área quiere revisar. Le escribimos para fijar el día y la hora de los 20 minutos.',
+  message: '¿Qué área de su empresa quiere revisar en la demostración? *',
 }
 /** Página de citas de Alejandro (12/12). El botón pasa por /ir/demostracion, que cuenta el clic y redirige. */
 export const BOOKING_URL = 'https://calendar.app.google/Lv8zhmf5eG3W6B3PA'

@@ -285,7 +285,7 @@ export function AutomataPage({ onContact, whatsappHref }: { onContact: () => voi
         <div className="aops-w">
           <p className="aops-eb">AUTONOMYX · Transformamos industrias</p>
           <h2 className="aops-h-sec" style={{ maxWidth: 900 }}>Empiece por un área de su empresa.</h2>
-          <p className="aops-lead aops-mt28">La revisamos con usted y le mostramos Automata funcionando con un flujo suyo.</p>
+          <p className="aops-lead aops-mt28">La revisamos con usted y le mostramos Automata funcionando con datos de ejemplo.</p>
         </div>
         <div className="aops-w aops-below"><div className="dual-cta" aria-label="Próximos pasos">
           <a className="cta-panel cta-light" href="/ir/demostracion?p=automata" target="_blank" rel="nofollow noopener"><span>Agendar una demostración de 20 minutos</span><Arrow diagonal/></a>
